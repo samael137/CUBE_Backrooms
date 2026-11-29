@@ -47,6 +47,8 @@ public class HorrorFlickerLight : MonoBehaviour
     private Color originalEmissionColor;
     private bool isBlackout = false;
     private static readonly int EmissionColorProperty = Shader.PropertyToID("_EmissionColor");
+    private static readonly WaitForSeconds EsperaChispazoCorto = new WaitForSeconds(0.04f);
+    private static readonly WaitForSeconds EsperaChispazoLargo = new WaitForSeconds(0.05f);
 
     private void Awake()
     {
@@ -131,9 +133,9 @@ public class HorrorFlickerLight : MonoBehaviour
         for (int i = 0; i < sparks; i++)
         {
             SetLight(0f);
-            yield return new WaitForSeconds(0.04f);
+            yield return EsperaChispazoCorto;
             SetLight(baseIntensity * 1.2f);
-            yield return new WaitForSeconds(0.05f);
+            yield return EsperaChispazoLargo;
         }
     }
 

@@ -1,22 +1,48 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.Video;
 
 public class CuboClasificador1 : MonoBehaviour, IInteractuable
 {
     public string TextoInteraccion => "Activar Cubo Clasificador";
 
+    [Header("Escena destino")]
+    public string nombreEscenaDestino = "Escenario_2";
+
+    [Header("Transición Noclip (Video)")]
+    public GameObject pantallaTransicion;
+    public VideoPlayer videoTransicion;
+
+    [Header("Aviso opcional si faltan piezas")]
+    public TMPro.TextMeshProUGUI textoAvisoFaltanPiezas;
+
     private bool yaActivado = false;
+    private InventarioJugador inventarioJugador;
+    private static readonly WaitForSeconds EsperaAviso = new WaitForSeconds(2f);
+
+    private void Start()
+    {
+        inventarioJugador = ObtenerInventarioJugador();
+
+        if (pantallaTransicion != null)
+            pantallaTransicion.SetActive(false);
+    }
 
     public void Interactuar()
     {
         if (yaActivado) return;
 
-        InventarioJugador inventario = ObtenerInventarioJugador();
-        if (inventario == null) return;
+        if (inventarioJugador == null)
+            inventarioJugador = ObtenerInventarioJugador();
 
-        if (!inventario.TieneTodasLasPiezas())
+        if (inventarioJugador == null) return;
+
+        if (!inventarioJugador.TieneTodasLasPiezas())
         {
             Debug.Log(">>> Te faltan piezas para activar el cubo clasificador.");
+            if (textoAvisoFaltanPiezas != null)
+                StartCoroutine(MostrarAvisoFaltanPiezas());
             return;
         }
 
@@ -43,12 +69,36 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
         return inventario;
     }
 
+    private IEnumerator MostrarAvisoFaltanPiezas()
+    {
+        textoAvisoFaltanPiezas.gameObject.SetActive(true);
+        textoAvisoFaltanPiezas.text = $"Te faltan piezas ({inventarioJugador.piezasRecogidas}/{inventarioJugador.piezasNecesarias})";
+        yield return EsperaAviso;
+        textoAvisoFaltanPiezas.gameObject.SetActive(false);
+    }
+
     private void ActivarSaltoNoclip()
     {
         Debug.Log(">>> Cubo Clasificador activado. Saltando a Escenario 2...");
 
-        // TODO: Aquí después agregamos el efecto visual y sonoro de Noclip
-        // Por ahora cargamos directamente el Escenario 2
-        SceneManager.LoadScene("Escenario_2");
+        GameObject jugador = GameObject.FindGameObjectWithTag("Player");
+        if (jugador != null && jugador.TryGetComponent(out SimpleTerrorPlayer playerScript))
+            playerScript.enabled = false;
+
+        if (videoTransicion != null && pantallaTransicion != null)
+        {
+            pantallaTransicion.SetActive(true);
+            videoTransicion.loopPointReached += AlTerminarTransicion;
+            videoTransicion.Play();
+            return;
+        }
+
+        SceneManager.LoadScene(nombreEscenaDestino);
+    }
+
+    private void AlTerminarTransicion(VideoPlayer source)
+    {
+        videoTransicion.loopPointReached -= AlTerminarTransicion;
+        SceneManager.LoadScene(nombreEscenaDestino);
     }
 }

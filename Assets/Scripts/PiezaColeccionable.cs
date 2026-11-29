@@ -7,8 +7,15 @@ public class PiezaColeccionable : MonoBehaviour, IInteractuable
     public bool esPiezaOficial = false;        // Marcar true solo en Esfera y Cubo 4D
 
     private bool yaRecogida = false;
+    private InventarioJugador inventarioJugador;
 
     public string TextoInteraccion => $"Recoger {nombrePieza}";
+
+    private void Start()
+    {
+        if (esPiezaOficial)
+            inventarioJugador = BuscarInventarioJugador();
+    }
 
     public void Interactuar()
     {
@@ -25,11 +32,16 @@ public class PiezaColeccionable : MonoBehaviour, IInteractuable
 
     private void NotificarInventario()
     {
-        GameObject jugador = GameObject.FindGameObjectWithTag("Player");
-        if (jugador == null) return;
+        if (inventarioJugador == null)
+            inventarioJugador = BuscarInventarioJugador();
 
-        InventarioJugador inventario = jugador.GetComponent<InventarioJugador>();
-        if (inventario != null)
-            inventario.AgregarPieza();
+        if (inventarioJugador != null)
+            inventarioJugador.AgregarPieza();
+    }
+
+    private InventarioJugador BuscarInventarioJugador()
+    {
+        GameObject jugador = GameObject.FindGameObjectWithTag("Player");
+        return jugador != null ? jugador.GetComponent<InventarioJugador>() : null;
     }
 }
