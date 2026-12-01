@@ -3,12 +3,12 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
 /// <summary>
-/// Controla el menú de inicio: al pulsar Iniciar reproduce el video intro, luego el video backrooms y finalmente carga el juego.
+/// Controla el menú de inicio: reproduce la secuencia de videos al iniciar y la transición al salir.
 /// </summary>
 public class MenuInicioManager : MonoBehaviour
 {
     [Header("Escena destino")]
-    public string nombreEscenaJuego = "Juego";
+    public string nombreEscenaJuego = "Escena1";
 
     [Header("UI y Video")]
     public GameObject panelMenu;
@@ -18,11 +18,12 @@ public class MenuInicioManager : MonoBehaviour
     [Header("Secuencia de Videos")]
     public VideoClip videoIntro;
     public VideoClip videoBackrooms;
-    [Range(0.1f, 2f)] public float velocidadReproduccion = 0.6f;
+    public VideoClip videoTransferencia;
+    [Range(0.1f, 2f)] public float velocidadReproduccion = 1f;
 
+    private int pasoActual = 0; // 0 = intro, 1 = backrooms, 2 = transferencia -> jugar, 3 = transferencia -> salir
     private bool reproduciendoVideo = false;
-    private bool reproduciendoSegundoVideo = false;
-    private bool cargandoEscena = false;
+    private bool accionFinalEjecutada = false;
 
     private void Start()
     {
@@ -39,10 +40,20 @@ public class MenuInicioManager : MonoBehaviour
 
     private void Update()
     {
-        if (!reproduciendoVideo || cargandoEscena) return;
+        if (!reproduciendoVideo || accionFinalEjecutada) return;
 
         if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape))
-            CargarJuego();
+        {
+            if (pasoActual == 3)
+                CerrarAplicacion();
+            else if (pasoActual < 2 && videoTransferencia != null)
+            {
+                pasoActual = 2;
+                ReproducirClip(videoTransferencia);
+            }
+            else
+                CargarJuego();
+        }
     }
 
     /// <summary>
@@ -50,7 +61,7 @@ public class MenuInicioManager : MonoBehaviour
     /// </summary>
     public void IniciarJuego()
     {
-        if (cargandoEscena || reproduciendoVideo) return;
+        if (accionFinalEjecutada || reproduciendoVideo) return;
 
         if (videoPlayer == null || pantallaVideo == null)
         {
@@ -58,23 +69,22 @@ public class MenuInicioManager : MonoBehaviour
             return;
         }
 
-        if (panelMenu != null)
-            panelMenu.SetActive(false);
-
-        pantallaVideo.SetActive(true);
-        reproduciendoVideo = true;
-        reproduciendoSegundoVideo = false;
-
-        videoPlayer.loopPointReached += AlTerminarVideo;
+        PrepararPantallaVideo();
 
         if (videoIntro != null)
         {
+            pasoActual = 0;
             ReproducirClip(videoIntro);
         }
         else if (videoBackrooms != null)
         {
-            reproduciendoSegundoVideo = true;
+            pasoActual = 1;
             ReproducirClip(videoBackrooms);
+        }
+        else if (videoTransferencia != null)
+        {
+            pasoActual = 2;
+            ReproducirClip(videoTransferencia);
         }
         else
         {
@@ -83,14 +93,31 @@ public class MenuInicioManager : MonoBehaviour
     }
 
     /// <summary>
-    /// Asignar al botón "Salir" en el Canvas (opcional).
+    /// Asignar al botón "Salir" en el Canvas.
     /// </summary>
     public void SalirDelJuego()
     {
-        Application.Quit();
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
+        if (accionFinalEjecutada || reproduciendoVideo) return;
+
+        if (videoPlayer != null && pantallaVideo != null && videoTransferencia != null)
+        {
+            PrepararPantallaVideo();
+            pasoActual = 3;
+            ReproducirClip(videoTransferencia);
+            return;
+        }
+
+        CerrarAplicacion();
+    }
+
+    private void PrepararPantallaVideo()
+    {
+        if (panelMenu != null)
+            panelMenu.SetActive(false);
+
+        pantallaVideo.SetActive(true);
+        reproduciendoVideo = true;
+        videoPlayer.loopPointReached += AlTerminarVideo;
     }
 
     private void ReproducirClip(VideoClip clip)
@@ -102,27 +129,55 @@ public class MenuInicioManager : MonoBehaviour
 
     private void AlTerminarVideo(VideoPlayer source)
     {
-        if (!reproduciendoSegundoVideo && videoBackrooms != null)
+        if (pasoActual == 0)
         {
-            reproduciendoSegundoVideo = true;
-            ReproducirClip(videoBackrooms);
+            if (videoBackrooms != null)
+            {
+                pasoActual = 1;
+                ReproducirClip(videoBackrooms);
+                return;
+            }
+            pasoActual = 1;
+        }
+
+        if (pasoActual == 1 && videoTransferencia != null)
+        {
+            pasoActual = 2;
+            ReproducirClip(videoTransferencia);
             return;
         }
 
-        CargarJuego();
+        if (pasoActual == 3)
+            CerrarAplicacion();
+        else
+            CargarJuego();
     }
 
     private void CargarJuego()
     {
-        if (cargandoEscena) return;
-        cargandoEscena = true;
+        if (accionFinalEjecutada) return;
+        accionFinalEjecutada = true;
+        DetenerVideo();
+        SceneManager.LoadScene(nombreEscenaJuego);
+    }
 
+    private void CerrarAplicacion()
+    {
+        if (accionFinalEjecutada) return;
+        accionFinalEjecutada = true;
+        DetenerVideo();
+        Application.Quit();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#endif
+    }
+
+    private void DetenerVideo()
+    {
         if (videoPlayer != null)
         {
             videoPlayer.loopPointReached -= AlTerminarVideo;
             videoPlayer.Stop();
         }
-
-        SceneManager.LoadScene(nombreEscenaJuego);
     }
 }

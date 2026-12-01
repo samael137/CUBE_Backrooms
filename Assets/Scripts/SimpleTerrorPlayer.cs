@@ -27,22 +27,36 @@ public class SimpleTerrorPlayer : MonoBehaviour
     [Range(0f, 1f)] public float volumenReposo = 0.2f;   // Volumen al estar quieto o caminar
     [Range(0f, 1f)] public float volumenCorriendo = 0.8f; // Volumen al correr con Shift
 
+    [Header("Animación al Despertar")]
+    public bool animacionDespertar = true;
+    public float duracionLevantarse = 2.0f;
+
     private float rotacionX = 0f;
     private float velocidadY = 0f;
     private float alturaCamaraOriginal;
     private float timerPasos = 0f;
     private Vector3 velocidadActual = Vector3.zero;
     private bool pasoDisparado = false;
+    private bool levantandose = false;
 
     void Start()
     {
         InicializarComponentes();
         IniciarRespiracion();
         ConfigurarCursor(true);
+
+        if (animacionDespertar && camara != null)
+            StartCoroutine(AnimacionLevantarseDelSuelo());
     }
 
     void Update()
     {
+        if (levantandose)
+        {
+            AlternarCursorConEscape();
+            return;
+        }
+
         RotarCamara();
 
         bool estaCorriendo = Input.GetKey(KeyCode.LeftShift);
@@ -183,5 +197,32 @@ public class SimpleTerrorPlayer : MonoBehaviour
     {
         Cursor.lockState = bloquear ? CursorLockMode.Locked : CursorLockMode.None;
         Cursor.visible = !bloquear;
+    }
+
+    private System.Collections.IEnumerator AnimacionLevantarseDelSuelo()
+    {
+        levantandose = true;
+
+        Vector3 posFinal = camara.localPosition;
+        Vector3 posInicio = new Vector3(posFinal.x, posFinal.y - 1.0f, posFinal.z);
+
+        Quaternion rotInicio = Quaternion.Euler(25f, 0f, 35f);
+        Quaternion rotFinal = Quaternion.identity;
+
+        float tiempo = 0f;
+        while (tiempo < duracionLevantarse)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, tiempo / duracionLevantarse);
+
+            camara.localPosition = Vector3.Lerp(posInicio, posFinal, t);
+            camara.localRotation = Quaternion.Slerp(rotInicio, rotFinal, t);
+            yield return null;
+        }
+
+        camara.localPosition = posFinal;
+        camara.localRotation = rotFinal;
+        rotacionX = 0f;
+        levantandose = false;
     }
 }
