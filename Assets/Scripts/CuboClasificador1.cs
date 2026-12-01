@@ -7,8 +7,11 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
 {
     public string TextoInteraccion => "Activar Cubo Clasificador";
 
-    [Header("Escena destino")]
+    [Header("Escena destino (si no hay Panel Final)")]
     public string nombreEscenaDestino = "Escenario_2";
+
+    [Header("Panel Final / Victoria (opcional)")]
+    public GameObject panelFinal;
 
     [Header("Transición Noclip (Video)")]
     public GameObject pantallaTransicion;
@@ -27,6 +30,9 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
 
         if (pantallaTransicion != null)
             pantallaTransicion.SetActive(false);
+
+        if (panelFinal != null)
+            panelFinal.SetActive(false);
     }
 
     public void Interactuar()
@@ -93,12 +99,28 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
             return;
         }
 
-        SceneManager.LoadScene(nombreEscenaDestino);
+        FinalizarActivacion();
     }
 
     private void AlTerminarTransicion(VideoPlayer source)
     {
         videoTransicion.loopPointReached -= AlTerminarTransicion;
+        FinalizarActivacion();
+    }
+
+    private void FinalizarActivacion()
+    {
+        if (panelFinal != null)
+        {
+            if (pantallaTransicion != null)
+                pantallaTransicion.SetActive(false);
+
+            panelFinal.SetActive(true);
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            return;
+        }
+
         SceneManager.LoadScene(nombreEscenaDestino);
     }
 }
