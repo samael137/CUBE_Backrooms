@@ -1118,6 +1118,10 @@ MonoBehaviour:
   velocidadPulso: 2
   inclinacionLateral: 4
   suavizadoMouse: 16
+  luzLinterna: {fileID: 879465418}
+  balanceoLinterna: 1
+  inerciaGiroLinterna: 1
+  suavizadoLinterna: 10
   audioPasos: {fileID: 307738806}
   clipPaso: {fileID: 8300000, guid: 3eef749adcf76715b9418352df416031, type: 3}
   volumenPasos: 0.6
