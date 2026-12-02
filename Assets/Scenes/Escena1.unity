@@ -1114,6 +1114,15 @@ MonoBehaviour:
   gravedad: 15
   velocidadPaso: 7.5
   alturaPaso: 0.09
+  camaraNatural: 1
+  intensidadPulso: 1
+  velocidadPulso: 1
+  inclinacionLateral: 1
+  suavizadoMouse: 16
+  luzLinterna: {fileID: 0}
+  balanceoLinterna: 2.5
+  inerciaGiroLinterna: 2.5
+  suavizadoLinterna: 10
   audioPasos: {fileID: 307738806}
   clipPaso: {fileID: 8300000, guid: 3eef749adcf76715b9418352df416031, type: 3}
   volumenPasos: 0.6
@@ -4014,8 +4023,6 @@ MonoBehaviour:
   fuerzaTemblorCamara: 0.08
   duracionSusto: 4
   fovZoomFinal: 28
-  imagenSangre1: {fileID: 0}
-  imagenSangre2: {fileID: 0}
 --- !u!195 &1591508494
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -6325,7 +6332,6 @@ MonoBehaviour:
   panelFinal: {fileID: 0}
   pantallaTransicion: {fileID: 1986413703}
   videoTransicion: {fileID: 8742913822071073685}
-  textoAvisoFaltanPiezas: {fileID: 0}
 --- !u!65 &8742913822071073684
 BoxCollider:
   m_ObjectHideFlags: 0
