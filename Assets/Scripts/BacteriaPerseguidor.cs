@@ -37,10 +37,16 @@ public class BacteriaPerseguidor : MonoBehaviour
     public AudioClip clipPersecucion;
     public AudioSource audioGritoMuerte;
 
+    [Header("Audio Corazón (Cercanía)")]
+    public AudioSource audioCorazon;
+    public float distanciaCorazon = 14f;
+    public float volumenMaxCorazon = 1f;
+
     [Header("Muerte / Jumpscare")]
     public Transform puntoCabeza;          // Hueso Bip001_Head
     public float fuerzaTemblorCamara = 0.08f;
-    public float duracionSusto = 2.2f;
+    public float duracionSusto = 4.0f;
+    public float fovZoomFinal = 38f;       // Zoom gradual y suave al ser atrapado
     public GameObject panelGameOver;       // Panel de Game Over (Paso 3)
 
     private NavMeshAgent agent;
@@ -56,6 +62,12 @@ public class BacteriaPerseguidor : MonoBehaviour
         InicializarAgenteYReferencias();
         InicializarAudioPersecucion();
 
+        if (audioCorazon != null)
+        {
+            audioCorazon.loop = true;
+            audioCorazon.volume = 0f;
+        }
+
         if (patrullajeActivo)
             BuscarNuevoPuntoPatrulla();
     }
@@ -64,6 +76,7 @@ public class BacteriaPerseguidor : MonoBehaviour
     {
         if (atrapado) return; // Al atraparte, se frena y el Animator queda en Idle
 
+        ActualizarLatidoCorazon();
         ActualizarAnimacion(agent.velocity.magnitude);
 
         if (IntentarPerseguirJugador())
@@ -201,6 +214,9 @@ public class BacteriaPerseguidor : MonoBehaviour
         if (audioEnemigo != null && audioEnemigo.isPlaying)
             audioEnemigo.Stop();
 
+        if (audioCorazon != null && audioCorazon.isPlaying)
+            audioCorazon.Stop();
+
         BuscarNuevoPuntoPatrulla();
     }
 
@@ -273,6 +289,9 @@ public class BacteriaPerseguidor : MonoBehaviour
         if (audioEnemigo != null && audioEnemigo.isPlaying)
             audioEnemigo.Stop();
 
+        if (audioCorazon != null && audioCorazon.isPlaying)
+            audioCorazon.Stop();
+
         if (audioGritoMuerte != null)
             audioGritoMuerte.Play();
 
@@ -287,10 +306,14 @@ public class BacteriaPerseguidor : MonoBehaviour
     private IEnumerator EjecutarEnfoqueYTemblorCamara()
     {
         Vector3 posOriginalCamara = (camaraJugador != null) ? camaraJugador.transform.localPosition : Vector3.zero;
+        float fovOriginal = (camaraJugador != null) ? camaraJugador.fieldOfView : 60f;
         float tiempo = 0f;
 
         while (tiempo < duracionSusto)
         {
+            float progreso = Mathf.Clamp01(tiempo / duracionSusto);
+            float progresoSuave = Mathf.SmoothStep(0f, 1f, progreso);
+
             if (camaraJugador != null)
             {
                 Vector3 objetivo = (puntoCabeza != null) ? puntoCabeza.position : transform.position;
@@ -301,6 +324,8 @@ public class BacteriaPerseguidor : MonoBehaviour
                 float temblorX = Random.Range(-fuerzaTemblorCamara, fuerzaTemblorCamara);
                 float temblorY = Random.Range(-fuerzaTemblorCamara, fuerzaTemblorCamara);
                 camaraJugador.transform.localPosition = posOriginalCamara + new Vector3(temblorX, temblorY, 0f);
+
+                camaraJugador.fieldOfView = Mathf.Lerp(fovOriginal, fovZoomFinal, progresoSuave);
             }
 
             tiempo += Time.deltaTime;
@@ -308,7 +333,35 @@ public class BacteriaPerseguidor : MonoBehaviour
         }
 
         if (camaraJugador != null)
+        {
             camaraJugador.transform.localPosition = posOriginalCamara;
+            camaraJugador.fieldOfView = fovZoomFinal;
+        }
+    }
+
+    private void ActualizarLatidoCorazon()
+    {
+        if (audioCorazon == null || jugador == null) return;
+
+        float distancia = Vector3.Distance(transform.position, jugador.position);
+
+        if (distancia <= distanciaCorazon)
+        {
+            float cercania = 1f - Mathf.Clamp01(distancia / distanciaCorazon);
+            if (!audioCorazon.isPlaying)
+                audioCorazon.Play();
+
+            audioCorazon.volume = Mathf.Lerp(audioCorazon.volume, cercania * volumenMaxCorazon, Time.deltaTime * 5f);
+        }
+        else if (audioCorazon.isPlaying)
+        {
+            audioCorazon.volume = Mathf.Lerp(audioCorazon.volume, 0f, Time.deltaTime * 5f);
+            if (audioCorazon.volume < 0.01f)
+            {
+                audioCorazon.volume = 0f;
+                audioCorazon.Stop();
+            }
+        }
     }
 
     private void MostrarPantallaGameOver()

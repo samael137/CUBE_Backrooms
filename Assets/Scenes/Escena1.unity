@@ -16,11 +16,11 @@ RenderSettings:
   serializedVersion: 10
   m_Fog: 1
   m_FogColor: {r: 0, g: 0, b: 0, a: 1}
-  m_FogMode: 1
-  m_FogDensity: 0.01
+  m_FogMode: 3
+  m_FogDensity: 0.03
   m_LinearFogStart: 1
   m_LinearFogEnd: 35
-  m_AmbientSkyColor: {r: 0.2735849, g: 0.23873773, b: 0.1974457, a: 1}
+  m_AmbientSkyColor: {r: 0.16981131, g: 0.1593583, b: 0.14658241, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 1
@@ -463,6 +463,7 @@ GameObject:
   - component: {fileID: 179250774}
   - component: {fileID: 179250773}
   - component: {fileID: 179250772}
+  - component: {fileID: 179250776}
   m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
@@ -588,6 +589,300 @@ Transform:
   m_Children: []
   m_Father: {fileID: 307738805}
   m_LocalEulerAnglesHint: {x: 0, y: 361.466, z: 0}
+--- !u!114 &179250776
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 179250771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a5b825f0e5e31c48b29ea2f783d0a86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CrowFX::CrowFX.CrowImageEffects
+  masterBlend: 1
+  qualityTier: 1
+  maskPlacement: 0
+  displaySignalDomain: 1
+  profile: {fileID: 0}
+  autoApplyProfile: 1
+  pixelSize: 1
+  useVirtualGrid: 0
+  virtualResolution: {x: 720, y: 480}
+  samplingPhase: {x: 0, y: 0}
+  pixelAspect: 1
+  samplingFilter: 0
+  pregradeEnabled: 0
+  exposure: 0
+  contrast: 1
+  gamma: 1
+  saturation: 1
+  pregradeTint: {r: 1, g: 1, b: 1, a: 1}
+  pregradeTintStrength: 0
+  pregradeLift: {r: 0, g: 0, b: 0, a: 0}
+  pregradeGain: {r: 1, g: 1, b: 1, a: 1}
+  pregradeOffset: {r: 0, g: 0, b: 0, a: 0}
+  pregradeTemperature: 0
+  pregradeHighlightRolloff: 0.5
+  levels: 512
+  usePerChannel: 0
+  levelsR: 512
+  levelsG: 512
+  levelsB: 512
+  animateLevels: 0
+  minLevels: 512
+  maxLevels: 512
+  speed: 1
+  luminanceOnly: 0
+  invert: 0
+  usePalette: 0
+  paletteMode: 1
+  paletteTex: {fileID: 0}
+  thresholdCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  paletteColorCount: 16
+  palettePerceptual: 1
+  useMask: 0
+  maskTex: {fileID: 0}
+  maskThreshold: 0.5
+  maskSoftness: 0.1
+  maskOpacity: 1
+  maskInvert: 0
+  maskChannel: 0
+  maskTiling: {x: 1, y: 1}
+  maskOffset: {x: 0, y: 0}
+  useDepthMask: 0
+  depthThreshold: 1
+  depthFar: 1000
+  depthSoftness: 0.25
+  depthOpacity: 1
+  depthInvert: 0
+  jitterEnabled: 0
+  jitterStrength: 0
+  jitterMode: 1
+  jitterAmountPx: 1
+  jitterSpeed: 8
+  jitterUseSeed: 0
+  jitterSeed: 1337
+  jitterScanline: 0
+  jitterScanlineDensity: 480
+  jitterScanlineAmp: 0.35
+  jitterChannelWeights: {x: 1, y: 1, z: 1}
+  jitterDirR: {x: 1, y: 0}
+  jitterDirG: {x: 0, y: 1}
+  jitterDirB: {x: -1, y: -1}
+  jitterNoiseTex: {fileID: 0}
+  jitterClampUV: 1
+  jitterHashCellCount: 256
+  jitterHashTimeSmooth: 0
+  jitterHashRotateDeg: 0
+  jitterHashAniso: {x: 1, y: 1}
+  jitterHashWarpAmpPx: 0
+  jitterHashWarpCells: 64
+  jitterHashWarpSpeed: 6
+  jitterHashPerChannel: 0
+  bleedBlend: 0
+  bleedIntensity: 0
+  bleedMode: 0
+  bleedBlendMode: 0
+  shiftR: {x: -0.5, y: 0.5}
+  shiftG: {x: 0.5, y: -0.5}
+  shiftB: {x: 0, y: 0}
+  bleedEdgeOnly: 0
+  bleedEdgeThreshold: 0.05
+  bleedEdgePower: 2
+  bleedRadialCenter: {x: 0.5, y: 0.5}
+  bleedRadialStrength: 1
+  bleedSamples: 1
+  bleedSmear: 0
+  bleedFalloff: 2
+  bleedIntensityR: 1
+  bleedIntensityG: 1
+  bleedIntensityB: 1
+  bleedAnamorphic: {x: 1, y: 1}
+  bleedClampUV: 0
+  bleedPreserveLuma: 0
+  bleedWobbleAmp: 0
+  bleedWobbleFreq: 4
+  bleedWobbleScanline: 0
+  ghostEnabled: 0
+  ghostBlend: 0.2
+  ghostOffsetPx: {x: 0, y: 0}
+  ghostFrames: 4
+  ghostCaptureInterval: 0
+  ghostStartDelay: 0
+  ghostWeightCurve: 1.5
+  ghostCombineMode: 2
+  ghostResolutionScale: 0.5
+  ghostFrameIntervalMs: 33.333
+  ghostDecayMs: 180
+  unsharpEnabled: 0
+  unsharpAmount: 0.5
+  unsharpRadius: 1
+  unsharpThreshold: 0
+  unsharpLumaOnly: 0
+  unsharpChroma: 0
+  sharpenMode: 1
+  edgeEnabled: 0
+  edgeStrength: 1
+  edgeThreshold: 0.02
+  edgeBlend: 1
+  edgeColor: {r: 0, g: 0, b: 0, a: 1}
+  edgeThickness: 1
+  edgeUseNormals: 1
+  edgeNormalThreshold: 0.18
+  ditherMode: 0
+  ditherStrength: 0
+  ditherSize: 1
+  ditherAngle: 45
+  blueNoise: {fileID: 0}
+  temporalDither: 0
+  temporalDitherRate: 30
+  halftoneScale: 6
+  halftoneDotGain: 0
+  halftoneAreaModulation: 0
+  halftoneColorMode: 0
+  vhsEnabled: 0
+  vhsIntensity: 0.8
+  vhsTapeSpeed: 1
+  vhsHorizontalJitter: 1.5
+  vhsLineWobble: 2
+  vhsTracking: 0.25
+  vhsTrackingSpeed: 0.65
+  vhsTrackingWidth: 0.055
+  vhsChromaBleed: 3
+  vhsChromaBlur: 4
+  vhsColorLoss: 0.15
+  vhsLumaNoise: 0.055
+  vhsChromaNoise: 0.025
+  vhsDropout: 0.12
+  vhsHeadSwitching: 0.2
+  vhsHeadSwitchHeight: 0.045
+  vhsInterlace: 0.12
+  vhsStandard: 0
+  vhsTapeMode: 0
+  vhsGeneration: 0
+  vhsAgcInstability: 0.08
+  vhsVerticalChromaBlur: 1
+  crtEnabled: 0
+  crtCurvature: 0.08
+  crtOverscan: 1.02
+  crtScanlineStrength: 0.75
+  crtScanlineCount: 240
+  crtBeamWidth: 0.5
+  crtMaskMode: 0
+  crtMaskStrength: 0.35
+  crtMaskScale: 1
+  crtBloom: 0.2
+  crtBloomRadius: 1.5
+  crtVignette: 0.35
+  crtVignetteSoftness: 0.18
+  crtNoise: 0.015
+  crtFlicker: 0.015
+  crtBrightness: 1.2
+  crtTubeEdge: 1
+  crtBloomThreshold: 0.55
+  crtConvergencePx: 0
+  crtFocus: 0.35
+  crtBlackLevel: 0
+  crtHumBar: 0
+  crtFlickerHz: 60
+  lensSensorEnabled: 0
+  lensSensorIntensity: 1
+  lensDistortion: 0
+  lensEdgeMode: 0
+  lensChromaticAberration: 0
+  lensVignette: 0
+  lensBloom: 0
+  lensBloomRadius: 2
+  sensorRollingShutter: 0
+  sensorNoise: 0
+  sensorDeadPixels: 0
+  filmEnabled: 0
+  filmIntensity: 1
+  filmGrain: 0.08
+  filmGrainSize: 1
+  filmHalation: 0.15
+  filmHalationRadius: 2
+  filmGateWeave: 0.25
+  filmDust: 0
+  filmDustOpacity: 1
+  filmDustPolarity: 0.72
+  filmScratches: 0
+  filmFlicker: 0.01
+  motionGlitchEnabled: 0
+  motionGlitchIntensity: 0.6
+  motionBlockSize: 32
+  motionVectorDisplacement: 2
+  motionFreezeRate: 0.1
+  motionColorSplit: 0
+  motionHistoryScale: 0.5
+  motionHistoryFps: 24
+  digitalVideoEnabled: 0
+  digitalVideoIntensity: 0.7
+  digitalBlockSize: 16
+  digitalQuantization: 0.25
+  digitalRinging: 0.1
+  digitalChromaSubsampling: 0.35
+  digitalMosquitoNoise: 0.05
+  digitalBitratePumping: 0
+  compositeEnabled: 0
+  compositeIntensity: 0.7
+  compositeStandard: 0
+  compositeDotCrawl: 0.25
+  compositeRainbow: 0.15
+  compositeChromaBandwidth: 0.55
+  compositePhaseError: 0.05
+  compositeCombFilter: 0.5
+  lcdEnabled: 0
+  lcdIntensity: 0.8
+  lcdPixelScale: 2
+  lcdSubpixelStrength: 0.35
+  lcdInversion: 0.03
+  lcdViewingAngle: 0
+  lcdBacklightBleed: 0.05
+  lcdResponseSmear: 0.4
+  samplingGridShader: {fileID: 4800000, guid: 00a29f08bbdf0fd4099e1e153d7ee336, type: 3}
+  pregradeShader: {fileID: 4800000, guid: 1904fa02fc1c22342886f904dffc3c02, type: 3}
+  channelJitterShader: {fileID: 4800000, guid: ebbb613fce7f1fd4f80b1442dba05a8b, type: 3}
+  ghostingShader: {fileID: 4800000, guid: d8141f56bc26a154ca24c9770cf4e478, type: 3}
+  rgbBleedingShader: {fileID: 4800000, guid: 02ae72f0d62d20846bce702f7d3ebdb8, type: 3}
+  unsharpMaskShader: {fileID: 4800000, guid: e9d6a7139e1b520448ef8a7602f8f139, type: 3}
+  posterizeToneShader: {fileID: 4800000, guid: a442cfdd0bb73fb4797e934f9cbffa0f, type: 3}
+  ditheringShader: {fileID: 4800000, guid: 74e14b30d497c9e4abcf3b4bd6631c75, type: 3}
+  paletteMappingShader: {fileID: 4800000, guid: 2a4497daf0427c348ac28cccbb57b456, type: 3}
+  edgeOutlineShader: {fileID: 4800000, guid: b9dfdcd6081f53a4197dc065158d7c71, type: 3}
+  masterPresentShader: {fileID: 4800000, guid: 5f0c53ad77121cb41a683cbbd1f0e60a, type: 3}
+  textureMaskShader: {fileID: 4800000, guid: 8cb02532977e9da47aaa8e3ba4d57b45, type: 3}
+  depthMaskShader: {fileID: 4800000, guid: b5560d30faee6b141b2d21d819307a54, type: 3}
+  ghostCompositeShader: {fileID: 4800000, guid: e5a1ace028021644ea34a9b589f0a40e, type: 3}
+  crtDisplayShader: {fileID: 4800000, guid: 7e625cfc16bb44a59cad8ed34cc07ed4, type: 3}
+  vhsTapeShader: {fileID: 4800000, guid: 4f6e7c8a9168441bbd4bf2c913d8cc57, type: 3}
+  professionalEffectsShader: {fileID: 4800000, guid: 9c5930176d314337b6d567f97448b723, type: 3}
+  _analogSettingsVersion: 2
 --- !u!1 &198825368
 GameObject:
   m_ObjectHideFlags: 0
@@ -949,7 +1244,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -986,6 +1281,8 @@ MonoBehaviour:
   clipRespiracion: {fileID: 8300000, guid: b4034d7e63833564facf149b45d5306e, type: 3}
   volumenReposo: 0.15
   volumenCorriendo: 0.7
+  animacionDespertar: 1
+  duracionLevantarse: 2
 --- !u!114 &307738809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1091,7 +1388,7 @@ AudioSource:
     m_Curve:
     - serializedVersion: 3
       time: 0
-      value: 1
+      value: 0
       inSlope: 0
       outSlope: 0
       tangentMode: 0
@@ -3051,6 +3348,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1591508497}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 63d5731a55c3078638baf774265d3992, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1591508499}
   m_SourcePrefab: {fileID: 100100000, guid: 63d5731a55c3078638baf774265d3992, type: 3}
 --- !u!1 &1298616269
 GameObject:
@@ -3768,9 +4068,13 @@ MonoBehaviour:
   audioEnemigo: {fileID: 1591508492}
   clipPersecucion: {fileID: 8300000, guid: 1e0a40251a9b4d15c85b3bae97aaeb58, type: 3}
   audioGritoMuerte: {fileID: 1591508497}
+  audioCorazon: {fileID: 1591508499}
+  distanciaCorazon: 14
+  volumenMaxCorazon: 1
   puntoCabeza: {fileID: 1692780128}
   fuerzaTemblorCamara: 0.08
   duracionSusto: 0.5
+  fovZoomFinal: 28
   panelGameOver: {fileID: 0}
 --- !u!195 &1591508494
 NavMeshAgent:
@@ -3827,8 +4131,105 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: b626b1ed5236a0e56a09bd20d0d4b312, type: 3}
+  m_Resource: {fileID: 8300000, guid: f1044657b143232a8a9d4f6097e9220b, type: 3}
   m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+--- !u!82 &1591508499
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591508491}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: 99fe7d47e9215f061bf66eac8e16f8fe, type: 3}
+  m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -5922,6 +6323,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CuboClasificador1
   nombreEscenaDestino: Escena2
+  panelFinal: {fileID: 0}
   pantallaTransicion: {fileID: 1986413703}
   videoTransicion: {fileID: 8742913822071073685}
   textoAvisoFaltanPiezas: {fileID: 0}
