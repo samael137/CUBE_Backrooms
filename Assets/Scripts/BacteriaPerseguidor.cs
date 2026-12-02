@@ -34,6 +34,7 @@ public class BacteriaPerseguidor : MonoBehaviour
     public AudioSource audioEnemigo;
     public AudioClip clipPersecucion;
     public AudioSource audioGritoMuerte;
+    public float duracionFadePersecucion = 2.5f;
 
     [Header("Audio Corazón (Cercanía)")]
     public AudioSource audioCorazon;
@@ -45,9 +46,13 @@ public class BacteriaPerseguidor : MonoBehaviour
     public float fuerzaTemblorCamara = 0.08f;
     public float duracionSusto = 4.0f;
     public float fovZoomFinal = 38f;
+    public GameObject imagenSangre1;
+    public GameObject imagenSangre2;
 
     private NavMeshAgent agent;
     private float aceleracionOriginal = 8f;
+    private float volumenOriginalPersecucion = 1f;
+    private Coroutine fadePersecucionCoroutine;
     private bool persiguiendo;
     private bool investigando;
     private bool atrapado;
@@ -72,11 +77,15 @@ public class BacteriaPerseguidor : MonoBehaviour
         if (camaraJugador == null && jugador != null)
             camaraJugador = jugador.GetComponentInChildren<Camera>();
 
-        if (audioEnemigo != null && clipPersecucion != null)
+        if (audioEnemigo != null)
         {
-            audioEnemigo.clip = clipPersecucion;
-            audioEnemigo.loop = true;
-            audioEnemigo.playOnAwake = false;
+            volumenOriginalPersecucion = audioEnemigo.volume;
+            if (clipPersecucion != null)
+            {
+                audioEnemigo.clip = clipPersecucion;
+                audioEnemigo.loop = true;
+                audioEnemigo.playOnAwake = false;
+            }
         }
 
         if (audioCorazon != null)
@@ -87,6 +96,9 @@ public class BacteriaPerseguidor : MonoBehaviour
 
         if (patrullajeActivo)
             BuscarNuevoPuntoPatrulla();
+
+        if (imagenSangre1 != null) imagenSangre1.SetActive(false);
+        if (imagenSangre2 != null) imagenSangre2.SetActive(false);
     }
 
     void Update()
@@ -104,8 +116,10 @@ public class BacteriaPerseguidor : MonoBehaviour
         {
             persiguiendo = false;
             ConfigurarAgente(velocidadPatrullaje, 0.5f, aceleracionOriginal);
-            UtilidadesJuego.DetenerAudio(audioEnemigo);
-            UtilidadesJuego.DetenerAudio(audioCorazon);
+
+            if (audioEnemigo != null && audioEnemigo.isPlaying && fadePersecucionCoroutine == null)
+                fadePersecucionCoroutine = StartCoroutine(DesvanecerAudioPersecucion());
+
             BuscarNuevoPuntoPatrulla();
         }
 
@@ -141,8 +155,18 @@ public class BacteriaPerseguidor : MonoBehaviour
             esperandoEnPunto = false;
             ConfigurarAgente(velocidadPersecucion, distanciaAtaque, aceleracionOriginal);
 
-            if (audioEnemigo != null && !audioEnemigo.isPlaying)
-                audioEnemigo.Play();
+            if (fadePersecucionCoroutine != null)
+            {
+                StopCoroutine(fadePersecucionCoroutine);
+                fadePersecucionCoroutine = null;
+            }
+
+            if (audioEnemigo != null)
+            {
+                audioEnemigo.volume = volumenOriginalPersecucion;
+                if (!audioEnemigo.isPlaying)
+                    audioEnemigo.Play();
+            }
         }
 
         agent.SetDestination(jugador.position);
@@ -177,6 +201,9 @@ public class BacteriaPerseguidor : MonoBehaviour
 
         if (patrullajeActivo)
             BuscarNuevoPuntoPatrulla();
+
+        if (imagenSangre1 != null) imagenSangre1.SetActive(false);
+        if (imagenSangre2 != null) imagenSangre2.SetActive(false);
     }
 
     private void ActualizarPatrullaje()
@@ -237,6 +264,9 @@ public class BacteriaPerseguidor : MonoBehaviour
         if (jugador != null)
             transform.LookAt(new Vector3(jugador.position.x, transform.position.y, jugador.position.z));
 
+        if (imagenSangre1 != null)
+            imagenSangre1.SetActive(true);
+
         yield return StartCoroutine(EjecutarEnfoqueYTemblorCamara());
 
         GameOverManager manager = FindFirstObjectByType<GameOverManager>();
@@ -251,10 +281,19 @@ public class BacteriaPerseguidor : MonoBehaviour
         Vector3 posOriginal = camaraJugador != null ? camaraJugador.transform.localPosition : Vector3.zero;
         float fovOriginal = camaraJugador != null ? camaraJugador.fieldOfView : 60f;
         float tiempo = 0f;
+        bool segundaSangreActiva = false;
 
         while (tiempo < duracionSusto)
         {
-            float progresoSuave = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tiempo / duracionSusto));
+            float progreso = Mathf.Clamp01(tiempo / duracionSusto);
+            float progresoSuave = Mathf.SmoothStep(0f, 1f, progreso);
+
+            if (!segundaSangreActiva && progreso >= 0.4f)
+            {
+                segundaSangreActiva = true;
+                if (imagenSangre2 != null)
+                    imagenSangre2.SetActive(true);
+            }
 
             if (camaraJugador != null)
             {
@@ -300,5 +339,48 @@ public class BacteriaPerseguidor : MonoBehaviour
             audioCorazon.volume = 0f;
             audioCorazon.Stop();
         }
+    }
+
+    private IEnumerator DesvanecerAudioPersecucion()
+    {
+        float volumenInicio = audioEnemigo.volume;
+        float tiempo = 0f;
+
+        while (tiempo < duracionFadePersecucion)
+        {
+            tiempo += Time.deltaTime;
+            float t = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tiempo / duracionFadePersecucion));
+            audioEnemigo.volume = Mathf.Lerp(volumenInicio, 0f, t);
+            yield return null;
+        }
+
+        audioEnemigo.Stop();
+        audioEnemigo.volume = volumenOriginalPersecucion;
+        fadePersecucionCoroutine = null;
+    }
+
+    public void DesactivarEnemigo()
+    {
+        atrapado = true;
+        persiguiendo = false;
+        investigando = false;
+
+        if (agent != null && agent.isOnNavMesh)
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
+
+        if (animator != null)
+            animator.SetFloat("Velocidad", 0f);
+
+        if (fadePersecucionCoroutine != null)
+        {
+            StopCoroutine(fadePersecucionCoroutine);
+            fadePersecucionCoroutine = null;
+        }
+
+        UtilidadesJuego.DetenerAudio(audioEnemigo);
+        UtilidadesJuego.DetenerAudio(audioCorazon);
     }
 }

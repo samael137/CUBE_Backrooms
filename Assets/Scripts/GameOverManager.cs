@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 /// <summary>
 /// Administrador de la pantalla de Game Over y reinicio de partida.
@@ -18,7 +19,13 @@ public class GameOverManager : MonoBehaviour
     public void MostrarGameOver()
     {
         if (panelGameOver != null)
+        {
+            if (panelGameOver.TryGetComponent(out Image fondo))
+                fondo.color = Color.black;
+
+            panelGameOver.transform.SetAsLastSibling();
             panelGameOver.SetActive(true);
+        }
 
         UtilidadesJuego.ConfigurarCursor(false);
     }

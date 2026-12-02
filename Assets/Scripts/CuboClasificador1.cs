@@ -61,6 +61,9 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
 
     private void ActivarSaltoNoclip()
     {
+        foreach (BacteriaPerseguidor bacteria in FindObjectsByType<BacteriaPerseguidor>(FindObjectsSortMode.None))
+            bacteria.DesactivarEnemigo();
+
         if (inventarioJugador.TryGetComponent(out SimpleTerrorPlayer playerScript))
             playerScript.enabled = false;
 
