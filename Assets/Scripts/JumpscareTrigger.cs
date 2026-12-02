@@ -3,142 +3,102 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 /// <summary>
-/// Jumpscare clásico con sacudida violenta (shake) de imagen, sonido y oscurecimiento con desvanecimiento.
+/// Jumpscare clásico con sacudida de imagen, sonido y oscurecimiento con desvanecimiento.
 /// </summary>
 public class JumpscareTrigger : MonoBehaviour
 {
     [Header("Oscuridad Realista (Volume)")]
     public GameObject volumenOscuridad;
-    public float tiempoRetencionOscuridad = 1.0f; // Tiempo que queda oscuro tras quitarse la imagen
-    public float tiempoDesvanecimiento = 1.5f;     // Tiempo que tarda la luz en volver suavemente (fade out)
+    public float tiempoRetencionOscuridad = 1.0f;
+    public float tiempoDesvanecimiento = 1.5f;
 
     [Header("Elementos del Susto")]
-    public GameObject imagenSusto;       // La imagen en el Canvas
-    public AudioSource audioSusto;        // Sonido de grito/terror
-    public AudioSource audioLatido;       // Sonido de latido de corazón (opcional)
-    public float duracionSusto = 1.2f;    // Duración en segundos
+    public GameObject imagenSusto;
+    public AudioSource audioSusto;
+    public AudioSource audioLatido;
+    public float duracionSusto = 1.2f;
 
     [Header("Efecto de Sacudida (Shake)")]
-    public float fuerzaSacudida = 25f;    // Qué tan fuerte tiembla la imagen
+    public float fuerzaSacudida = 25f;
 
-    private bool yaSeActivo = false;
-    private Vector3 posicionOriginalImagen;
+    private bool yaSeActivo;
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Player") && !yaSeActivo)
-        {
-            yaSeActivo = true;
+        if (!other.CompareTag("Player") || yaSeActivo) return;
 
-            // Desactivar collider para evitar activaciones múltiples
-            Collider col = GetComponent<Collider>();
-            if (col != null)
-                col.enabled = false;
+        yaSeActivo = true;
+        if (TryGetComponent(out Collider col))
+            col.enabled = false;
 
-            StartCoroutine(EfectoSusto());
-        }
+        StartCoroutine(EfectoSusto());
     }
 
     private IEnumerator EfectoSusto()
     {
-        Volume vol = ActivarOscuridad();
-        ActivarImagenYSonidos();
+        Volume vol = null;
+        if (volumenOscuridad != null)
+        {
+            volumenOscuridad.SetActive(true);
+            vol = volumenOscuridad.GetComponent<Volume>();
+            if (vol != null) vol.weight = 1f;
+        }
 
-        yield return StartCoroutine(SacudirImagen());
+        Vector3 posOriginal = imagenSusto != null ? imagenSusto.transform.localPosition : Vector3.zero;
+        if (imagenSusto != null) imagenSusto.SetActive(true);
+        if (audioSusto != null) audioSusto.Play();
+        if (audioLatido != null) audioLatido.Play();
 
-        OcultarImagen();
+        float tiempo = 0f;
+        while (tiempo < duracionSusto)
+        {
+            if (imagenSusto != null)
+            {
+                imagenSusto.transform.localPosition = posOriginal + new Vector3(
+                    Random.Range(-fuerzaSacudida, fuerzaSacudida),
+                    Random.Range(-fuerzaSacudida, fuerzaSacudida),
+                    0f
+                );
+            }
+            tiempo += Time.deltaTime;
+            yield return null;
+        }
+
+        if (imagenSusto != null)
+        {
+            imagenSusto.transform.localPosition = posOriginal;
+            imagenSusto.SetActive(false);
+        }
 
         if (tiempoRetencionOscuridad > 0f)
             yield return new WaitForSeconds(tiempoRetencionOscuridad);
 
-        yield return StartCoroutine(DesvanecerOscuridad(vol));
-
-        RestaurarEstadoFinal(vol);
-        Destroy(gameObject);
-    }
-
-    private Volume ActivarOscuridad()
-    {
-        if (volumenOscuridad == null) return null;
-
-        volumenOscuridad.SetActive(true);
-        Volume vol = volumenOscuridad.GetComponent<Volume>();
-        if (vol != null)
-            vol.weight = 1f;
-
-        return vol;
-    }
-
-    private void ActivarImagenYSonidos()
-    {
-        if (imagenSusto != null)
+        if (tiempoDesvanecimiento > 0f)
         {
-            posicionOriginalImagen = imagenSusto.transform.localPosition;
-            imagenSusto.SetActive(true);
-        }
-
-        if (audioSusto != null)
-            audioSusto.Play();
-
-        if (audioLatido != null)
-            audioLatido.Play();
-    }
-
-    private IEnumerator SacudirImagen()
-    {
-        float tiempoPasado = 0f;
-        while (tiempoPasado < duracionSusto)
-        {
-            if (imagenSusto != null)
+            if (vol != null)
             {
-                float offsetX = Random.Range(-fuerzaSacudida, fuerzaSacudida);
-                float offsetY = Random.Range(-fuerzaSacudida, fuerzaSacudida);
-                imagenSusto.transform.localPosition = posicionOriginalImagen + new Vector3(offsetX, offsetY, 0f);
+                float fade = 0f;
+                while (fade < tiempoDesvanecimiento)
+                {
+                    fade += Time.deltaTime;
+                    vol.weight = Mathf.Lerp(1f, 0f, fade / tiempoDesvanecimiento);
+                    yield return null;
+                }
+                vol.weight = 0f;
             }
-
-            tiempoPasado += Time.deltaTime;
-            yield return null;
-        }
-    }
-
-    private void OcultarImagen()
-    {
-        if (imagenSusto == null) return;
-
-        imagenSusto.transform.localPosition = posicionOriginalImagen;
-        imagenSusto.SetActive(false);
-    }
-
-    private IEnumerator DesvanecerOscuridad(Volume vol)
-    {
-        if (tiempoDesvanecimiento <= 0f) yield break;
-
-        if (vol == null)
-        {
-            yield return new WaitForSeconds(tiempoDesvanecimiento);
-            yield break;
+            else
+            {
+                yield return new WaitForSeconds(tiempoDesvanecimiento);
+            }
         }
 
-        float tiempoFade = 0f;
-        while (tiempoFade < tiempoDesvanecimiento)
-        {
-            tiempoFade += Time.deltaTime;
-            vol.weight = Mathf.Lerp(1f, 0f, tiempoFade / tiempoDesvanecimiento);
-            yield return null;
-        }
-        vol.weight = 0f;
-    }
-
-    private void RestaurarEstadoFinal(Volume vol)
-    {
         if (volumenOscuridad != null)
         {
             volumenOscuridad.SetActive(false);
-            if (vol != null)
-                vol.weight = 1f;
+            if (vol != null) vol.weight = 1f;
         }
 
-        if (audioLatido != null && audioLatido.isPlaying)
-            audioLatido.Stop();
+        UtilidadesJuego.DetenerAudio(audioLatido);
+        Destroy(gameObject);
     }
 }

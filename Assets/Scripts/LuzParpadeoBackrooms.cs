@@ -2,25 +2,19 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Hace que una luz parpadee de forma aleatoria e independiente,
-/// con pausas largas entre cada evento de parpadeo.
+/// Parpadea la luz de forma fija (sin aleatoriedad) y luego la deja encendida un tiempo.
 /// </summary>
 [RequireComponent(typeof(Light))]
 public class LuzParpadeoBackrooms : MonoBehaviour
 {
-    [Header("Intervalo largo entre parpadeos (segundos)")]
-    public float tiempoMinEntreParpadeos = 8f;
-    public float tiempoMaxEntreParpadeos = 25f;
-
-    [Header("Duración de cada ráfaga de parpadeo")]
-    public int parpadeosMinPorRafaga = 2;
-    public int parpadeosMaxPorRafaga = 5;
-    public float velocidadParpadeoMin = 0.04f;
-    public float velocidadParpadeoMax = 0.14f;
+    [Header("Tiempos fijos (segundos)")]
+    public float tiempoSinParpadear = 10f;
+    public int cantidadParpadeos = 4;
+    public float duracionParpadeo = 0.08f;
 
     [Header("Intensidad al parpadear")]
     [Range(0f, 1f)]
-    public float intensidadMinima = 0.05f;
+    public float intensidadApagada = 0.05f;
 
     [Header("Opcional: Panel emisivo")]
     public Renderer rendererEmisivo;
@@ -34,41 +28,27 @@ public class LuzParpadeoBackrooms : MonoBehaviour
     {
         luz = GetComponent<Light>();
         intensidadOriginal = luz.intensity;
-
-        if (rendererEmisivo != null)
-        {
-            materialEmisivo = rendererEmisivo.material;
-            if (materialEmisivo.HasProperty("_EmissionColor"))
-                colorEmisionOriginal = materialEmisivo.GetColor("_EmissionColor");
-        }
-
+        UtilidadesJuego.PrepararEmision(rendererEmisivo, out materialEmisivo, out colorEmisionOriginal);
         StartCoroutine(CicloParpadeo());
     }
 
     IEnumerator CicloParpadeo()
     {
-        // Desfase inicial aleatorio para que no todas las luces empiecen igual
-        yield return new WaitForSeconds(Random.Range(0f, tiempoMaxEntreParpadeos));
+        WaitForSeconds esperaParpadeo = new WaitForSeconds(duracionParpadeo);
+        WaitForSeconds esperaFija = new WaitForSeconds(tiempoSinParpadear);
 
         while (true)
         {
-            int cantidad = Random.Range(parpadeosMinPorRafaga, parpadeosMaxPorRafaga + 1);
-
-            for (int i = 0; i < cantidad; i++)
+            for (int i = 0; i < cantidadParpadeos; i++)
             {
-                // Apagar / bajar intensidad
-                float factor = Random.Range(intensidadMinima, 0.35f);
-                AplicarIntensidad(factor);
-                yield return new WaitForSeconds(Random.Range(velocidadParpadeoMin, velocidadParpadeoMax));
+                AplicarIntensidad(intensidadApagada);
+                yield return esperaParpadeo;
 
-                // Encender de nuevo
                 AplicarIntensidad(1f);
-                yield return new WaitForSeconds(Random.Range(velocidadParpadeoMin, velocidadParpadeoMax));
+                yield return esperaParpadeo;
             }
 
-            // Esperar un buen rato hasta el próximo parpadeo
-            float espera = Random.Range(tiempoMinEntreParpadeos, tiempoMaxEntreParpadeos);
-            yield return new WaitForSeconds(espera);
+            yield return esperaFija;
         }
     }
 
@@ -77,7 +57,6 @@ public class LuzParpadeoBackrooms : MonoBehaviour
         if (luz != null)
             luz.intensity = intensidadOriginal * factor;
 
-        if (materialEmisivo != null && materialEmisivo.HasProperty("_EmissionColor"))
-            materialEmisivo.SetColor("_EmissionColor", colorEmisionOriginal * factor);
+        UtilidadesJuego.AplicarEmision(materialEmisivo, colorEmisionOriginal, factor);
     }
 }

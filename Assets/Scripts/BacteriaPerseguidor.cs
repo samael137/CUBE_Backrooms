@@ -4,30 +4,28 @@ using UnityEngine.AI;
 
 /// <summary>
 /// Control de IA para el enemigo Bacteria Perseguidor en los Backrooms.
-/// Patrulla por el escenario buscando al jugador. Al detectarlo, corre hacia él.
-/// Al atraparlo, frena, pasa a IDLE, enfoca la cámara a su cabeza y genera sacudida con rugido de muerte.
 /// </summary>
 [RequireComponent(typeof(NavMeshAgent))]
 public class BacteriaPerseguidor : MonoBehaviour
 {
     [Header("Objetivo")]
-    public Transform jugador;             // El objeto Player a perseguir
-    public Camera camaraJugador;          // La cámara en primera persona
+    public Transform jugador;
+    public Camera camaraJugador;
 
     [Header("Distancias")]
-    public float distanciaDeteccion = 12f; // Distancia para empezar a perseguir
-    public float distanciaAtaque = 2.0f;   // Distancia donde te atrapa frente a frente
+    public float distanciaDeteccion = 12f;
+    public float distanciaAtaque = 2.0f;
 
     [Header("Velocidades")]
-    public float velocidadPatrullaje = 1.8f;   // Velocidad al deambular
-    public float velocidadAlerta = 5.5f;       // Velocidad al ir a investigar un lugar
-    public float velocidadPersecucion = 3.6f;  // Velocidad al perseguir
+    public float velocidadPatrullaje = 1.8f;
+    public float velocidadAlerta = 5.5f;
+    public float velocidadPersecucion = 3.6f;
 
     [Header("Patrullaje / Deambular")]
     public bool patrullajeActivo = true;
-    public float radioPatrullaje = 15f;        // Radio alrededor para buscar nuevo destino
-    public float tiempoEsperaMin = 2.0f;       // Tiempo mínimo que espera al llegar a un punto
-    public float tiempoEsperaMax = 4.0f;       // Tiempo máximo que espera al llegar a un punto
+    public float radioPatrullaje = 15f;
+    public float tiempoEsperaMin = 2.0f;
+    public float tiempoEsperaMax = 4.0f;
 
     [Header("Animación")]
     public Animator animator;
@@ -43,24 +41,43 @@ public class BacteriaPerseguidor : MonoBehaviour
     public float volumenMaxCorazon = 1f;
 
     [Header("Muerte / Jumpscare")]
-    public Transform puntoCabeza;          // Hueso Bip001_Head
+    public Transform puntoCabeza;
     public float fuerzaTemblorCamara = 0.08f;
     public float duracionSusto = 4.0f;
-    public float fovZoomFinal = 38f;       // Zoom gradual y suave al ser atrapado
-    public GameObject panelGameOver;       // Panel de Game Over (Paso 3)
+    public float fovZoomFinal = 38f;
 
     private NavMeshAgent agent;
     private float aceleracionOriginal = 8f;
-    private bool persiguiendo = false;
-    private bool investigando = false;
-    private bool atrapado = false;
-    private bool esperandoEnPunto = false;
-    private float timerEspera = 0f;
+    private bool persiguiendo;
+    private bool investigando;
+    private bool atrapado;
+    private bool esperandoEnPunto;
+    private float timerEspera;
 
     void Start()
     {
-        InicializarAgenteYReferencias();
-        InicializarAudioPersecucion();
+        agent = GetComponent<NavMeshAgent>();
+        aceleracionOriginal = agent.acceleration;
+        ConfigurarAgente(patrullajeActivo ? velocidadPatrullaje : velocidadPersecucion, 0.5f, aceleracionOriginal);
+
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (jugador == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null) jugador = playerObj.transform;
+        }
+
+        if (camaraJugador == null && jugador != null)
+            camaraJugador = jugador.GetComponentInChildren<Camera>();
+
+        if (audioEnemigo != null && clipPersecucion != null)
+        {
+            audioEnemigo.clip = clipPersecucion;
+            audioEnemigo.loop = true;
+            audioEnemigo.playOnAwake = false;
+        }
 
         if (audioCorazon != null)
         {
@@ -74,16 +91,23 @@ public class BacteriaPerseguidor : MonoBehaviour
 
     void Update()
     {
-        if (atrapado) return; // Al atraparte, se frena y el Animator queda en Idle
+        if (atrapado) return;
 
         ActualizarLatidoCorazon();
-        ActualizarAnimacion(agent.velocity.magnitude);
 
-        if (IntentarPerseguirJugador())
-            return;
+        if (animator != null)
+            animator.SetFloat("Velocidad", agent.velocity.magnitude);
+
+        if (IntentarPerseguirJugador()) return;
 
         if (persiguiendo)
-            DetenerPersecucion();
+        {
+            persiguiendo = false;
+            ConfigurarAgente(velocidadPatrullaje, 0.5f, aceleracionOriginal);
+            UtilidadesJuego.DetenerAudio(audioEnemigo);
+            UtilidadesJuego.DetenerAudio(audioCorazon);
+            BuscarNuevoPuntoPatrulla();
+        }
 
         if (investigando)
         {
@@ -95,80 +119,40 @@ public class BacteriaPerseguidor : MonoBehaviour
             ActualizarPatrullaje();
     }
 
-    private void InicializarAgenteYReferencias()
+    private void ConfigurarAgente(float velocidad, float distanciaParada, float aceleracion)
     {
-        agent = GetComponent<NavMeshAgent>();
-        aceleracionOriginal = agent.acceleration;
-        agent.speed = patrullajeActivo ? velocidadPatrullaje : velocidadPersecucion;
-        agent.stoppingDistance = 0.5f;
-
-        if (animator == null)
-            animator = GetComponentInChildren<Animator>();
-
-        if (jugador == null)
-        {
-            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
-            if (playerObj != null)
-                jugador = playerObj.transform;
-        }
-
-        if (camaraJugador == null && jugador != null)
-            camaraJugador = jugador.GetComponentInChildren<Camera>();
+        agent.isStopped = false;
+        agent.speed = velocidad;
+        agent.stoppingDistance = distanciaParada;
+        agent.acceleration = aceleracion;
     }
 
-    private void InicializarAudioPersecucion()
-    {
-        if (audioEnemigo == null || clipPersecucion == null) return;
-
-        audioEnemigo.clip = clipPersecucion;
-        audioEnemigo.loop = true;
-        audioEnemigo.playOnAwake = false;
-    }
-
-    private void ActualizarAnimacion(float velocidadActual)
-    {
-        if (animator != null)
-            animator.SetFloat("Velocidad", velocidadActual);
-    }
-
-    /// <summary>
-    /// Comprueba si el jugador está dentro del rango de detección y gestiona la persecución o captura.
-    /// </summary>
     private bool IntentarPerseguirJugador()
     {
         if (jugador == null) return false;
 
-        float distanciaAlJugador = Vector3.Distance(transform.position, jugador.position);
-        if (distanciaAlJugador > distanciaDeteccion) return false;
+        float distancia = Vector3.Distance(transform.position, jugador.position);
+        if (distancia > distanciaDeteccion) return false;
 
         if (!persiguiendo)
-            IniciarPersecucion();
+        {
+            persiguiendo = true;
+            investigando = false;
+            esperandoEnPunto = false;
+            ConfigurarAgente(velocidadPersecucion, distanciaAtaque, aceleracionOriginal);
+
+            if (audioEnemigo != null && !audioEnemigo.isPlaying)
+                audioEnemigo.Play();
+        }
 
         agent.SetDestination(jugador.position);
 
-        if (distanciaAlJugador <= distanciaAtaque)
+        if (distancia <= distanciaAtaque)
             AtraparJugador();
 
         return true;
     }
 
-    private void IniciarPersecucion()
-    {
-        persiguiendo = true;
-        investigando = false;
-        esperandoEnPunto = false;
-        agent.isStopped = false;
-        agent.acceleration = aceleracionOriginal;
-        agent.speed = velocidadPersecucion;
-        agent.stoppingDistance = distanciaAtaque;
-
-        if (audioEnemigo != null && !audioEnemigo.isPlaying)
-            audioEnemigo.Play();
-    }
-
-    /// <summary>
-    /// Envía a la Bacteria de inmediato hacia un punto de alerta. Si llega y no ve al jugador, vuelve a deambular.
-    /// </summary>
     public void InvestigarLugar(Vector3 puntoObjetivo)
     {
         if (atrapado || persiguiendo || agent == null || !agent.isOnNavMesh) return;
@@ -177,10 +161,7 @@ public class BacteriaPerseguidor : MonoBehaviour
         {
             investigando = true;
             esperandoEnPunto = false;
-            agent.isStopped = false;
-            agent.acceleration = 20f;
-            agent.speed = velocidadAlerta;
-            agent.stoppingDistance = 0.5f;
+            ConfigurarAgente(velocidadAlerta, 0.5f, 20f);
             agent.SetDestination(hit.position);
         }
     }
@@ -188,143 +169,105 @@ public class BacteriaPerseguidor : MonoBehaviour
     private void ActualizarInvestigacion()
     {
         if (agent.pathPending) return;
+        if (agent.hasPath && agent.remainingDistance > agent.stoppingDistance + 0.3f) return;
 
-        if (!agent.hasPath || agent.remainingDistance <= agent.stoppingDistance + 0.3f)
-            FinalizarInvestigacion();
-    }
-
-    private void FinalizarInvestigacion()
-    {
         investigando = false;
         esperandoEnPunto = false;
-        agent.acceleration = aceleracionOriginal;
-        agent.speed = velocidadPatrullaje;
-        agent.stoppingDistance = 0.5f;
+        ConfigurarAgente(velocidadPatrullaje, 0.5f, aceleracionOriginal);
 
         if (patrullajeActivo)
             BuscarNuevoPuntoPatrulla();
     }
 
-    private void DetenerPersecucion()
-    {
-        persiguiendo = false;
-        agent.speed = velocidadPatrullaje;
-        agent.stoppingDistance = 0.5f;
-
-        if (audioEnemigo != null && audioEnemigo.isPlaying)
-            audioEnemigo.Stop();
-
-        if (audioCorazon != null && audioCorazon.isPlaying)
-            audioCorazon.Stop();
-
-        BuscarNuevoPuntoPatrulla();
-    }
-
     private void ActualizarPatrullaje()
     {
-        // Si no tiene ruta o está atascado, buscar nuevo punto
         if (!agent.hasPath && !esperandoEnPunto)
         {
             BuscarNuevoPuntoPatrulla();
             return;
         }
 
-        // Si ya llegó cerca del punto de patrullaje
-        if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance + 0.3f)
+        if (agent.pathPending || agent.remainingDistance > agent.stoppingDistance + 0.3f) return;
+
+        if (!esperandoEnPunto)
         {
-            if (!esperandoEnPunto)
-            {
-                esperandoEnPunto = true;
-                timerEspera = Random.Range(tiempoEsperaMin, tiempoEsperaMax);
-            }
-            else
-            {
-                timerEspera -= Time.deltaTime;
-                if (timerEspera <= 0f)
-                {
-                    esperandoEnPunto = false;
-                    BuscarNuevoPuntoPatrulla();
-                }
-            }
+            esperandoEnPunto = true;
+            timerEspera = Random.Range(tiempoEsperaMin, tiempoEsperaMax);
+            return;
+        }
+
+        timerEspera -= Time.deltaTime;
+        if (timerEspera <= 0f)
+        {
+            esperandoEnPunto = false;
+            BuscarNuevoPuntoPatrulla();
         }
     }
 
     private void BuscarNuevoPuntoPatrulla()
     {
-        Vector3 direccionAleatoria = Random.insideUnitSphere * radioPatrullaje;
-        direccionAleatoria += transform.position;
-
-        NavMeshHit hit;
-        if (NavMesh.SamplePosition(direccionAleatoria, out hit, radioPatrullaje, NavMesh.AllAreas))
-        {
+        Vector3 puntoAleatorio = transform.position + Random.insideUnitSphere * radioPatrullaje;
+        if (NavMesh.SamplePosition(puntoAleatorio, out NavMeshHit hit, radioPatrullaje, NavMesh.AllAreas))
             agent.SetDestination(hit.position);
-        }
     }
 
-    void AtraparJugador()
+    private void AtraparJugador()
     {
         atrapado = true;
         agent.isStopped = true;
         agent.velocity = Vector3.zero;
 
-        // 1. Poner a la bacteria en IDLE inmediatamente
         if (animator != null)
-        {
             animator.SetFloat("Velocidad", 0f);
-        }
 
-        // 2. Congelar movimiento del jugador
-        if (jugador != null)
-        {
-            SimpleTerrorPlayer scriptPlayer = jugador.GetComponent<SimpleTerrorPlayer>();
-            if (scriptPlayer != null)
-                scriptPlayer.enabled = false;
-        }
+        if (jugador != null && jugador.TryGetComponent(out SimpleTerrorPlayer scriptPlayer))
+            scriptPlayer.enabled = false;
 
         StartCoroutine(CinematicaMuerte());
     }
 
-    IEnumerator CinematicaMuerte()
+    private IEnumerator CinematicaMuerte()
     {
-        if (audioEnemigo != null && audioEnemigo.isPlaying)
-            audioEnemigo.Stop();
-
-        if (audioCorazon != null && audioCorazon.isPlaying)
-            audioCorazon.Stop();
+        UtilidadesJuego.DetenerAudio(audioEnemigo);
+        UtilidadesJuego.DetenerAudio(audioCorazon);
 
         if (audioGritoMuerte != null)
             audioGritoMuerte.Play();
 
-        // Que la bacteria mire fijamente al jugador
-        transform.LookAt(new Vector3(jugador.position.x, transform.position.y, jugador.position.z));
+        if (jugador != null)
+            transform.LookAt(new Vector3(jugador.position.x, transform.position.y, jugador.position.z));
 
         yield return StartCoroutine(EjecutarEnfoqueYTemblorCamara());
 
-        MostrarPantallaGameOver();
+        GameOverManager manager = FindFirstObjectByType<GameOverManager>();
+        if (manager != null)
+            manager.MostrarGameOver();
+        else
+            UtilidadesJuego.ConfigurarCursor(false);
     }
 
     private IEnumerator EjecutarEnfoqueYTemblorCamara()
     {
-        Vector3 posOriginalCamara = (camaraJugador != null) ? camaraJugador.transform.localPosition : Vector3.zero;
-        float fovOriginal = (camaraJugador != null) ? camaraJugador.fieldOfView : 60f;
+        Vector3 posOriginal = camaraJugador != null ? camaraJugador.transform.localPosition : Vector3.zero;
+        float fovOriginal = camaraJugador != null ? camaraJugador.fieldOfView : 60f;
         float tiempo = 0f;
 
         while (tiempo < duracionSusto)
         {
-            float progreso = Mathf.Clamp01(tiempo / duracionSusto);
-            float progresoSuave = Mathf.SmoothStep(0f, 1f, progreso);
+            float progresoSuave = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tiempo / duracionSusto));
 
             if (camaraJugador != null)
             {
-                Vector3 objetivo = (puntoCabeza != null) ? puntoCabeza.position : transform.position;
-                Vector3 dir = (objetivo - camaraJugador.transform.position).normalized;
-                Quaternion rotDeseada = Quaternion.LookRotation(dir);
+                Vector3 objetivo = puntoCabeza != null ? puntoCabeza.position : transform.position;
+                Quaternion rotDeseada = Quaternion.LookRotation((objetivo - camaraJugador.transform.position).normalized);
                 camaraJugador.transform.rotation = Quaternion.Slerp(camaraJugador.transform.rotation, rotDeseada, Time.deltaTime * 18f);
 
-                float temblorX = Random.Range(-fuerzaTemblorCamara, fuerzaTemblorCamara);
-                float temblorY = Random.Range(-fuerzaTemblorCamara, fuerzaTemblorCamara);
-                camaraJugador.transform.localPosition = posOriginalCamara + new Vector3(temblorX, temblorY, 0f);
-
+                Vector3 temblor = new Vector3(
+                    Random.Range(-fuerzaTemblorCamara, fuerzaTemblorCamara),
+                    Random.Range(-fuerzaTemblorCamara, fuerzaTemblorCamara),
+                    0f
+                );
+                camaraJugador.transform.localPosition = posOriginal + temblor;
                 camaraJugador.fieldOfView = Mathf.Lerp(fovOriginal, fovZoomFinal, progresoSuave);
             }
 
@@ -334,7 +277,7 @@ public class BacteriaPerseguidor : MonoBehaviour
 
         if (camaraJugador != null)
         {
-            camaraJugador.transform.localPosition = posOriginalCamara;
+            camaraJugador.transform.localPosition = posOriginal;
             camaraJugador.fieldOfView = fovZoomFinal;
         }
     }
@@ -344,40 +287,18 @@ public class BacteriaPerseguidor : MonoBehaviour
         if (audioCorazon == null || jugador == null) return;
 
         float distancia = Vector3.Distance(transform.position, jugador.position);
+        bool cerca = distancia <= distanciaCorazon;
+        float volumenObjetivo = cerca ? (1f - Mathf.Clamp01(distancia / distanciaCorazon)) * volumenMaxCorazon : 0f;
 
-        if (distancia <= distanciaCorazon)
-        {
-            float cercania = 1f - Mathf.Clamp01(distancia / distanciaCorazon);
-            if (!audioCorazon.isPlaying)
-                audioCorazon.Play();
+        if (cerca && !audioCorazon.isPlaying)
+            audioCorazon.Play();
 
-            audioCorazon.volume = Mathf.Lerp(audioCorazon.volume, cercania * volumenMaxCorazon, Time.deltaTime * 5f);
-        }
-        else if (audioCorazon.isPlaying)
-        {
-            audioCorazon.volume = Mathf.Lerp(audioCorazon.volume, 0f, Time.deltaTime * 5f);
-            if (audioCorazon.volume < 0.01f)
-            {
-                audioCorazon.volume = 0f;
-                audioCorazon.Stop();
-            }
-        }
-    }
+        audioCorazon.volume = Mathf.Lerp(audioCorazon.volume, volumenObjetivo, Time.deltaTime * 5f);
 
-    private void MostrarPantallaGameOver()
-    {
-        GameOverManager manager = FindFirstObjectByType<GameOverManager>();
-        if (manager != null)
+        if (!cerca && audioCorazon.isPlaying && audioCorazon.volume < 0.01f)
         {
-            manager.MostrarGameOver();
+            audioCorazon.volume = 0f;
+            audioCorazon.Stop();
         }
-        else if (panelGameOver != null)
-        {
-            panelGameOver.SetActive(true);
-            Cursor.lockState = CursorLockMode.None;
-            Cursor.visible = true;
-        }
-
-        Debug.Log(">>> PANTALLA GAME OVER <<<");
     }
 }

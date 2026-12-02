@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
 /// <summary>
-/// Controla el menú de inicio: reproduce la secuencia de videos al iniciar y la transición al salir.
+/// Controla el menú de inicio: secuencia de videos al iniciar y transición al salir.
 /// </summary>
 public class MenuInicioManager : MonoBehaviour
 {
@@ -21,107 +21,68 @@ public class MenuInicioManager : MonoBehaviour
     public VideoClip videoTransferencia;
     [Range(0.1f, 2f)] public float velocidadReproduccion = 1f;
 
-    private int pasoActual = 0; // 0 = intro, 1 = backrooms, 2 = transferencia -> jugar, 3 = transferencia -> salir
-    private bool reproduciendoVideo = false;
-    private bool accionFinalEjecutada = false;
+    private int pasoActual; // 0=intro, 1=backrooms, 2=transferencia->jugar, 3=transferencia->salir
+    private bool reproduciendoVideo;
+    private bool accionFinalEjecutada;
 
     private void Start()
     {
         Time.timeScale = 1f;
-        Cursor.lockState = CursorLockMode.None;
-        Cursor.visible = true;
+        UtilidadesJuego.ConfigurarCursor(false);
 
-        if (panelMenu != null)
-            panelMenu.SetActive(true);
-
-        if (pantallaVideo != null)
-            pantallaVideo.SetActive(false);
+        if (panelMenu != null) panelMenu.SetActive(true);
+        if (pantallaVideo != null) pantallaVideo.SetActive(false);
     }
 
     private void Update()
     {
         if (!reproduciendoVideo || accionFinalEjecutada) return;
+        if (!Input.GetKeyDown(KeyCode.Space) && !Input.GetKeyDown(KeyCode.Escape)) return;
 
-        if (Input.GetKeyDown(KeyCode.Space) || Input.GetKeyDown(KeyCode.Escape))
-        {
-            if (pasoActual == 3)
-                CerrarAplicacion();
-            else if (pasoActual < 2 && videoTransferencia != null)
-            {
-                pasoActual = 2;
-                ReproducirClip(videoTransferencia);
-            }
-            else
-                CargarJuego();
-        }
+        if (pasoActual == 3)
+            EjecutarAccionFinal(true);
+        else if (pasoActual < 2 && videoTransferencia != null)
+            ReproducirPaso(2, videoTransferencia);
+        else
+            EjecutarAccionFinal(false);
     }
 
-    /// <summary>
-    /// Asignar al botón "Iniciar" en el Canvas.
-    /// </summary>
     public void IniciarJuego()
     {
         if (accionFinalEjecutada || reproduciendoVideo) return;
 
-        if (videoPlayer == null || pantallaVideo == null)
+        if (videoPlayer != null && pantallaVideo != null)
         {
-            CargarJuego();
-            return;
+            if (videoIntro != null) { ActivarVideo(0, videoIntro); return; }
+            if (videoBackrooms != null) { ActivarVideo(1, videoBackrooms); return; }
+            if (videoTransferencia != null) { ActivarVideo(2, videoTransferencia); return; }
         }
 
-        PrepararPantallaVideo();
-
-        if (videoIntro != null)
-        {
-            pasoActual = 0;
-            ReproducirClip(videoIntro);
-        }
-        else if (videoBackrooms != null)
-        {
-            pasoActual = 1;
-            ReproducirClip(videoBackrooms);
-        }
-        else if (videoTransferencia != null)
-        {
-            pasoActual = 2;
-            ReproducirClip(videoTransferencia);
-        }
-        else
-        {
-            CargarJuego();
-        }
+        EjecutarAccionFinal(false);
     }
 
-    /// <summary>
-    /// Asignar al botón "Salir" en el Canvas.
-    /// </summary>
     public void SalirDelJuego()
     {
         if (accionFinalEjecutada || reproduciendoVideo) return;
 
         if (videoPlayer != null && pantallaVideo != null && videoTransferencia != null)
-        {
-            PrepararPantallaVideo();
-            pasoActual = 3;
-            ReproducirClip(videoTransferencia);
-            return;
-        }
-
-        CerrarAplicacion();
+            ActivarVideo(3, videoTransferencia);
+        else
+            EjecutarAccionFinal(true);
     }
 
-    private void PrepararPantallaVideo()
+    private void ActivarVideo(int paso, VideoClip clip)
     {
-        if (panelMenu != null)
-            panelMenu.SetActive(false);
-
+        if (panelMenu != null) panelMenu.SetActive(false);
         pantallaVideo.SetActive(true);
         reproduciendoVideo = true;
         videoPlayer.loopPointReached += AlTerminarVideo;
+        ReproducirPaso(paso, clip);
     }
 
-    private void ReproducirClip(VideoClip clip)
+    private void ReproducirPaso(int paso, VideoClip clip)
     {
+        pasoActual = paso;
         videoPlayer.clip = clip;
         videoPlayer.playbackSpeed = velocidadReproduccion;
         videoPlayer.Play();
@@ -129,55 +90,26 @@ public class MenuInicioManager : MonoBehaviour
 
     private void AlTerminarVideo(VideoPlayer source)
     {
-        if (pasoActual == 0)
-        {
-            if (videoBackrooms != null)
-            {
-                pasoActual = 1;
-                ReproducirClip(videoBackrooms);
-                return;
-            }
-            pasoActual = 1;
-        }
+        if (pasoActual == 0 && videoBackrooms != null) { ReproducirPaso(1, videoBackrooms); return; }
+        if (pasoActual <= 1 && videoTransferencia != null) { ReproducirPaso(2, videoTransferencia); return; }
 
-        if (pasoActual == 1 && videoTransferencia != null)
-        {
-            pasoActual = 2;
-            ReproducirClip(videoTransferencia);
-            return;
-        }
-
-        if (pasoActual == 3)
-            CerrarAplicacion();
-        else
-            CargarJuego();
+        EjecutarAccionFinal(pasoActual == 3);
     }
 
-    private void CargarJuego()
+    private void EjecutarAccionFinal(bool salir)
     {
         if (accionFinalEjecutada) return;
         accionFinalEjecutada = true;
-        DetenerVideo();
-        SceneManager.LoadScene(nombreEscenaJuego);
-    }
 
-    private void CerrarAplicacion()
-    {
-        if (accionFinalEjecutada) return;
-        accionFinalEjecutada = true;
-        DetenerVideo();
-        Application.Quit();
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#endif
-    }
-
-    private void DetenerVideo()
-    {
         if (videoPlayer != null)
         {
             videoPlayer.loopPointReached -= AlTerminarVideo;
             videoPlayer.Stop();
         }
+
+        if (salir)
+            UtilidadesJuego.SalirDelJuego();
+        else
+            SceneManager.LoadScene(nombreEscenaJuego);
     }
 }
