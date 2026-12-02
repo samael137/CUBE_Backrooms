@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Video;
@@ -16,9 +15,6 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
     [Header("Transición Noclip (Video)")]
     public GameObject pantallaTransicion;
     public VideoPlayer videoTransicion;
-
-    [Header("Aviso opcional si faltan piezas")]
-    public TMPro.TextMeshProUGUI textoAvisoFaltanPiezas;
 
     private bool yaActivado;
     private InventarioJugador inventarioJugador;
@@ -38,25 +34,10 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
         if (inventarioJugador == null)
             inventarioJugador = UtilidadesJuego.BuscarInventarioJugador();
 
-        if (inventarioJugador == null) return;
-
-        if (!inventarioJugador.TieneTodasLasPiezas())
-        {
-            if (textoAvisoFaltanPiezas != null)
-                StartCoroutine(MostrarAvisoFaltanPiezas());
-            return;
-        }
+        if (inventarioJugador == null || !inventarioJugador.TieneTodasLasPiezas()) return;
 
         yaActivado = true;
         ActivarSaltoNoclip();
-    }
-
-    private IEnumerator MostrarAvisoFaltanPiezas()
-    {
-        textoAvisoFaltanPiezas.gameObject.SetActive(true);
-        textoAvisoFaltanPiezas.text = $"Te faltan piezas ({inventarioJugador.piezasRecogidas}/{inventarioJugador.piezasNecesarias})";
-        yield return new WaitForSeconds(2f);
-        textoAvisoFaltanPiezas.gameObject.SetActive(false);
     }
 
     private void ActivarSaltoNoclip()

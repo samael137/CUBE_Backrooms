@@ -46,8 +46,6 @@ public class BacteriaPerseguidor : MonoBehaviour
     public float fuerzaTemblorCamara = 0.08f;
     public float duracionSusto = 4.0f;
     public float fovZoomFinal = 38f;
-    public GameObject imagenSangre1;
-    public GameObject imagenSangre2;
 
     private NavMeshAgent agent;
     private float aceleracionOriginal = 8f;
@@ -96,9 +94,6 @@ public class BacteriaPerseguidor : MonoBehaviour
 
         if (patrullajeActivo)
             BuscarNuevoPuntoPatrulla();
-
-        if (imagenSangre1 != null) imagenSangre1.SetActive(false);
-        if (imagenSangre2 != null) imagenSangre2.SetActive(false);
     }
 
     void Update()
@@ -201,9 +196,6 @@ public class BacteriaPerseguidor : MonoBehaviour
 
         if (patrullajeActivo)
             BuscarNuevoPuntoPatrulla();
-
-        if (imagenSangre1 != null) imagenSangre1.SetActive(false);
-        if (imagenSangre2 != null) imagenSangre2.SetActive(false);
     }
 
     private void ActualizarPatrullaje()
@@ -264,9 +256,6 @@ public class BacteriaPerseguidor : MonoBehaviour
         if (jugador != null)
             transform.LookAt(new Vector3(jugador.position.x, transform.position.y, jugador.position.z));
 
-        if (imagenSangre1 != null)
-            imagenSangre1.SetActive(true);
-
         yield return StartCoroutine(EjecutarEnfoqueYTemblorCamara());
 
         GameOverManager manager = FindFirstObjectByType<GameOverManager>();
@@ -281,19 +270,10 @@ public class BacteriaPerseguidor : MonoBehaviour
         Vector3 posOriginal = camaraJugador != null ? camaraJugador.transform.localPosition : Vector3.zero;
         float fovOriginal = camaraJugador != null ? camaraJugador.fieldOfView : 60f;
         float tiempo = 0f;
-        bool segundaSangreActiva = false;
 
         while (tiempo < duracionSusto)
         {
-            float progreso = Mathf.Clamp01(tiempo / duracionSusto);
-            float progresoSuave = Mathf.SmoothStep(0f, 1f, progreso);
-
-            if (!segundaSangreActiva && progreso >= 0.4f)
-            {
-                segundaSangreActiva = true;
-                if (imagenSangre2 != null)
-                    imagenSangre2.SetActive(true);
-            }
+            float progresoSuave = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tiempo / duracionSusto));
 
             if (camaraJugador != null)
             {
