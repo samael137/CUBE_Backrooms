@@ -1279,13 +1279,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d704cb1de15506b1f8025e9d3b7c02a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuInicioManager
-  nombreEscenaJuego: Juego
+  nombreEscenaJuego: Escena1
   panelMenu: {fileID: 1220705191}
   pantallaVideo: {fileID: 1222021109}
   videoPlayer: {fileID: 1846492564}
   videoIntro: {fileID: 32900000, guid: d668f89803ab72424a3d82e69618d0fb, type: 3}
   videoBackrooms: {fileID: 32900000, guid: e7038108e4da16aba938d7c923654630, type: 3}
-  velocidadReproduccion: 0.6
+  videoTransferencia: {fileID: 0}
+  velocidadReproduccion: 1
 --- !u!328 &1846492564
 VideoPlayer:
   m_ObjectHideFlags: 0

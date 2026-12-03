@@ -1,7 +1,6 @@
 {
   "dependencies": {
     "com.cqf.urpvolumetricfog": "https://github.com/CristianQiu/Unity-URP-Volumetric-Light.git",
-    "com.luci0n.crowfx": "file:/home/jher/Descargas/CrowFX-Unity-Image-Effects-main/CrowFX",
     "com.unity.ai.navigation": "2.0.14",
     "com.unity.cloud.gltfast": "6.21.0",
     "com.unity.collab-proxy": "2.13.6",
