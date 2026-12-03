@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using UnityEngine.Video;
 
 public class CuboClasificador1 : MonoBehaviour, IInteractuable
@@ -17,6 +18,7 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
     public VideoPlayer videoTransicion;
 
     private bool yaActivado;
+    private bool reproduciendoTransicion;
     private InventarioJugador inventarioJugador;
 
     private void Start()
@@ -25,6 +27,12 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
 
         if (pantallaTransicion != null) pantallaTransicion.SetActive(false);
         if (panelFinal != null) panelFinal.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if (reproduciendoTransicion && Input.GetKeyDown(KeyCode.Space))
+            TerminarVideoYContinuar();
     }
 
     public void Interactuar()
@@ -51,6 +59,7 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
         if (videoTransicion != null && pantallaTransicion != null)
         {
             pantallaTransicion.SetActive(true);
+            reproduciendoTransicion = true;
             videoTransicion.loopPointReached += AlTerminarTransicion;
             videoTransicion.Play();
             return;
@@ -61,7 +70,20 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
 
     private void AlTerminarTransicion(VideoPlayer source)
     {
-        videoTransicion.loopPointReached -= AlTerminarTransicion;
+        TerminarVideoYContinuar();
+    }
+
+    private void TerminarVideoYContinuar()
+    {
+        if (!reproduciendoTransicion) return;
+        reproduciendoTransicion = false;
+
+        if (videoTransicion != null)
+        {
+            videoTransicion.loopPointReached -= AlTerminarTransicion;
+            videoTransicion.Stop();
+        }
+
         FinalizarActivacion();
     }
 
@@ -70,6 +92,10 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
         if (panelFinal != null)
         {
             if (pantallaTransicion != null) pantallaTransicion.SetActive(false);
+            if (panelFinal.TryGetComponent(out Image fondo))
+                fondo.color = Color.black;
+
+            panelFinal.transform.SetAsLastSibling();
             panelFinal.SetActive(true);
             UtilidadesJuego.ConfigurarCursor(false);
             return;

@@ -3868,7 +3868,7 @@ GameObject:
   - component: {fileID: 1502725788}
   - component: {fileID: 1502725787}
   m_Layer: 0
-  m_Name: zona_peligro (1)
+  m_Name: zona_alerta_cubo
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4748,7 +4748,7 @@ GameObject:
   - component: {fileID: 1719352664}
   - component: {fileID: 1719352663}
   m_Layer: 0
-  m_Name: zona_peligro
+  m_Name: zona_alerta_esfera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
