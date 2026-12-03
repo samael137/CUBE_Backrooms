@@ -1,17 +1,11 @@
 using System.Collections;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 /// <summary>
-/// Jumpscare clásico con sacudida de imagen, sonido y oscurecimiento con desvanecimiento.
+/// Jumpscare clásico con sacudida de imagen, sonido y fog posterior con desvanecimiento gradual.
 /// </summary>
 public class JumpscareTrigger : MonoBehaviour
 {
-    [Header("Oscuridad Realista (Volume)")]
-    public GameObject volumenOscuridad;
-    public float tiempoRetencionOscuridad = 1.0f;
-    public float tiempoDesvanecimiento = 1.5f;
-
     [Header("Elementos del Susto")]
     public GameObject imagenSusto;
     public AudioSource audioSusto;
@@ -21,7 +15,23 @@ public class JumpscareTrigger : MonoBehaviour
     [Header("Efecto de Sacudida (Shake)")]
     public float fuerzaSacudida = 25f;
 
+    [Header("Fog después del Susto")]
+    public bool activarFogDespuesDelSusto = true;
+    [Range(0f, 2f)]
+    [Tooltip("Cantidad de fog después del susto (0 = sin cambio, 1 = normal, 2 = muy denso).")]
+    public float cantidadFog = 1f;
+    public float duracionAparicionFog = 0.35f;
+    public float duracionFog = 4.5f;
+    public float duracionDesvanecimientoFog = 2.5f;
+
     private bool yaSeActivo;
+    private Coroutine sustoCoroutine;
+
+    private void Start()
+    {
+        if (activarFogDespuesDelSusto)
+            ControladorFog.ObtenerOCrear();
+    }
 
     private void OnTriggerEnter(Collider other)
     {
@@ -31,19 +41,26 @@ public class JumpscareTrigger : MonoBehaviour
         if (TryGetComponent(out Collider col))
             col.enabled = false;
 
-        StartCoroutine(EfectoSusto());
+        sustoCoroutine = StartCoroutine(EfectoSusto());
+    }
+
+    public void DetenerSusto()
+    {
+        if (sustoCoroutine != null)
+        {
+            StopCoroutine(sustoCoroutine);
+            sustoCoroutine = null;
+        }
+
+        if (imagenSusto != null)
+            imagenSusto.SetActive(false);
+
+        UtilidadesJuego.DetenerAudio(audioSusto);
+        UtilidadesJuego.DetenerAudio(audioLatido);
     }
 
     private IEnumerator EfectoSusto()
     {
-        Volume vol = null;
-        if (volumenOscuridad != null)
-        {
-            volumenOscuridad.SetActive(true);
-            vol = volumenOscuridad.GetComponent<Volume>();
-            if (vol != null) vol.weight = 1f;
-        }
-
         Vector3 posOriginal = imagenSusto != null ? imagenSusto.transform.localPosition : Vector3.zero;
         if (imagenSusto != null) imagenSusto.SetActive(true);
         if (audioSusto != null) audioSusto.Play();
@@ -70,32 +87,17 @@ public class JumpscareTrigger : MonoBehaviour
             imagenSusto.SetActive(false);
         }
 
-        if (tiempoRetencionOscuridad > 0f)
-            yield return new WaitForSeconds(tiempoRetencionOscuridad);
-
-        if (tiempoDesvanecimiento > 0f)
+        if (activarFogDespuesDelSusto)
         {
-            if (vol != null)
-            {
-                float fade = 0f;
-                while (fade < tiempoDesvanecimiento)
-                {
-                    fade += Time.deltaTime;
-                    vol.weight = Mathf.Lerp(1f, 0f, fade / tiempoDesvanecimiento);
-                    yield return null;
-                }
-                vol.weight = 0f;
-            }
-            else
-            {
-                yield return new WaitForSeconds(tiempoDesvanecimiento);
-            }
-        }
+            ControladorFog.ObtenerOCrear().ActivarFogTemporal(
+                cantidadFog,
+                duracionAparicionFog,
+                duracionFog,
+                duracionDesvanecimientoFog
+            );
 
-        if (volumenOscuridad != null)
-        {
-            volumenOscuridad.SetActive(false);
-            if (vol != null) vol.weight = 1f;
+            if (duracionFog > 0f)
+                yield return new WaitForSeconds(duracionFog);
         }
 
         UtilidadesJuego.DetenerAudio(audioLatido);

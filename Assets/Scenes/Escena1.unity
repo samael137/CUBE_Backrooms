@@ -389,10 +389,10 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Intensity: 1.5
-  m_Range: 2
-  m_SpotAngle: 95.66864
-  m_InnerSpotAngle: 0
+  m_Intensity: 10
+  m_Range: 3
+  m_SpotAngle: 81.51515
+  m_InnerSpotAngle: 7.4930234
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
     m_Type: 0
@@ -1118,7 +1118,7 @@ MonoBehaviour:
   intensidadPulso: 1
   velocidadPulso: 1
   inclinacionLateral: 1
-  suavizadoMouse: 16
+  suavizadoMouse: 17
   luzLinterna: {fileID: 0}
   balanceoLinterna: 2.5
   inerciaGiroLinterna: 2.5
@@ -3282,7 +3282,7 @@ AudioSource:
   m_audioClip: {fileID: 0}
   m_Resource: {fileID: 8300000, guid: 5b6d77f65467961e4b5bd26832e544e1, type: 3}
   m_PlayOnAwake: 0
-  m_Volume: 0
+  m_Volume: 1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -3378,14 +3378,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 021e75fc1dd76256492eb4e88b002c2b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JumpscareTrigger
-  volumenOscuridad: {fileID: 1704589306}
-  tiempoRetencionOscuridad: 1.5
-  tiempoDesvanecimiento: 1.5
   imagenSusto: {fileID: 123293196}
   audioSusto: {fileID: 1298616270}
   audioLatido: {fileID: 1298616275}
   duracionSusto: 1
   fuerzaSacudida: 15
+  activarFogDespuesDelSusto: 1
+  cantidadFog: 0.3
+  duracionAparicionFog: 0.35
+  duracionFog: 4.5
+  duracionDesvanecimientoFog: 2.5
 --- !u!65 &1298616272
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -4057,6 +4059,11 @@ MonoBehaviour:
   audioCorazon: {fileID: 1591508499}
   distanciaCorazon: 14
   volumenMaxCorazon: 1
+  activarFogPersecucion: 1
+  cantidadFog: 0.5
+  distanciaFogPersecucion: 0
+  duracionAparicionFog: 0.8
+  duracionDesaparicionFog: 2.5
   puntoCabeza: {fileID: 1692780128}
   fuerzaTemblorCamara: 0.08
   duracionSusto: 3

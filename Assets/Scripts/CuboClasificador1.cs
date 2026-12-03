@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -54,7 +55,13 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
             bacteria.DesactivarEnemigo();
 
         if (inventarioJugador.TryGetComponent(out SimpleTerrorPlayer playerScript))
+        {
+            playerScript.DetenerSonidos();
             playerScript.enabled = false;
+        }
+
+        DetenerSonidosExteriores();
+        ControladorFog.ReiniciarSiExiste();
 
         if (videoTransicion != null && pantallaTransicion != null)
         {
@@ -102,5 +109,37 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
         }
 
         SceneManager.LoadScene(nombreEscenaDestino);
+    }
+
+    private void DetenerSonidosExteriores()
+    {
+        foreach (JumpscareTrigger susto in FindObjectsByType<JumpscareTrigger>(FindObjectsSortMode.None))
+            susto.DetenerSusto();
+
+        foreach (SonidoAleatorio3D sonidoAmbiental in FindObjectsByType<SonidoAleatorio3D>(FindObjectsSortMode.None))
+            sonidoAmbiental.DetenerSonido();
+
+        HashSet<AudioSource> fuentesVideo = ObtenerFuentesDeVideo();
+        foreach (AudioSource audio in FindObjectsByType<AudioSource>(FindObjectsSortMode.None))
+        {
+            if (!fuentesVideo.Contains(audio))
+                UtilidadesJuego.DetenerAudio(audio);
+        }
+    }
+
+    private HashSet<AudioSource> ObtenerFuentesDeVideo()
+    {
+        HashSet<AudioSource> fuentes = new HashSet<AudioSource>();
+        if (videoTransicion == null || videoTransicion.audioOutputMode != VideoAudioOutputMode.AudioSource)
+            return fuentes;
+
+        for (ushort i = 0; i < videoTransicion.controlledAudioTrackCount; i++)
+        {
+            AudioSource fuente = videoTransicion.GetTargetAudioSource(i);
+            if (fuente != null)
+                fuentes.Add(fuente);
+        }
+
+        return fuentes;
     }
 }

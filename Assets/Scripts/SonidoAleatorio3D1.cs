@@ -22,6 +22,13 @@ public class SonidoAleatorio3D : MonoBehaviour
         StartCoroutine(CicloSonido());
     }
 
+    public void DetenerSonido()
+    {
+        StopAllCoroutines();
+        UtilidadesJuego.DetenerAudio(audioSource);
+        enabled = false;
+    }
+
     IEnumerator CicloSonido()
     {
         while (true)

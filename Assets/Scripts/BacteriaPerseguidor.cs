@@ -41,6 +41,16 @@ public class BacteriaPerseguidor : MonoBehaviour
     public float distanciaCorazon = 14f;
     public float volumenMaxCorazon = 1f;
 
+    [Header("Fog en Persecución")]
+    public bool activarFogPersecucion = true;
+    [Range(0f, 2f)]
+    [Tooltip("Cantidad de fog durante la persecución (0 = sin cambio, 1 = normal, 2 = muy denso).")]
+    public float cantidadFog = 1f;
+    [Tooltip("Distancia máxima durante la persecución para activar el fog (0 = usar distanciaDeteccion).")]
+    public float distanciaFogPersecucion = 0f;
+    public float duracionAparicionFog = 0.8f;
+    public float duracionDesaparicionFog = 2.5f;
+
     [Header("Muerte / Jumpscare")]
     public Transform puntoCabeza;
     public float fuerzaTemblorCamara = 0.08f;
@@ -56,6 +66,7 @@ public class BacteriaPerseguidor : MonoBehaviour
     private bool atrapado;
     private bool esperandoEnPunto;
     private float timerEspera;
+    private ControladorFog controladorFog;
 
     void Start()
     {
@@ -94,6 +105,14 @@ public class BacteriaPerseguidor : MonoBehaviour
 
         if (patrullajeActivo)
             BuscarNuevoPuntoPatrulla();
+
+        controladorFog = ControladorFog.ObtenerOCrear();
+    }
+
+    private void OnDisable()
+    {
+        if (controladorFog != null)
+            controladorFog.LiberarFuente(GetInstanceID());
     }
 
     void Update()
@@ -105,7 +124,11 @@ public class BacteriaPerseguidor : MonoBehaviour
         if (animator != null)
             animator.SetFloat("Velocidad", agent.velocity.magnitude);
 
-        if (IntentarPerseguirJugador()) return;
+        if (IntentarPerseguirJugador())
+        {
+            ActualizarFogPersecucion();
+            return;
+        }
 
         if (persiguiendo)
         {
@@ -117,6 +140,8 @@ public class BacteriaPerseguidor : MonoBehaviour
 
             BuscarNuevoPuntoPatrulla();
         }
+
+        ActualizarFogPersecucion();
 
         if (investigando)
         {
@@ -362,5 +387,25 @@ public class BacteriaPerseguidor : MonoBehaviour
 
         UtilidadesJuego.DetenerAudio(audioEnemigo);
         UtilidadesJuego.DetenerAudio(audioCorazon);
+
+        if (controladorFog != null)
+            controladorFog.LiberarFuente(GetInstanceID());
+    }
+
+    private void ActualizarFogPersecucion()
+    {
+        if (controladorFog == null)
+            controladorFog = ControladorFog.ObtenerOCrear();
+
+        float rangoFog = distanciaFogPersecucion > 0f ? distanciaFogPersecucion : distanciaDeteccion;
+        bool cercaYPersiguiendo = activarFogPersecucion && !atrapado && persiguiendo && jugador != null &&
+                                  Vector3.Distance(transform.position, jugador.position) <= rangoFog;
+
+        controladorFog.EstablecerPersecucion(
+            GetInstanceID(),
+            cercaYPersiguiendo ? cantidadFog : 0f,
+            duracionAparicionFog,
+            duracionDesaparicionFog
+        );
     }
 }

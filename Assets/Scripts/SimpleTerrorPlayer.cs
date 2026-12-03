@@ -82,6 +82,17 @@ public class SimpleTerrorPlayer : MonoBehaviour
             StartCoroutine(AnimacionLevantarseDelSuelo());
     }
 
+    private void OnDisable()
+    {
+        DetenerSonidos();
+    }
+
+    public void DetenerSonidos()
+    {
+        UtilidadesJuego.DetenerAudio(audioRespiracion);
+        UtilidadesJuego.DetenerAudio(audioPasos);
+    }
+
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.Escape))
