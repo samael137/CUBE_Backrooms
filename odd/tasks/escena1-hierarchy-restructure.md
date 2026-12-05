@@ -303,14 +303,14 @@ Group gameplay logic by function.
 
 ### Actions
 
-- [ ] Create `Gameplay/Interactuables`.
-- [ ] Move `Caja_Cubo_Esfera` into `Interactuables`.
-- [ ] Move `Pieza_Cubo` into `Interactuables`.
-- [ ] Move `vitrina` into `Interactuables` (keep `Pieza_Esfera` as child of `vitrina`).
-- [ ] Create `Gameplay/Triggers`.
-- [ ] Move `zona_alerta_cubo` and `zona_alerta_esfera` into `Triggers` (rename consistently, e.g. `ZonaAlertaCubo`, `ZonaAlertaEsfera`).
-- [ ] Move `zona_sonidos` into `Gameplay` and rename to `PuntosSonido`; rename children consistently (`PuntoSonido`, `PuntoSonido1/2` or keep numbered style but consistent).
-- [ ] Move `jumpscares` into `Gameplay` and rename container/children consistently.
+- [x] Create `Gameplay/Interactuables`.
+- [x] Move `Caja_Cubo_Esfera` into `Interactuables`.
+- [x] Move `Pieza_Cubo` into `Interactuables`.
+- [x] Move `vitrina` into `Interactuables` (keep `Pieza_Esfera` as child of `vitrina`).
+- [x] Create `Gameplay/Triggers`.
+- [x] Move `zona_alerta_cubo` and `zona_alerta_esfera` into `Triggers` (rename consistently, e.g. `ZonaAlertaCubo`, `ZonaAlertaEsfera`).
+- [x] Move `zona_sonidos` into `Gameplay` and rename to `PuntosSonido`; rename children consistently (`PuntoSonido`, `PuntoSonido1/2` or keep numbered style but consistent).
+- [x] Move `jumpscares` into `Gameplay` and rename container/children consistently.
 
 ### Expected Result
 
@@ -332,12 +332,12 @@ Gameplay
 
 ### Review Checklist (Must Pass)
 
-- [ ] `Pieza_Esfera` is still a child of `Vitrina` (critical).
-- [ ] Interactable objects keep their components (colliders/scripts) and Inspector references.
-- [ ] Trigger objects keep their colliders/scripts and references.
-- [ ] Jumpscare objects keep their references (image/audio/targets) intact.
-- [ ] Sound points keep their components.
-- [ ] Play Mode: pickup, triggers, sounds, and jumpscares still work.
+- [x] `Pieza_Esfera` is still a child of `Vitrina` (critical).
+- [x] Interactable objects keep their components (colliders/scripts) and Inspector references.
+- [x] Trigger objects keep their colliders/scripts and references.
+- [x] Jumpscare objects keep their references (image/audio/targets) intact.
+- [x] Sound points keep their components.
+- [x] Play Mode: pickup, triggers, sounds, and jumpscares still work.
 
 ---
 
@@ -459,7 +459,7 @@ PostProcessing
 - [x] Part 2 — Systems and post-processing
 - [x] Part 3 — Player and enemies
 - [x] Part 4 — Environment
-- [ ] Part 5 — Gameplay
+- [x] Part 5 — Gameplay
 - [ ] Part 6 — FX / decals
 - [ ] Part 7 — UI / Canvas
 - [ ] Part 8 — Final cleanup and validation
