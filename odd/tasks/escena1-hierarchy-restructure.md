@@ -37,20 +37,20 @@ A clear hierarchy reduces mistakes when editing the scene, makes debugging faste
 ## Target Structure (Reference)
 
 ```text
-_Sistemas
+Sistemas
   GameOverManager
   EventSystem
   MusicaFondo
 
-_Jugador
+Jugador
   Player
     Camera
       SpotLight
 
-_Enemigos
+Enemigos
   Bacteria
 
-_Entorno
+Entorno
   Backrooms
     MitadSuperior
       ...
@@ -59,7 +59,7 @@ _Entorno
   Props
     Camacho
 
-_Gameplay
+Gameplay
   Interactuables
     CajaCuboEsfera
     PiezaCubo
@@ -79,7 +79,7 @@ _Gameplay
     Jumpscare (3)
     Jumpscare (4)
 
-_FX
+FX
   DecalsSangre
     Sangre
     Sangre (1)
@@ -90,7 +90,7 @@ _FX
     ...
   GraffitiCabra
 
-_UI
+UI
   Canvas
     HUD
       TextoContadorPiezas
@@ -109,7 +109,7 @@ _UI
       ImagenSangre
       ImagenSangre1
 
-_PostProcessing
+PostProcessing
   GlobalVolume
   GlobalVolumeVHS
 ```
@@ -159,30 +159,30 @@ Create the final top-level structure without moving gameplay-critical children y
 
 ### Actions
 
-- [ ] Create empty root objects: `_Sistemas`, `_Jugador`, `_Enemigos`, `_Entorno`, `_Gameplay`, `_FX`, `_UI`, `_PostProcessing`.
-- [ ] Keep names exactly consistent.
-- [ ] Do not delete or reparent existing objects yet.
+- [x] Create empty root objects: `Sistemas`, `Jugador`, `Enemigos`, `Entorno`, `Gameplay`, `FX`, `UI`, `PostProcessing`.
+- [x] Keep names exactly consistent.
+- [x] Do not delete or reparent existing objects yet.
 
 ### Expected Result
 
 ```text
-_Sistemas
-_Jugador
-_Enemigos
-_Entorno
-_Gameplay
-_FX
-_UI
-_PostProcessing
+Sistemas
+Jugador
+Enemigos
+Entorno
+Gameplay
+FX
+UI
+PostProcessing
 (existing scene objects still present)
 ```
 
 ### Review Checklist (Must Pass)
 
-- [ ] All 8 containers exist at root level.
-- [ ] Names are consistent (same style/prefix).
-- [ ] No existing object was moved or renamed yet.
-- [ ] Scene still saves.
+- [x] All 8 containers exist at root level.
+- [x] Names are consistent (same style/prefix).
+- [x] No existing object was moved or renamed yet.
+- [x] Scene still saves.
 
 ---
 
@@ -194,23 +194,23 @@ Isolate systems/audio and post-processing volumes.
 
 ### Actions
 
-- [ ] Move `GameOverManager` into `_Sistemas`.
-- [ ] Move `EventSystem` into `_Sistemas`.
-- [ ] Move `musica_fondo` into `_Sistemas` and rename to `MusicaFondo` (or agreed name).
-- [ ] Move `Global Volume` into `_PostProcessing` and rename to `GlobalVolume`.
-- [ ] Move `Global Volume_camaraVHS` into `_PostProcessing` and rename to `GlobalVolumeVHS`.
-- [ ] Decide `Directional Light`: if unused, remove it; if kept for debug, move to `_Sistemas` and rename clearly (e.g. `DirectionalLight_Debug`, disabled).
+- [ ] Move `GameOverManager` into `Sistemas`.
+- [ ] Move `EventSystem` into `Sistemas`.
+- [ ] Move `musica_fondo` into `Sistemas` and rename to `MusicaFondo` (or agreed name).
+- [ ] Move `Global Volume` into `PostProcessing` and rename to `GlobalVolume`.
+- [ ] Move `Global Volume_camaraVHS` into `PostProcessing` and rename to `GlobalVolumeVHS`.
+- [ ] Decide `Directional Light`: if unused, remove it; if kept for debug, move to `Sistemas` and rename clearly (e.g. `DirectionalLight_Debug`, disabled).
 
 ### Expected Result
 
 ```text
-_Sistemas
+Sistemas
   GameOverManager
   EventSystem
   MusicaFondo
   (optional) DirectionalLight_Debug
 
-_PostProcessing
+PostProcessing
   GlobalVolume
   GlobalVolumeVHS
 ```
@@ -233,20 +233,20 @@ Separate player and enemy actors clearly.
 
 ### Actions
 
-- [ ] Move `Player` into `_Jugador`.
+- [ ] Move `Player` into `Jugador`.
 - [ ] Confirm `Player` keeps `Camera` and `Spot Light` children.
-- [ ] Move `bacteria` into `_Enemigos` and rename to `Bacteria`.
+- [ ] Move `bacteria` into `Enemigos` and rename to `Bacteria`.
 - [ ] Keep `camacho` untouched for now (handled in Environment part).
 
 ### Expected Result
 
 ```text
-_Jugador
+Jugador
   Player
     Camera
       Spot Light
 
-_Enemigos
+Enemigos
   Bacteria
 ```
 
@@ -267,16 +267,16 @@ Keep environment geometry/props separated and readable.
 
 ### Actions
 
-- [ ] Move `backrooms` into `_Entorno`.
+- [ ] Move `backrooms` into `Entorno`.
 - [ ] Rename `backrooms` children to `MitadSuperior` and `MitadInferior` (or keep equivalent clear names).
 - [ ] Keep duplicated prefab names inside halves as-is unless you also update prefab naming safely; do not break prefab instances.
-- [ ] Create `Props` under `_Entorno`.
-- [ ] Move `camacho` into `_Entorno/Props` and rename to `Camacho`.
+- [ ] Create `Props` under `Entorno`.
+- [ ] Move `camacho` into `Entorno/Props` and rename to `Camacho`.
 
 ### Expected Result
 
 ```text
-_Entorno
+Entorno
   Backrooms
     MitadSuperior
       ...
@@ -303,19 +303,19 @@ Group gameplay logic by function.
 
 ### Actions
 
-- [ ] Create `_Gameplay/Interactuables`.
+- [ ] Create `Gameplay/Interactuables`.
 - [ ] Move `Caja_Cubo_Esfera` into `Interactuables`.
 - [ ] Move `Pieza_Cubo` into `Interactuables`.
 - [ ] Move `vitrina` into `Interactuables` (keep `Pieza_Esfera` as child of `vitrina`).
-- [ ] Create `_Gameplay/Triggers`.
+- [ ] Create `Gameplay/Triggers`.
 - [ ] Move `zona_alerta_cubo` and `zona_alerta_esfera` into `Triggers` (rename consistently, e.g. `ZonaAlertaCubo`, `ZonaAlertaEsfera`).
-- [ ] Move `zona_sonidos` into `_Gameplay` and rename to `PuntosSonido`; rename children consistently (`PuntoSonido`, `PuntoSonido1/2` or keep numbered style but consistent).
-- [ ] Move `jumpscares` into `_Gameplay` and rename container/children consistently.
+- [ ] Move `zona_sonidos` into `Gameplay` and rename to `PuntosSonido`; rename children consistently (`PuntoSonido`, `PuntoSonido1/2` or keep numbered style but consistent).
+- [ ] Move `jumpscares` into `Gameplay` and rename container/children consistently.
 
 ### Expected Result
 
 ```text
-_Gameplay
+Gameplay
   Interactuables
     CajaCuboEsfera
     PiezaCubo
@@ -349,16 +349,16 @@ Separate visual world FX from gameplay.
 
 ### Actions
 
-- [ ] Create `_FX/DecalsSangre`, `_FX/DecalsFlechas`, `_FX/GraffitiCabra` (or a similar clear structure).
-- [ ] Move `Grafitis/cabra` to `_FX/GraffitiCabra` (or keep object name `Cabra` under that group).
-- [ ] Move all children from `Grafitis/sangres` to `_FX/DecalsSangre`.
-- [ ] Move all children from `Grafitis/flechas` to `_FX/DecalsFlechas`.
+- [ ] Create `FX/DecalsSangre`, `FX/DecalsFlechas`, `FX/GraffitiCabra` (or a similar clear structure).
+- [ ] Move `Grafitis/cabra` to `FX/GraffitiCabra` (or keep object name `Cabra` under that group).
+- [ ] Move all children from `Grafitis/sangres` to `FX/DecalsSangre`.
+- [ ] Move all children from `Grafitis/flechas` to `FX/DecalsFlechas`.
 - [ ] Remove now-empty `Grafitis` container if it is empty.
 
 ### Expected Result
 
 ```text
-_FX
+FX
   DecalsSangre
     ...
   DecalsFlechas
@@ -372,7 +372,7 @@ _FX
 - [ ] All blood decals are present (same count as before).
 - [ ] All arrow decals are present (same count as before).
 - [ ] Cabra decal remains in the same world position.
-- [ ] No gameplay object was accidentally moved into `_FX`.
+- [ ] No gameplay object was accidentally moved into `FX`.
 - [ ] Play Mode: visuals look the same.
 
 ---
@@ -385,7 +385,7 @@ Make the Canvas readable by function.
 
 ### Actions
 
-- [ ] Move `Canvas` under `_UI` (or keep `Canvas` root but grouped; preferred: `_UI/Canvas`).
+- [ ] Move `Canvas` under `UI` (or keep `Canvas` root but grouped; preferred: `UI/Canvas`).
 - [ ] Create UI groups under Canvas: `HUD`, `GameOver`, `Transicion`, `JumpscareFX`.
 - [ ] Move `TextContadorPiezas` and `TextoAvisoInteraccion` into `HUD`.
 - [ ] Move `Panel_GameOver` into `GameOver`.
@@ -397,7 +397,7 @@ Make the Canvas readable by function.
 ### Expected Result
 
 ```text
-_UI
+UI
   Canvas
     HUD
     GameOver
@@ -431,14 +431,14 @@ Confirm the scene is clean, consistent, and safe.
 ### Final Expected Root
 
 ```text
-_Sistemas
-_Jugador
-_Enemigos
-_Entorno
-_Gameplay
-_FX
-_UI
-_PostProcessing
+Sistemas
+Jugador
+Enemigos
+Entorno
+Gameplay
+FX
+UI
+PostProcessing
 ```
 
 ### Final Review Checklist (Must Pass)
@@ -454,8 +454,8 @@ _PostProcessing
 
 ## Progress Log
 
-- [ ] Part 0 — Pre-flight
-- [ ] Part 1 — Top-level containers
+- [x] Part 0 — Pre-flight
+- [x] Part 1 — Top-level containers
 - [ ] Part 2 — Systems and post-processing
 - [ ] Part 3 — Player and enemies
 - [ ] Part 4 — Environment
