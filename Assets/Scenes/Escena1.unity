@@ -1051,13 +1051,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 307738802}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 89.256, y: 3.469, z: 171.45}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -18.609444, y: -0.18501997, z: -12.147751}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 179250775}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1586741573}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &307738806
 AudioSource:
@@ -3388,7 +3388,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1679365208}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_LocalScale.x
@@ -3400,19 +3400,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.93813
+      value: 0.9381301
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 88.977
+      value: -18.888443
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.4953
+      value: -1.15872
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 185.39
+      value: 1.7922516
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3448,7 +3448,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: d8826253109a75d90abcb6bc766c158f, type: 2}
     - target: {fileID: 919132149155446097, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_Name
-      value: bacteria
+      value: Bacteria
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4364,7 +4364,8 @@ Transform:
   m_LocalPosition: {x: 107.86544, y: 3.65402, z: 183.59775}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 307738805}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1591178529 stripped
@@ -4752,6 +4753,11 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!4 &1591508500 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
+  m_PrefabInstance: {fileID: 1228254764}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1603013060 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1965610894108877005, guid: 1f89987181b70288db329d00099ecb99, type: 3}
@@ -5109,7 +5115,8 @@ Transform:
   m_LocalPosition: {x: 107.86544, y: 3.65402, z: 183.59775}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1591508500}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1692630749
@@ -7116,10 +7123,8 @@ SceneRoots:
   m_Roots:
   - {fileID: 410087041}
   - {fileID: 144509368}
-  - {fileID: 307738805}
   - {fileID: 11377398}
   - {fileID: 1871490637}
-  - {fileID: 1228254764}
   - {fileID: 1709540087}
   - {fileID: 1719352665}
   - {fileID: 1502725789}

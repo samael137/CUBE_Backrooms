@@ -233,10 +233,10 @@ Separate player and enemy actors clearly.
 
 ### Actions
 
-- [ ] Move `Player` into `Jugador`.
-- [ ] Confirm `Player` keeps `Camera` and `Spot Light` children.
-- [ ] Move `bacteria` into `Enemigos` and rename to `Bacteria`.
-- [ ] Keep `camacho` untouched for now (handled in Environment part).
+- [x] Move `Player` into `Jugador`.
+- [x] Confirm `Player` keeps `Camera` and `Spot Light` children.
+- [x] Move `bacteria` into `Enemigos` and rename to `Bacteria`.
+- [x] Keep `camacho` untouched for now (handled in Environment part).
 
 ### Expected Result
 
@@ -252,10 +252,10 @@ Enemigos
 
 ### Review Checklist (Must Pass)
 
-- [ ] Player hierarchy is unchanged internally.
-- [ ] Player camera and spotlight are still children of Player/Camera as before.
-- [ ] Bacteria references (if any) remain valid in Inspector.
-- [ ] Enter Play Mode: player spawns/works normally, camera works, no missing reference errors.
+- [x] Player hierarchy is unchanged internally.
+- [x] Player camera and spotlight are still children of Player/Camera as before.
+- [x] Bacteria references (if any) remain valid in Inspector (references are by component/fileID, not name).
+- [x] Enter Play Mode: player spawns/works normally, camera works, no missing reference errors (user validated).
 
 ---
 
@@ -457,7 +457,7 @@ PostProcessing
 - [x] Part 0 — Pre-flight
 - [x] Part 1 — Top-level containers
 - [x] Part 2 — Systems and post-processing
-- [ ] Part 3 — Player and enemies
+- [x] Part 3 — Player and enemies
 - [ ] Part 4 — Environment
 - [ ] Part 5 — Gameplay
 - [ ] Part 6 — FX / decals
