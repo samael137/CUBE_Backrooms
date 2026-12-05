@@ -385,14 +385,14 @@ Make the Canvas readable by function.
 
 ### Actions
 
-- [ ] Move `Canvas` under `UI` (or keep `Canvas` root but grouped; preferred: `UI/Canvas`).
-- [ ] Create UI groups under Canvas: `HUD`, `GameOver`, `Transicion`, `JumpscareFX`.
-- [ ] Move `TextContadorPiezas` and `TextoAvisoInteraccion` into `HUD`.
-- [ ] Move `Panel_GameOver` into `GameOver`.
-- [ ] Move `PantallaTransicion` into `Transicion`.
-- [ ] Move `Imagen_susto`, `Image_sangre`, `Image_sangre1` into `JumpscareFX`.
-- [ ] Rename UI objects consistently (recommended): `TextoAvisoInteraccion`, `TextoContadorPiezas`, `PanelGameOver`, `TextoMuerto`, `BotonReiniciar`, `BotonSalir`, `TextoReiniciar`, `TextoSalir`, `PantallaTransicion`, `ImagenSusto`, `ImagenSangre`, `ImagenSangre1`.
-- [ ] Do not break UI object references used by scripts.
+- [x] Move `Canvas` under `UI` (or keep `Canvas` root but grouped; preferred: `UI/Canvas`).
+- [x] Create UI groups under Canvas: `HUD`, `GameOver`, `Transicion`, `JumpscareFX`.
+- [x] Move `TextContadorPiezas` and `TextoAvisoInteraccion` into `HUD`.
+- [x] Move `Panel_GameOver` into `GameOver`.
+- [x] Move `PantallaTransicion` into `Transicion`.
+- [x] Move `Imagen_susto`, `Image_sangre`, `Image_sangre1` into `JumpscareFX`.
+- [x] Rename UI objects consistently (recommended): `TextoAvisoInteraccion`, `TextoContadorPiezas`, `PanelGameOver`, `TextoMuerto`, `BotonReiniciar`, `BotonSalir`, `TextoReiniciar`, `TextoSalir`, `PantallaTransicion`, `ImagenSusto`, `ImagenSangre`, `ImagenSangre1`.
+- [x] Do not break UI object references used by scripts.
 
 ### Expected Result
 
@@ -407,10 +407,10 @@ UI
 
 ### Review Checklist (Must Pass)
 
-- [ ] All UI elements still exist (none lost during reparent).
-- [ ] Script references to UI (counter, interaction text, game over panel, jumpscare image, transition screen) are still assigned.
-- [ ] Canvas still renders correctly.
-- [ ] Play Mode: HUD shows, interaction text appears, game over screen works, jumpscare/transition visuals still work.
+- [x] All UI elements still exist (none lost during reparent).
+- [x] Script references to UI (counter, interaction text, game over panel, jumpscare image, transition screen) are still assigned.
+- [x] Canvas still renders correctly.
+- [x] Play Mode: HUD shows, interaction text appears, game over screen works, jumpscare/transition visuals still work.
 
 ---
 
@@ -461,7 +461,7 @@ PostProcessing
 - [x] Part 4 — Environment
 - [x] Part 5 — Gameplay
 - [x] Part 6 — FX / decals
-- [ ] Part 7 — UI / Canvas
+- [x] Part 7 — UI / Canvas
 - [ ] Part 8 — Final cleanup and validation
 
 ## Notes / Issues Found
