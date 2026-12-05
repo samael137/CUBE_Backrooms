@@ -37,6 +37,7 @@ When opening `Escena1`, the console shows:
 - Do not increase shadow cost blindly.
 - Prefer disabling unnecessary shadows over increasing atlas size.
 - Validate in Unity after each part.
+- Do this work on a separate branch (recommended: `fix/console-errors-escena1`), not directly on `main`.
 
 ## Working Rules (Apply to Every Part)
 
@@ -55,6 +56,7 @@ Confirm the exact errors and capture a clean baseline.
 
 ### Actions
 
+- [ ] Create/switch to a separate branch for this fix (recommended: `fix/console-errors-escena1`).
 - [ ] Open `Assets/Scenes/Escena1.unity`.
 - [ ] Open Console and Clear it.
 - [ ] Reproduce by reopening scene / entering Play Mode / focusing Game View as needed.
