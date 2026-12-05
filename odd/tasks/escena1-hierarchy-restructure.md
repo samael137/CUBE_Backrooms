@@ -422,11 +422,11 @@ Confirm the scene is clean, consistent, and safe.
 
 ### Actions
 
-- [ ] Remove empty old containers left behind (only if empty and no longer needed).
-- [ ] Confirm no loose objects remain at root except the intended top-level containers.
-- [ ] Confirm naming consistency across the scene.
-- [ ] Save scene.
-- [ ] Run a full Play Mode smoke test.
+- [x] Remove empty old containers left behind (only if empty and no longer needed).
+- [x] Confirm no loose objects remain at root except the intended top-level containers.
+- [x] Confirm naming consistency across the scene.
+- [x] Save scene.
+- [x] Run a full Play Mode smoke test (user validated).
 
 ### Final Expected Root
 
@@ -443,14 +443,14 @@ PostProcessing
 
 ### Final Review Checklist (Must Pass)
 
-- [ ] Root contains only the intended top-level containers.
-- [ ] No `Missing` references in inspected components.
-- [ ] Player movement/camera works.
-- [ ] Interactions/pickups work.
-- [ ] Triggers/sounds/jumpscares work.
-- [ ] Enemy behavior starts as before.
-- [ ] UI (HUD, game over, transition) works.
-- [ ] Scene saves cleanly.
+- [x] Root contains only the intended top-level containers.
+- [x] No `Missing` references in inspected components (user validated).
+- [x] Player movement/camera works (user validated).
+- [x] Interactions/pickups work (user validated).
+- [x] Triggers/sounds/jumpscares work (user validated).
+- [x] Enemy behavior starts as before (user validated).
+- [x] UI (HUD, game over, transition) works (user validated).
+- [x] Scene saves cleanly.
 
 ## Progress Log
 
@@ -462,7 +462,7 @@ PostProcessing
 - [x] Part 5 — Gameplay
 - [x] Part 6 — FX / decals
 - [x] Part 7 — UI / Canvas
-- [ ] Part 8 — Final cleanup and validation
+- [x] Part 8 — Final cleanup and validation
 
 ## Notes / Issues Found
 
