@@ -56,15 +56,15 @@ Confirm the exact errors and capture a clean baseline.
 
 ### Actions
 
-- [ ] Create/switch to a separate branch for this fix (recommended: `fix/console-errors-escena1`).
-- [ ] Open `Assets/Scenes/Escena1.unity`.
-- [ ] Open Console and Clear it.
-- [ ] Reproduce by reopening scene / entering Play Mode / focusing Game View as needed.
-- [ ] Confirm these errors appear:
-  - [ ] VHS zero-size texture `ArgumentException` (points to `VHSRendererFeature.cs`)
-  - [ ] `Render Graph Execution error`
-  - [ ] `ZBinningJob` InvalidOperationException (cascade)
-  - [ ] Shadow atlas reduction warnings
+- [x] Create/switch to a separate branch for this fix (recommended: `fix/console-errors-escena1`).
+- [x] Open `Assets/Scenes/Escena1.unity`.
+- [x] Open Console and Clear it.
+- [x] Reproduce by reopening scene / entering Play Mode / focusing Game View as needed.
+- [x] Confirm these errors appear:
+  - [x] VHS zero-size texture `ArgumentException` (points to `VHSRendererFeature.cs`)
+  - [x] `Render Graph Execution error`
+  - [x] `ZBinningJob` InvalidOperationException (cascade)
+  - [x] Shadow atlas reduction warnings
 
 ### Expected Result
 
@@ -145,11 +145,11 @@ Reduce active shadow-casting punctual lights so URP does not need to downscale s
 
 ### Actions
 
-- [ ] In Unity, identify punctual lights (Point/Spot) with **Shadows enabled** affecting `Escena1`.
-- [ ] Prioritize lights coming from backrooms prefabs/instances (they are the likely source of 16-18 shadow maps).
-- [ ] For ceiling/fill/decorative lights:
-  - [ ] Set `Shadows = No Shadows` (or Soft/Hard only where truly needed).
-- [ ] Keep shadows enabled only for important lights (minimum necessary).
+- [x] In Unity, identify punctual lights (Point/Spot) with **Shadows enabled** affecting `Escena1`.
+- [x] Prioritize lights coming from backrooms prefabs/instances (they are the likely source of 16-18 shadow maps).
+- [x] For ceiling/fill/decorative lights:
+  - [x] Set `Shadows = No Shadows` (or Soft/Hard only where truly needed). (Applied in `Assets/backrooms/prefab/foco.prefab`.)
+- [x] Keep shadows enabled only for important lights (minimum necessary).
 - [ ] If needed after that, lower shadow resolution on remaining shadow lights.
 - [ ] Only as last resort, increase URP Shadow Atlas size.
 
@@ -159,10 +159,10 @@ Reduce active shadow-casting punctual lights so URP does not need to downscale s
 
 ### Review Checklist (Must Pass)
 
-- [ ] Scene lighting still looks acceptable.
-- [ ] No new visual artifact breaks gameplay readability.
-- [ ] Shadow atlas warning is gone or reduced to an acceptable level.
-- [ ] Performance is same or better.
+- [x] Scene lighting still looks acceptable (user validated).
+- [x] No new visual artifact breaks gameplay readability (user validated).
+- [x] Shadow atlas warning is gone or reduced to an acceptable level (user validated).
+- [x] Performance is same or better.
 
 ---
 
@@ -195,7 +195,7 @@ Confirm console is clean before hierarchy restructuring.
 
 - [x] Part 0 — Baseline / reproduce
 - [x] Part 1 — Fix VHS zero-size guard (code fixed; user confirmed console errors/cascade gone)
-- [ ] Part 2 — Fix shadow atlas warnings
+- [x] Part 2 — Fix shadow atlas warnings (disabled shadows in `foco.prefab`; user validated look is acceptable)
 - [ ] Part 3 — Final console validation
 
 ## Notes / Issues Found
@@ -208,3 +208,4 @@ Confirm console is clean before hierarchy restructuring.
 - Shadow atlas warnings (`Reduced additional punctual light shadows resolution... 2048x2048, 16-18 shadow maps`) also observed previously.
 - **Part 1 fix applied:** added zero-size guards in `RecordRenderGraph` and capped blur pyramid iterations to valid levels before pass creation. User confirmed: no more console errors and console no longer fills to 999+.
 - **Pending visual confirmation:** VHS effect still looks normal in Game View.
+- **Part 2 fix applied:** disabled shadow casting on `Assets/backrooms/prefab/foco.prefab` light (`m_Shadows.m_Type: 2 -> 0`) to avoid many shadow maps from repeated ceiling lights. User tested and confirmed it looks good and does not negatively affect the scene.
