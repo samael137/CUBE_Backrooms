@@ -128,7 +128,7 @@ int lrHeight = Mathf.Max(1, Mathf.Min(480, halfHeight));
 - [x] Unity compiles without errors.
 - [x] Open `Escena1` and clear console: VHS zero-size error does not appear.
 - [x] No render-graph cascade errors appear.
-- [ ] VHS effect still works in Game View (visual check).
+- [x] VHS effect still works in Game View (visual check, user confirmed no issues).
 
 ---
 
@@ -174,11 +174,11 @@ Confirm console is clean before hierarchy restructuring.
 
 ### Actions
 
-- [ ] Save modified code/assets/scene.
-- [ ] Clear Console.
-- [ ] Reopen `Escena1`.
-- [ ] Enter Play Mode once.
-- [ ] Exit Play Mode.
+- [x] Save modified code/assets/scene.
+- [x] Clear Console.
+- [x] Reopen `Escena1`.
+- [x] Enter Play Mode once.
+- [x] Exit Play Mode.
 
 ### Expected Result
 
@@ -186,17 +186,17 @@ Confirm console is clean before hierarchy restructuring.
 
 ### Review Checklist (Must Pass)
 
-- [ ] No `VHSRendererFeature` zero-size error.
-- [ ] No render graph cascade errors.
-- [ ] No shadow atlas reduction warnings (preferred).
-- [ ] Scene is ready for hierarchy restructuring (Part 0 of `escena1-hierarchy-restructure.md`).
+- [x] No `VHSRendererFeature` zero-size error.
+- [x] No render graph cascade errors.
+- [x] No shadow atlas reduction warnings (preferred).
+- [x] Scene is ready for hierarchy restructuring (Part 0 of `escena1-hierarchy-restructure.md`).
 
 ## Progress Log
 
 - [x] Part 0 — Baseline / reproduce
 - [x] Part 1 — Fix VHS zero-size guard (code fixed; user confirmed console errors/cascade gone)
 - [x] Part 2 — Fix shadow atlas warnings (disabled shadows in `foco.prefab`; user validated look is acceptable)
-- [ ] Part 3 — Final console validation
+- [x] Part 3 — Final console validation (user confirmed original errors/warnings no longer appear)
 
 ## Notes / Issues Found
 
@@ -209,3 +209,4 @@ Confirm console is clean before hierarchy restructuring.
 - **Part 1 fix applied:** added zero-size guards in `RecordRenderGraph` and capped blur pyramid iterations to valid levels before pass creation. User confirmed: no more console errors and console no longer fills to 999+.
 - **Pending visual confirmation:** VHS effect still looks normal in Game View.
 - **Part 2 fix applied:** disabled shadow casting on `Assets/backrooms/prefab/foco.prefab` light (`m_Shadows.m_Type: 2 -> 0`) to avoid many shadow maps from repeated ceiling lights. User tested and confirmed it looks good and does not negatively affect the scene.
+- **Part 3 validation:** user confirmed original console errors/warnings are gone. A separate unrelated warning remains: `BoxCollider does not support negative scale...` on `zona_alerta_cubo` (negative scale on BoxCollider), to fix separately.
