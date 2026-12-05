@@ -349,11 +349,11 @@ Separate visual world FX from gameplay.
 
 ### Actions
 
-- [ ] Create `FX/DecalsSangre`, `FX/DecalsFlechas`, `FX/GraffitiCabra` (or a similar clear structure).
-- [ ] Move `Grafitis/cabra` to `FX/GraffitiCabra` (or keep object name `Cabra` under that group).
-- [ ] Move all children from `Grafitis/sangres` to `FX/DecalsSangre`.
-- [ ] Move all children from `Grafitis/flechas` to `FX/DecalsFlechas`.
-- [ ] Remove now-empty `Grafitis` container if it is empty.
+- [x] Create `FX/DecalsSangre`, `FX/DecalsFlechas`, `FX/GraffitiCabra` (or a similar clear structure).
+- [x] Move `Grafitis/cabra` to `FX/GraffitiCabra` (or keep object name `Cabra` under that group).
+- [x] Move all children from `Grafitis/sangres` to `FX/DecalsSangre`.
+- [x] Move all children from `Grafitis/flechas` to `FX/DecalsFlechas`.
+- [x] Remove now-empty `Grafitis` container if it is empty.
 
 ### Expected Result
 
@@ -369,11 +369,11 @@ FX
 
 ### Review Checklist (Must Pass)
 
-- [ ] All blood decals are present (same count as before).
-- [ ] All arrow decals are present (same count as before).
-- [ ] Cabra decal remains in the same world position.
-- [ ] No gameplay object was accidentally moved into `FX`.
-- [ ] Play Mode: visuals look the same.
+- [x] All blood decals are present (same count as before).
+- [x] All arrow decals are present (same count as before).
+- [x] Cabra decal remains in the same world position.
+- [x] No gameplay object was accidentally moved into `FX`.
+- [x] Play Mode: visuals look the same.
 
 ---
 
@@ -460,7 +460,7 @@ PostProcessing
 - [x] Part 3 — Player and enemies
 - [x] Part 4 — Environment
 - [x] Part 5 — Gameplay
-- [ ] Part 6 — FX / decals
+- [x] Part 6 — FX / decals
 - [ ] Part 7 — UI / Canvas
 - [ ] Part 8 — Final cleanup and validation
 
