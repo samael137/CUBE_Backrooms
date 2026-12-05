@@ -89,16 +89,16 @@ Prevent `VHSRendererFeature` from creating render textures when camera texture s
 
 ### Actions
 
-- [ ] Open `VHSRendererFeature.cs`.
-- [ ] In `RecordRenderGraph(...)`, after getting `camTexDesc`, add a guard:
-  - [ ] If `camTexDesc.width <= 0 || camTexDesc.height <= 0`, return early.
-- [ ] Guard derived sizes used for texture creation:
-  - [ ] `halfWidth/halfHeight` must be > 0 before use.
-  - [ ] `lrWidth/lrHeight` must be > 0 before creating noise texture.
-- [ ] Guard blur pyramid loop:
-  - [ ] Skip/stop when `w <= 0 || h <= 0`.
-  - [ ] Ensure no `renderGraph.CreateTexture(...)` is called with zero dimensions.
-- [ ] Keep existing VHS behavior unchanged for valid sizes.
+- [x] Open `VHSRendererFeature.cs`.
+- [x] In `RecordRenderGraph(...)`, after getting `camTexDesc`, add a guard:
+  - [x] If `camTexDesc.width <= 0 || camTexDesc.height <= 0`, return early.
+- [x] Guard derived sizes used for texture creation:
+  - [x] `halfWidth/halfHeight` must be > 0 before use.
+  - [x] `lrWidth/lrHeight` must be > 0 before creating noise texture.
+- [x] Guard blur pyramid loop:
+  - [x] Skip/stop when `w <= 0 || h <= 0`.
+  - [x] Ensure no `renderGraph.CreateTexture(...)` is called with zero dimensions.
+- [x] Keep existing VHS behavior unchanged for valid sizes.
 
 ### Suggested Guard (reference)
 
@@ -125,9 +125,9 @@ int lrHeight = Mathf.Max(1, Mathf.Min(480, halfHeight));
 
 ### Review Checklist (Must Pass)
 
-- [ ] Unity compiles without errors.
-- [ ] Open `Escena1` and clear console: VHS zero-size error does not appear.
-- [ ] No render-graph cascade errors appear.
+- [x] Unity compiles without errors.
+- [x] Open `Escena1` and clear console: VHS zero-size error does not appear.
+- [x] No render-graph cascade errors appear.
 - [ ] VHS effect still works in Game View (visual check).
 
 ---
@@ -193,11 +193,18 @@ Confirm console is clean before hierarchy restructuring.
 
 ## Progress Log
 
-- [ ] Part 0 — Baseline / reproduce
-- [ ] Part 1 — Fix VHS zero-size guard
+- [x] Part 0 — Baseline / reproduce
+- [x] Part 1 — Fix VHS zero-size guard (code fixed; user confirmed console errors/cascade gone)
 - [ ] Part 2 — Fix shadow atlas warnings
 - [ ] Part 3 — Final console validation
 
 ## Notes / Issues Found
 
-- (add notes here during execution)
+- **Baseline confirmed (Escena1):** console fills to **999+** messages repeatedly.
+- Errors observed:
+  - `ArgumentException: Texture using Explicit size mode was create with either width or height at zero.` at `Assets/VHSEffectURP/VHSRendererFeature.cs:348` (root cause).
+  - `Render Graph Execution error` (cascade).
+  - `InvalidOperationException: The previously scheduled job ZBinningJob ...` in `ForwardLights.PreSetup` / URP RenderGraph (cascade, caused by broken render graph after first error).
+- Shadow atlas warnings (`Reduced additional punctual light shadows resolution... 2048x2048, 16-18 shadow maps`) also observed previously.
+- **Part 1 fix applied:** added zero-size guards in `RecordRenderGraph` and capped blur pyramid iterations to valid levels before pass creation. User confirmed: no more console errors and console no longer fills to 999+.
+- **Pending visual confirmation:** VHS effect still looks normal in Game View.

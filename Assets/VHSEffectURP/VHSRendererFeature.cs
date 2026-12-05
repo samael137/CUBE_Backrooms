@@ -269,6 +269,8 @@ public sealed class VHSRendererFeature : ScriptableRendererFeature
             UniversalResourceData resourcesData = frameData.Get<UniversalResourceData>();
             UniversalCameraData cameraData = frameData.Get<UniversalCameraData>();
             TextureDesc camTexDesc = renderGraph.GetTextureDesc(resourcesData.cameraColor);
+            if (camTexDesc.width <= 0 || camTexDesc.height <= 0)
+                return;
 
             VHSData vhsData = frameData.Create<VHSData>();
             
@@ -279,9 +281,11 @@ public sealed class VHSRendererFeature : ScriptableRendererFeature
             
             int halfWidth = camTexDesc.width / 2;
             int halfHeight = camTexDesc.height / 2;
+            if (halfWidth <= 0 || halfHeight <= 0)
+                return;
                 
-            int lrWidth = Mathf.Min(640, halfWidth);
-            int lrHeight = Mathf.Min(480, halfHeight);
+            int lrWidth = Mathf.Max(1, Mathf.Min(640, halfWidth));
+            int lrHeight = Mathf.Max(1, Mathf.Min(480, halfHeight));
             
             if(enableNoise)
             {
@@ -316,11 +320,27 @@ public sealed class VHSRendererFeature : ScriptableRendererFeature
             }
 
             
+            // blurring
+            float blurAmount = Mathf.Clamp(Mathf.Log(camTexDesc.width * myVolume.colorBleedRadius.GetValue<float>() * 0.25f, 2f), 3, 8);
+            int blurIterations = Mathf.FloorToInt(blurAmount);
+
+            int maxIter = 0;
+            int tw = camTexDesc.width;
+            int th = camTexDesc.height;
+            for (int k = 0; k < blurIterations; k++)
+            {
+                if (tw / 2 <= 0 || th / 2 <= 0)
+                    break;
+                tw /= 2;
+                th /= 2;
+                maxIter++;
+            }
+            blurIterations = maxIter;
+            if (blurIterations < 2)
+                return;
+
             using (var builder = renderGraph.AddUnsafePass<BlurPassData>("VHS Blur", out var passData, profilingSampler))
             {
-                // blurring
-                float blurAmount = Mathf.Clamp(Mathf.Log(camTexDesc.width * myVolume.colorBleedRadius.GetValue<float>() * 0.25f, 2f), 3, 8);
-                int blurIterations = Mathf.FloorToInt(blurAmount);
 
                 passData.source = resourcesData.activeColorTexture;
                 builder.UseTexture(resourcesData.activeColorTexture);
