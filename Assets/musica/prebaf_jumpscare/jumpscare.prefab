@@ -83,7 +83,7 @@ MonoBehaviour:
   duracionSusto: 1
   fuerzaSacudida: 15
   activarFogDespuesDelSusto: 1
-  cantidadFog: 0.5
+  cantidadFog: 0.6
   duracionAparicionFog: 0.35
   duracionFog: 4.5
   duracionDesvanecimientoFog: 2.5

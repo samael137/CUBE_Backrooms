@@ -500,9 +500,13 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6901714921685235994, guid: 5bbb0e676185433a7b592888209943dd, type: 3}
+      propertyPath: cantidadFog
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6901714921685235994, guid: 5bbb0e676185433a7b592888209943dd, type: 3}
       propertyPath: imagenSusto
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 123293196}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2762,8 +2766,8 @@ Light:
   serializedVersion: 12
   m_Type: 0
   m_Color: {r: 0.9811321, g: 0.9811321, b: 0.9811321, a: 1}
-  m_Intensity: 50
-  m_Range: 20
+  m_Intensity: 15
+  m_Range: 10
   m_SpotAngle: 76.360535
   m_InnerSpotAngle: 0
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -3108,7 +3112,7 @@ PrefabInstance:
     - target: {fileID: 6901714921685235994, guid: 5bbb0e676185433a7b592888209943dd, type: 3}
       propertyPath: imagenSusto
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 123293196}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3444,7 +3448,7 @@ PrefabInstance:
     - target: {fileID: 6901714921685235994, guid: 5bbb0e676185433a7b592888209943dd, type: 3}
       propertyPath: imagenSusto
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 123293196}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3598,7 +3602,7 @@ PrefabInstance:
     - target: {fileID: 6901714921685235994, guid: 5bbb0e676185433a7b592888209943dd, type: 3}
       propertyPath: imagenSusto
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 123293196}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -4163,13 +4167,13 @@ MonoBehaviour:
   distanciaCorazon: 14
   volumenMaxCorazon: 1
   activarFogPersecucion: 1
-  cantidadFog: 1
+  cantidadFog: 0.5
   distanciaFogPersecucion: 0
   duracionAparicionFog: 0.8
   duracionDesaparicionFog: 2.5
   puntoCabeza: {fileID: 1692780128}
   fuerzaTemblorCamara: 0.08
-  duracionSusto: 0.5
+  duracionSusto: 2
   fovZoomFinal: 38
 --- !u!195 &1591508494
 NavMeshAgent:
@@ -4226,7 +4230,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: b626b1ed5236a0e56a09bd20d0d4b312, type: 3}
+  m_Resource: {fileID: 8300000, guid: bec2cf201834889188557a58f3d6b3e7, type: 3}
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
@@ -5650,7 +5654,7 @@ PrefabInstance:
     - target: {fileID: 6901714921685235994, guid: 5bbb0e676185433a7b592888209943dd, type: 3}
       propertyPath: imagenSusto
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 123293196}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
