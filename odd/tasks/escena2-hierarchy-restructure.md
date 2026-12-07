@@ -294,14 +294,14 @@ Group gameplay logic by function.
 
 ### Actions
 
-- [ ] Create `Gameplay/Interactuables`.
-- [ ] Move `Caja_Triangulo_Estrella` into `Interactuables` (rename consistently, e.g. `CajaTrianguloEstrella`).
-- [ ] Move `Pieza_Triangulo` into `Interactuables` (rename consistently, e.g. `PiezaTriangulo`).
-- [ ] Move `Pieza_Estrella` into `Interactuables` (rename consistently, e.g. `PiezaEstrella`).
-- [ ] Create `Gameplay/Triggers`.
-- [ ] Move `zonaAlerta` into `Triggers` (rename consistently, e.g. `ZonaAlerta`).
-- [ ] Move `zona_sonidos` into `Gameplay` and rename to `PuntosSonido`; rename children consistently.
-- [ ] Move `jumpscares` into `Gameplay` and rename container/children consistently.
+- [x] Create `Gameplay/Interactuables`.
+- [x] Move `Caja_Triangulo_Estrella` into `Interactuables` (rename consistently, e.g. `CajaTrianguloEstrella`).
+- [x] Move `Pieza_Triangulo` into `Interactuables` (rename consistently, e.g. `PiezaTriangulo`).
+- [x] Move `Pieza_Estrella` into `Interactuables` (rename consistently, e.g. `PiezaEstrella`).
+- [x] Create `Gameplay/Triggers`.
+- [x] Move `zonaAlerta` into `Triggers` (rename consistently, e.g. `ZonaAlerta`).
+- [x] Move `zona_sonidos` into `Gameplay` and rename to `PuntosSonido`; rename children consistently.
+- [x] Move `jumpscares` into `Gameplay` and rename container/children consistently.
 
 ### Expected Result
 
@@ -321,11 +321,11 @@ Gameplay
 
 ### Review Checklist (Must Pass)
 
-- [ ] Interactable objects keep their components (colliders/scripts) and Inspector references.
-- [ ] Trigger objects keep their colliders/scripts and references.
-- [ ] Jumpscare objects keep their references (image/audio/targets) intact.
-- [ ] Sound points keep their components.
-- [ ] Play Mode: pickups, triggers, sounds, and jumpscares still work.
+- [x] Interactable objects keep their components (colliders/scripts) and Inspector references.
+- [x] Trigger objects keep their colliders/scripts and references.
+- [x] Jumpscare objects keep their references (image/audio/targets) intact.
+- [x] Sound points keep their components.
+- [x] Play Mode: pickups, triggers, sounds, and jumpscares still work (user validated).
 
 ---
 
@@ -454,7 +454,7 @@ PostProcessing
 - [x] Part 2 — Systems and post-processing
 - [x] Part 3 — Player and enemies
 - [x] Part 4 — Environment
-- [ ] Part 5 — Gameplay
+- [x] Part 5 — Gameplay
 - [ ] Part 6 — FX / decals
 - [ ] Part 7 — UI / Canvas
 - [ ] Part 8 — Final cleanup and validation
