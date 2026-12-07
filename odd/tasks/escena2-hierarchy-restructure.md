@@ -261,10 +261,10 @@ Keep environment geometry readable and consistent with Escena1.
 
 ### Actions
 
-- [ ] Move `backrooms` into `Entorno`.
-- [ ] Rename `backrooms` children to `MitadSuperior` and `MitadInferior` (or keep equivalent clear names).
-- [ ] Keep duplicated prefab names inside halves as-is unless you also update prefab naming safely; do not break prefab instances.
-- [ ] Create `Props` under `Entorno` if needed (can remain empty for now).
+- [x] Move `backrooms` into `Entorno`.
+- [x] Rename `backrooms` children to `MitadSuperior` and `MitadInferior` (or keep equivalent clear names).
+- [x] Keep duplicated prefab names inside halves as-is unless you also update prefab naming safely; do not break prefab instances.
+- [x] Create `Props` under `Entorno` if needed (can remain empty for now).
 
 ### Expected Result
 
@@ -280,9 +280,9 @@ Entorno
 
 ### Review Checklist (Must Pass)
 
-- [ ] Backrooms geometry remains in place visually.
-- [ ] No mesh/collider objects disappeared from the scene.
-- [ ] Play Mode: environment looks the same, collisions/navigation are unchanged.
+- [x] Backrooms geometry remains in place visually.
+- [x] No mesh/collider objects disappeared from the scene.
+- [x] Play Mode: environment looks the same, collisions/navigation are unchanged (user validated).
 
 ---
 
@@ -453,7 +453,7 @@ PostProcessing
 - [x] Part 1 — Top-level containers
 - [x] Part 2 — Systems and post-processing
 - [x] Part 3 — Player and enemies
-- [ ] Part 4 — Environment
+- [x] Part 4 — Environment
 - [ ] Part 5 — Gameplay
 - [ ] Part 6 — FX / decals
 - [ ] Part 7 — UI / Canvas
