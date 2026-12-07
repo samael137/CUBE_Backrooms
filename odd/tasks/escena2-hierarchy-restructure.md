@@ -337,12 +337,12 @@ Separate visual world FX from gameplay.
 
 ### Actions
 
-- [ ] Create `FX/DecalsSangre`, `FX/DecalsFlechas`, `FX/GraffitiCabra` (or a similar clear structure).
-- [ ] Move `Grafitis/cabra` to `FX/GraffitiCabra` (or keep object name `Cabra` under that group).
-- [ ] Move all children from `Grafitis/sangres` to `FX/DecalsSangre`.
-- [ ] Move all children from `Grafitis/flechas` to `FX/DecalsFlechas`.
-- [ ] Move/organize extra decal objects currently inside `Grafitis` (`piramide`, `estrella`, and any stray decal prefab) into clear FX groups (e.g. `FX/DecalsExtra` or specific groups). Do not leave them loose in `Grafitis`.
-- [ ] Remove now-empty `Grafitis` container if it is empty.
+- [x] Create `FX/DecalsSangre`, `FX/DecalsFlechas`, `FX/GraffitiCabra` (or a similar clear structure).
+- [x] Move `Grafitis/cabra` to `FX/GraffitiCabra` (or keep object name `Cabra` under that group).
+- [x] Move all children from `Grafitis/sangres` to `FX/DecalsSangre`.
+- [x] Move all children from `Grafitis/flechas` to `FX/DecalsFlechas`.
+- [x] Move/organize extra decal objects currently inside `Grafitis` (`piramide`, `estrella`, and any stray decal prefab) into clear FX groups (e.g. `FX/DecalsExtra` or specific groups). Do not leave them loose in `Grafitis`.
+- [x] Remove now-empty `Grafitis` container if it is empty.
 
 ### Expected Result
 
@@ -362,11 +362,11 @@ FX
 
 ### Review Checklist (Must Pass)
 
-- [ ] All blood decals are present (same count as before).
-- [ ] All arrow decals are present (same count as before).
-- [ ] Cabra/piramide/estrella decals remain in the same world positions.
-- [ ] No gameplay object was accidentally moved into `FX`.
-- [ ] Play Mode: visuals look the same.
+- [x] All blood decals are present (same count as before).
+- [x] All arrow decals are present (same count as before).
+- [x] Cabra/piramide/estrella decals remain in the same world positions.
+- [x] No gameplay object was accidentally moved into `FX`.
+- [x] Play Mode: visuals look the same (user validated).
 
 ---
 
@@ -455,7 +455,7 @@ PostProcessing
 - [x] Part 3 — Player and enemies
 - [x] Part 4 — Environment
 - [x] Part 5 — Gameplay
-- [ ] Part 6 — FX / decals
+- [x] Part 6 — FX / decals
 - [ ] Part 7 — UI / Canvas
 - [ ] Part 8 — Final cleanup and validation
 
