@@ -126,11 +126,11 @@ Confirm the scene is in a known good state before reorganizing.
 
 ### Actions
 
-- [ ] Open `Assets/Scenes/Escena2.unity`.
-- [ ] Confirm the scene loads without console errors caused by missing references.
-- [ ] Confirm `git status` is clean or that only intended files are modified.
-- [ ] Confirm the current hierarchy is visible and matches the expected root objects.
-- [ ] (Optional but recommended) Create a safety commit/checkpoint before restructuring.
+- [x] Open `Assets/Scenes/Escena2.unity`.
+- [x] Confirm the scene loads without console errors caused by missing references.
+- [x] Confirm `git status` is clean or that only intended files are modified.
+- [x] Confirm the current hierarchy is visible and matches the expected root objects.
+- [x] (Optional but recommended) Create a safety commit/checkpoint before restructuring.
 
 ### Expected Result
 
@@ -139,9 +139,9 @@ Confirm the scene is in a known good state before reorganizing.
 
 ### Review Checklist (Must Pass)
 
-- [ ] Scene opens in Unity without structural errors.
-- [ ] No unexpected uncommitted changes.
-- [ ] You know the rollback point (git commit or backup).
+- [x] Scene opens in Unity without structural errors.
+- [x] No unexpected uncommitted changes.
+- [x] You know the rollback point (git commit or backup).
 
 ---
 
@@ -153,9 +153,9 @@ Create the final top-level structure without moving existing objects yet.
 
 ### Actions
 
-- [ ] Create empty root objects: `Sistemas`, `Jugador`, `Enemigos`, `Entorno`, `Gameplay`, `FX`, `UI`, `PostProcessing`.
-- [ ] Keep names exactly consistent.
-- [ ] Do not delete or reparent existing objects yet.
+- [x] Create empty root objects: `Sistemas`, `Jugador`, `Enemigos`, `Entorno`, `Gameplay`, `FX`, `UI`, `PostProcessing`.
+- [x] Keep names exactly consistent.
+- [x] Do not delete or reparent existing objects yet.
 
 ### Expected Result
 
@@ -173,10 +173,10 @@ PostProcessing
 
 ### Review Checklist (Must Pass)
 
-- [ ] All 8 containers exist at root level.
-- [ ] Names are consistent.
-- [ ] No existing object was moved or renamed yet.
-- [ ] Scene still saves.
+- [x] All 8 containers exist at root level.
+- [x] Names are consistent.
+- [x] No existing object was moved or renamed yet.
+- [x] Scene still saves.
 
 ---
 
@@ -449,8 +449,8 @@ PostProcessing
 
 ## Progress Log
 
-- [ ] Part 0 — Pre-flight
-- [ ] Part 1 — Top-level containers
+- [x] Part 0 — Pre-flight
+- [x] Part 1 — Top-level containers
 - [ ] Part 2 — Systems and post-processing
 - [ ] Part 3 — Player and enemies
 - [ ] Part 4 — Environment
