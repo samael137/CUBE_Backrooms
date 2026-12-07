@@ -188,12 +188,12 @@ Isolate systems/audio and post-processing volumes.
 
 ### Actions
 
-- [ ] Move `GameOverManager` into `Sistemas`.
-- [ ] Move `EventSystem` into `Sistemas`.
-- [ ] Move `Audio Source` into `Sistemas` and rename clearly (e.g. `MusicaFondo` or `AudioAmbiente`) after confirming its role.
-- [ ] Move `Global Volume` into `PostProcessing` and rename to `GlobalVolume`.
-- [ ] Move `Global Volume_camaraVHS` into `PostProcessing` and rename to `GlobalVolumeVHS`.
-- [ ] Decide `Directional Light`: if unused, remove it; if kept for debug, move to `Sistemas` and rename clearly (e.g. `DirectionalLight_Debug`, disabled).
+- [x] Move `GameOverManager` into `Sistemas`.
+- [x] Move `EventSystem` into `Sistemas`.
+- [x] Move `Audio Source` into `Sistemas` and rename clearly (e.g. `MusicaFondo` or `AudioAmbiente`) after confirming its role.
+- [x] Move `Global Volume` into `PostProcessing` and rename to `GlobalVolume`.
+- [x] Move `Global Volume_camaraVHS` into `PostProcessing` and rename to `GlobalVolumeVHS`.
+- [x] Decide `Directional Light`: if unused, remove it; if kept for debug, move to `Sistemas` and rename clearly (e.g. `DirectionalLight_Debug`, disabled).
 
 ### Expected Result
 
@@ -211,11 +211,11 @@ PostProcessing
 
 ### Review Checklist (Must Pass)
 
-- [ ] No system/volume objects remain loose at root.
-- [ ] Game Over references still point to the same UI object.
-- [ ] Audio object is still present and enabled as intended.
-- [ ] Post-processing volumes still exist and keep their settings.
-- [ ] Scene plays in editor without new console errors.
+- [x] No system/volume objects remain loose at root.
+- [x] Game Over references still point to the same UI object.
+- [x] Audio object is still present and enabled as intended.
+- [x] Post-processing volumes still exist and keep their settings.
+- [x] Scene plays in editor without new console errors (user validated).
 
 ---
 
@@ -451,7 +451,7 @@ PostProcessing
 
 - [x] Part 0 — Pre-flight
 - [x] Part 1 — Top-level containers
-- [ ] Part 2 — Systems and post-processing
+- [x] Part 2 — Systems and post-processing
 - [ ] Part 3 — Player and enemies
 - [ ] Part 4 — Environment
 - [ ] Part 5 — Gameplay
