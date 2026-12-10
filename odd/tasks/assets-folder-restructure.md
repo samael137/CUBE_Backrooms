@@ -175,21 +175,21 @@ Group room/prop assets under `Entorno/`.
 
 ### Actions
 
-- [ ] Move `backrooms/` -> `Entorno/Backrooms/`.
-- [ ] Move `camacho/` -> `Entorno/Camacho/`.
-- [ ] Move `perseguidor/` -> `Entorno/Perseguidor/`.
-- [ ] Move `Global_escena_juego/` -> `Entorno/Global/`.
-- [ ] Move `recursos_cuarto_esfera/` -> `Entorno/CuartoEsfera/`.
-- [ ] Move `Recursos_cuarto_estrella/` -> `Entorno/CuartoEstrella/`.
-- [ ] Move `Recursos_cuarto_triangulo/` -> `Entorno/CuartoTriangulo/`.
-- [ ] Move loose root FBX files (`CUBO_CLASICADOR.fbx`, `Triangulo.fbx`) into `Entorno/Modelos/` (or the most relevant room folder).
-- [ ] Save project and check Console after each small batch.
+- [x] Move `backrooms/` -> `Entorno/Backrooms/`.
+- [x] Move `camacho/` -> `Entorno/Camacho/`.
+- [x] Move `perseguidor/` -> `Entorno/Perseguidor/`.
+- [x] Move `Global_escena_juego/` -> `Entorno/Global/`.
+- [x] Move `recursos_cuarto_esfera/` -> `Entorno/CuartoEsfera/`.
+- [x] Move `Recursos_cuarto_estrella/` -> `Entorno/CuartoEstrella/`.
+- [x] Move `Recursos_cuarto_triangulo/` -> `Entorno/CuartoTriangulo/`.
+- [x] Move loose root FBX files (`CUBO_CLASICADOR.fbx`, `Triangulo.fbx`) into `Entorno/Modelos/` (or the most relevant room folder).
+- [x] Save project and check Console after each small batch.
 
 ### Review Checklist (Must Pass)
 
-- [ ] Room/prop assets are grouped under `Entorno/`.
-- [ ] No new missing prefab/material/model references.
-- [ ] `Escena1` and `Escena2` still open and key objects look correct.
+- [x] Room/prop assets are grouped under `Entorno/`.
+- [x] No new missing prefab/material/model references.
+- [x] `Escena1` and `Escena2` still open and key objects look correct.
 
 ---
 
@@ -201,16 +201,16 @@ Leave `Assets/` root clean without touching risky files.
 
 ### Actions
 
-- [ ] Move `ESCENA_JUEGO.unity.bak` out of `Assets/` (or delete only if you are sure it is not needed).
-- [ ] Decide what to do with `Readme.asset` (keep at root or move to `TutorialInfo/`/docs area) — only if safe.
-- [ ] Keep `InputSystem_Actions.inputactions` in place unless you verify it is safe to move.
-- [ ] Confirm no project asset folders remain duplicated (old empty folders removed only if empty).
+- [x] Move `ESCENA_JUEGO.unity.bak` out of `Assets/` (or delete only if you are sure it is not needed).
+- [x] Decide what to do with `Readme.asset` (keep at root or move to `TutorialInfo/`/docs area) — only if safe.
+- [x] Keep `InputSystem_Actions.inputactions` in place unless you verify it is safe to move.
+- [x] Confirm no project asset folders remain duplicated (old empty folders removed only if empty).
 
 ### Review Checklist (Must Pass)
 
-- [ ] No `.bak` junk inside `Assets/`.
-- [ ] Root contains only expected top-level folders/files.
-- [ ] No new Console errors.
+- [x] No `.bak` junk inside `Assets/`.
+- [x] Root contains only expected top-level folders/files.
+- [x] No new Console errors.
 
 ---
 
@@ -241,8 +241,8 @@ Confirm the restructure did not break the project.
 - [x] Part 0 — Pre-flight (Safety)
 - [x] Part 1 — Create top-level folders
 - [x] Part 2 — Organize media assets
-- [ ] Part 3 — Organize environment/room assets
-- [ ] Part 4 — Clean root (careful)
+- [x] Part 3 — Organize environment/room assets
+- [x] Part 4 — Clean root (careful)
 - [ ] Part 5 — Final validation
 
 ## Notes / Issues
