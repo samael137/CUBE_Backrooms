@@ -1,5 +1,4 @@
 using UnityEngine;
-using TMPro;  // Agregá esto si usás TextMeshPro
 
 public class InventarioJugador : MonoBehaviour
 {
@@ -8,11 +7,12 @@ public class InventarioJugador : MonoBehaviour
     public int piezasNecesarias = 2;
 
     [Header("UI")]
-    public TextMeshProUGUI textoContador;  // Arrastra aquí el texto desde la Hierarchy
+    public GameObject iconoCubo;
+    public GameObject iconoEsfera;
 
     void Start()
     {
-        ActualizarTexto();
+        ActualizarUI();
     }
 
     public void AgregarPieza()
@@ -21,7 +21,7 @@ public class InventarioJugador : MonoBehaviour
         {
             piezasRecogidas++;
             Debug.Log($">>> Pieza oficial recogida. Llevás {piezasRecogidas}/{piezasNecesarias}");
-            ActualizarTexto();
+            ActualizarUI();
         }
     }
 
@@ -30,9 +30,9 @@ public class InventarioJugador : MonoBehaviour
         return piezasRecogidas >= piezasNecesarias;
     }
 
-    void ActualizarTexto()
+    void ActualizarUI()
     {
-        if (textoContador != null)
-            textoContador.text = $"Piezas: {piezasRecogidas}/{piezasNecesarias}";
+        if (iconoCubo != null) iconoCubo.SetActive(piezasRecogidas >= 1);
+        if (iconoEsfera != null) iconoEsfera.SetActive(piezasRecogidas >= 2);
     }
 }
