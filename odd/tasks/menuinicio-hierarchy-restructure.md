@@ -164,9 +164,9 @@ Isolate manager and event system objects.
 
 ### Actions
 
-- [ ] Move `MenuManager` into `Sistemas`.
-- [ ] Move `EventSystem` into `Sistemas`.
-- [ ] Do not rename `MenuManager` or `EventSystem`.
+- [x] Move `MenuManager` into `Sistemas`.
+- [x] Move `EventSystem` into `Sistemas`.
+- [x] Do not rename `MenuManager` or `EventSystem`.
 
 ### Expected Result
 
@@ -178,10 +178,10 @@ Sistemas
 
 ### Review Checklist (Must Pass)
 
-- [ ] Both objects are inside `Sistemas`.
-- [ ] `MenuManager` keeps `AudioSource`, `VideoPlayer`, and `MenuInicioManager` components.
-- [ ] `MenuInicioManager` serialized references (`panelMenu`, `pantallaVideo`, `videoPlayer`, clips) are still assigned.
-- [ ] Play Mode: menu still loads, no missing reference errors.
+- [x] Both objects are inside `Sistemas`.
+- [x] `MenuManager` keeps `AudioSource`, `VideoPlayer`, and `MenuInicioManager` components.
+- [x] `MenuInicioManager` serialized references (`panelMenu`, `pantallaVideo`, `videoPlayer`, clips) are still assigned.
+- [x] Play Mode: menu still loads, no missing reference errors.
 
 ---
 
@@ -303,7 +303,7 @@ UI
 
 - [x] Part 0 — Pre-flight
 - [x] Part 1 — Top-level containers
-- [ ] Part 2 — Systems
+- [x] Part 2 — Systems
 - [ ] Part 3 — Camera and environment
 - [ ] Part 4 — UI
 - [ ] Part 5 — Final cleanup and validation
