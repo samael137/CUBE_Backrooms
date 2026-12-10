@@ -273,11 +273,11 @@ Confirm the scene is clean, consistent, and safe.
 
 ### Actions
 
-- [ ] Remove empty old containers left behind (only if empty and no longer needed).
-- [ ] Confirm no loose objects remain at root except the intended top-level containers.
-- [ ] Confirm naming consistency across the scene.
-- [ ] Save scene.
-- [ ] Run a full Play Mode smoke test.
+- [x] Remove empty old containers left behind (only if empty and no longer needed).
+- [x] Confirm no loose objects remain at root except the intended top-level containers.
+- [x] Confirm naming consistency across the scene.
+- [x] Save scene.
+- [x] Run a full Play Mode smoke test.
 
 ### Final Expected Root
 
@@ -290,12 +290,12 @@ UI
 
 ### Final Review Checklist (Must Pass)
 
-- [ ] Root contains only the intended top-level containers.
-- [ ] No `Missing` references in inspected components.
-- [ ] Menu shows correctly.
-- [ ] "Iniciar" plays the intro/backrooms video sequence and transitions to `Escena1`.
-- [ ] "Salir" plays the transferencia video (if set) then exits.
-- [ ] Scene saves cleanly.
+- [x] Root contains only the intended top-level containers.
+- [x] No `Missing` references in inspected components.
+- [x] Menu shows correctly.
+- [x] "Iniciar" plays the intro/backrooms video sequence and transitions to `Escena1`.
+- [x] "Salir" plays the transferencia video (if set) then exits.
+- [x] Scene saves cleanly.
 
 ---
 
@@ -306,4 +306,4 @@ UI
 - [x] Part 2 — Systems
 - [x] Part 3 — Camera and environment
 - [x] Part 4 — UI
-- [ ] Part 5 — Final cleanup and validation
+- [x] Part 5 — Final cleanup and validation
