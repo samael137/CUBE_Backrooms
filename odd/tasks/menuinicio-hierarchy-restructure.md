@@ -193,9 +193,9 @@ Separate camera and lighting.
 
 ### Actions
 
-- [ ] Move `Main Camera` into `Jugador`.
-- [ ] Move `Directional Light` into `Entorno`.
-- [ ] Do not rename these objects.
+- [x] Move `Main Camera` into `Jugador`.
+- [x] Move `Directional Light` into `Entorno`.
+- [x] Do not rename these objects.
 
 ### Expected Result
 
@@ -209,10 +209,10 @@ Entorno
 
 ### Review Checklist (Must Pass)
 
-- [ ] `Main Camera` is inside `Jugador` and keeps `Camera` + `AudioListener`.
-- [ ] `Directional Light` is inside `Entorno` and keeps its `Light` + extra component.
-- [ ] No loose camera/light remains at root.
-- [ ] Play Mode: menu camera and lighting look the same.
+- [x] `Main Camera` is inside `Jugador` and keeps `Camera` + `AudioListener`.
+- [x] `Directional Light` is inside `Entorno` and keeps its `Light` + extra component.
+- [x] No loose camera/light remains at root.
+- [x] Play Mode: menu camera and lighting look the same.
 
 ---
 
@@ -304,6 +304,6 @@ UI
 - [x] Part 0 — Pre-flight
 - [x] Part 1 — Top-level containers
 - [x] Part 2 — Systems
-- [ ] Part 3 — Camera and environment
+- [x] Part 3 — Camera and environment
 - [ ] Part 4 — UI
 - [ ] Part 5 — Final cleanup and validation
