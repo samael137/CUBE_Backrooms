@@ -153,17 +153,17 @@ Group media assets into `Art/` without touching third-party folders.
 
 ### Actions
 
-- [ ] Move `Imagenes/` content/folder into `Art/Imagenes/` (inside Unity).
-- [ ] Move `musica/` content/folder into `Art/Musica/` (inside Unity).
-- [ ] Move `videos/` content/folder into `Art/Videos/` (inside Unity).
-- [ ] Move `Shaders/` into `Art/Shaders/` (or keep `Shaders/` at root if you prefer; pick one and be consistent).
-- [ ] Save project and check Console.
+- [x] Move `Imagenes/` content/folder into `Art/Imagenes/` (inside Unity).
+- [x] Move `musica/` content/folder into `Art/Musica/` (inside Unity).
+- [x] Move `videos/` content/folder into `Art/Videos/` (inside Unity).
+- [x] Move `Shaders/` into `Art/Shaders/` (or keep `Shaders/` at root if you prefer; pick one and be consistent).
+- [x] Save project and check Console.
 
 ### Review Checklist (Must Pass)
 
-- [ ] Media folders are in their target location.
-- [ ] No missing material/texture/video/audio references in Console.
-- [ ] Menu/scene visuals still find their assets (quick smoke check).
+- [x] Media folders are in their target location.
+- [x] No missing material/texture/video/audio references in Console.
+- [x] Menu/scene visuals still find their assets (quick smoke check).
 
 ---
 
@@ -240,7 +240,7 @@ Confirm the restructure did not break the project.
 
 - [x] Part 0 — Pre-flight (Safety)
 - [x] Part 1 — Create top-level folders
-- [ ] Part 2 — Organize media assets
+- [x] Part 2 — Organize media assets
 - [ ] Part 3 — Organize environment/room assets
 - [ ] Part 4 — Clean root (careful)
 - [ ] Part 5 — Final validation
