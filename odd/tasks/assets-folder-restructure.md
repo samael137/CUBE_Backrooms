@@ -109,18 +109,18 @@ Confirm the project is safe to reorganize.
 
 ### Actions
 
-- [ ] Confirm you are on the correct branch and `git status` is understood.
-- [ ] Create a safety commit/checkpoint before moving assets.
-- [ ] Open the Unity project and confirm it loads without new errors.
-- [ ] Confirm `Scenes/` and `Scripts/` are present and unchanged.
-- [ ] Identify special folders that must not be moved (`Editor`, `Resources`, third-party folders).
+- [x] Confirm you are on the correct branch and `git status` is understood.
+- [x] Create a safety commit/checkpoint before moving assets.
+- [x] Open the Unity project and confirm it loads without new errors.
+- [x] Confirm `Scenes/` and `Scripts/` are present and unchanged.
+- [x] Identify special folders that must not be moved (`Editor`, `Resources`, third-party folders).
 
 ### Review Checklist (Must Pass)
 
-- [ ] Safety checkpoint exists (commit/backup).
-- [ ] Project opens normally in Unity.
-- [ ] No new Console errors before starting.
-- [ ] Special folders are identified.
+- [x] Safety checkpoint exists (commit/backup).
+- [x] Project opens normally in Unity.
+- [x] No new Console errors before starting.
+- [x] Special folders are identified.
 
 ---
 
@@ -132,16 +132,16 @@ Create the simple target structure before moving assets.
 
 ### Actions
 
-- [ ] In Unity Project window, create top-level folders: `Art`, `Entorno` (and `Prefabs` only if you want it now).
-- [ ] Inside `Art`, create: `Imagenes`, `Musica`, `Videos`, `Shaders` (or keep existing names style, but be consistent).
-- [ ] Inside `Entorno`, create: `Backrooms`, `Camacho`, `Perseguidor`, `Global`, `CuartoEsfera`, `CuartoEstrella`, `CuartoTriangulo`, `Modelos`.
-- [ ] Do not move assets yet.
+- [x] In Unity Project window, create top-level folders: `Art`, `Entorno` (and `Prefabs` only if you want it now).
+- [x] Inside `Art`, create: `Imagenes`, `Musica`, `Videos`, `Shaders` (or keep existing names style, but be consistent).
+- [x] Inside `Entorno`, create: `Backrooms`, `Camacho`, `Perseguidor`, `Global`, `CuartoEsfera`, `CuartoEstrella`, `CuartoTriangulo`, `Modelos`.
+- [x] Do not move assets yet.
 
 ### Review Checklist (Must Pass)
 
-- [ ] New folders exist in Unity.
-- [ ] No assets moved yet.
-- [ ] Console shows no new errors.
+- [x] New folders exist in Unity.
+- [x] No assets moved yet.
+- [x] Console shows no new errors.
 
 ---
 
@@ -238,8 +238,8 @@ Confirm the restructure did not break the project.
 
 ## Progress Log
 
-- [ ] Part 0 — Pre-flight (Safety)
-- [ ] Part 1 — Create top-level folders
+- [x] Part 0 — Pre-flight (Safety)
+- [x] Part 1 — Create top-level folders
 - [ ] Part 2 — Organize media assets
 - [ ] Part 3 — Organize environment/room assets
 - [ ] Part 4 — Clean root (careful)
