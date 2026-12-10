@@ -1376,7 +1376,7 @@ MonoBehaviour:
   panelMenu: {fileID: 1220705191}
   pantallaVideo: {fileID: 1222021109}
   videoPlayer: {fileID: 1846492564}
-  videoCarga: {fileID: 32900000, guid: ad2605dfef3ae570eb5281d6f9ae4db1, type: 3}
+  videoCarga: {fileID: 32900000, guid: bb61bd11afd43cf458d257ce518b6094, type: 3}
   videoBackrooms: {fileID: 32900000, guid: e7038108e4da16aba938d7c923654630, type: 3}
   videoEsperaMenu: {fileID: 32900000, guid: 6ba46bb37bed910358f30d61cdc8e1d7, type: 3}
   fondoMenu: {fileID: 0}
