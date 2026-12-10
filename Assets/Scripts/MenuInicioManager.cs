@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.Video;
 
 /// <summary>
-/// Controla el menu de inicio: secuencia de videos al iniciar y menu final sobre video.
+/// Controla el menu de inicio: intro, video de espera con menu y video de inicio de juego.
 /// </summary>
 public class MenuInicioManager : MonoBehaviour
 {
@@ -24,14 +24,18 @@ public class MenuInicioManager : MonoBehaviour
     public GameObject fondoMenu;
     public GameObject tituloMenu;
 
+    [Header("Omitir")]
+    public GameObject botonOmitir;
+
     [Header("Compatibilidad")]
     public VideoClip videoIntro;
     public VideoClip videoTransferencia;
     [Range(0.1f, 2f)] public float velocidadReproduccion = 1f;
 
-    private int pasoActual; // 0=carga, 1=backrooms, 2=espera(menu)
-    private bool reproduciendoSecuenciaInicio;
+    private int pasoActual; // 0=carga, 1=espera(menu), 2=backroom(iniciar juego)
+    private bool reproduciendoVideo;
     private bool menuListo;
+    private bool cargandoJuego;
 
     private void Start()
     {
@@ -40,6 +44,7 @@ public class MenuInicioManager : MonoBehaviour
 
         if (pantallaVideo != null) pantallaVideo.SetActive(false);
         if (panelMenu != null) panelMenu.SetActive(false);
+        if (botonOmitir != null) botonOmitir.SetActive(false);
 
         VideoClip carga = videoCarga != null ? videoCarga : videoIntro;
 
@@ -49,34 +54,50 @@ public class MenuInicioManager : MonoBehaviour
         }
         else
         {
-            MostrarMenuSobreVideo(false);
+            MostrarMenuEnEspera();
         }
     }
 
     private void Update()
     {
-        if (!reproduciendoSecuenciaInicio) return;
+        if (!reproduciendoVideo || cargandoJuego) return;
         if (!Input.GetKeyDown(KeyCode.Space) && !Input.GetKeyDown(KeyCode.Escape)) return;
 
-        SaltarSecuenciaInicio();
+        // Durante la intro se puede saltar al menu de espera.
+        if (pasoActual == 0)
+            MostrarMenuEnEspera();
     }
 
     public void IniciarJuego()
     {
-        if (!menuListo) return;
-        SceneManager.LoadScene(nombreEscenaJuego);
+        if (!menuListo || cargandoJuego) return;
+
+        if (videoPlayer != null && pantallaVideo != null && videoBackrooms != null)
+        {
+            ReproducirBackroomYIniciar();
+            return;
+        }
+
+        CargarJuego();
     }
 
     public void SalirDelJuego()
     {
-        if (!menuListo) return;
+        if (!menuListo || cargandoJuego) return;
         UtilidadesJuego.SalirDelJuego();
+    }
+
+    public void OmitirVideo()
+    {
+        if (!reproduciendoVideo || pasoActual != 2) return;
+        CargarJuego();
     }
 
     private void IniciarSecuenciaInicio(VideoClip carga)
     {
-        reproduciendoSecuenciaInicio = true;
+        reproduciendoVideo = true;
         menuListo = false;
+        cargandoJuego = false;
 
         if (panelMenu != null) panelMenu.SetActive(false);
         if (pantallaVideo != null) pantallaVideo.SetActive(true);
@@ -90,62 +111,105 @@ public class MenuInicioManager : MonoBehaviour
     {
         if (clip == null)
         {
-            MostrarMenuSobreVideo(false);
+            if (paso == 0)
+                MostrarMenuEnEspera();
+            else
+                MostrarMenuEnEspera();
             return;
         }
 
         pasoActual = paso;
+        reproduciendoVideo = true;
         videoPlayer.isLooping = loop;
         videoPlayer.clip = clip;
         videoPlayer.playbackSpeed = velocidadReproduccion;
         videoPlayer.Play();
+        ActualizarBotonOmitir();
     }
 
     private void AlTerminarVideo(VideoPlayer source)
     {
-        if (pasoActual == 0 && videoBackrooms != null)
+        if (pasoActual == 0)
         {
-            ReproducirPaso(1, videoBackrooms);
+            MostrarMenuEnEspera();
             return;
         }
 
-        if (pasoActual <= 1 && videoEsperaMenu != null)
+        if (pasoActual == 2)
         {
-            ReproducirPaso(2, videoEsperaMenu, true);
-            MostrarMenuSobreVideo(true);
+            CargarJuego();
             return;
         }
-
-        MostrarMenuSobreVideo(videoEsperaMenu != null && pasoActual == 2);
     }
 
-    private void SaltarSecuenciaInicio()
+    private void MostrarMenuEnEspera()
     {
-        if (videoEsperaMenu != null)
+        if (videoEsperaMenu != null && videoPlayer != null && pantallaVideo != null)
         {
-            ReproducirPaso(2, videoEsperaMenu, true);
-            MostrarMenuSobreVideo(true);
+            pasoActual = 1;
+            reproduciendoVideo = true;
+            menuListo = true;
+            cargandoJuego = false;
+
+            if (pantallaVideo != null) pantallaVideo.SetActive(true);
+            if (panelMenu != null) panelMenu.SetActive(true);
+            if (fondoMenu != null) fondoMenu.SetActive(false);
+            if (tituloMenu != null) tituloMenu.SetActive(false);
+
+            videoPlayer.loopPointReached -= AlTerminarVideo;
+            videoPlayer.loopPointReached += AlTerminarVideo;
+            videoPlayer.isLooping = true;
+            videoPlayer.clip = videoEsperaMenu;
+            videoPlayer.playbackSpeed = velocidadReproduccion;
+            videoPlayer.Play();
+            ActualizarBotonOmitir();
+            UtilidadesJuego.ConfigurarCursor(false);
             return;
         }
 
-        MostrarMenuSobreVideo(false);
-    }
-
-    private void MostrarMenuSobreVideo(bool mostrarVideoDetras)
-    {
         if (videoPlayer != null)
             videoPlayer.loopPointReached -= AlTerminarVideo;
 
-        reproduciendoSecuenciaInicio = false;
+        reproduciendoVideo = false;
         menuListo = true;
+        cargandoJuego = false;
 
-        if (pantallaVideo != null) pantallaVideo.SetActive(mostrarVideoDetras);
+        if (pantallaVideo != null) pantallaVideo.SetActive(false);
         if (panelMenu != null) panelMenu.SetActive(true);
-
-        // Cuando el menu va encima del video de espera, ocultar fondo/titulo para no taparlo.
-        if (fondoMenu != null) fondoMenu.SetActive(!mostrarVideoDetras);
-        if (tituloMenu != null) tituloMenu.SetActive(!mostrarVideoDetras);
-
+        if (fondoMenu != null) fondoMenu.SetActive(true);
+        if (tituloMenu != null) tituloMenu.SetActive(true);
+        if (botonOmitir != null) botonOmitir.SetActive(false);
         UtilidadesJuego.ConfigurarCursor(false);
+    }
+
+    private void ReproducirBackroomYIniciar()
+    {
+        menuListo = false;
+        cargandoJuego = true;
+        reproduciendoVideo = true;
+
+        if (panelMenu != null) panelMenu.SetActive(false);
+        if (pantallaVideo != null) pantallaVideo.SetActive(true);
+
+        videoPlayer.loopPointReached -= AlTerminarVideo;
+        videoPlayer.loopPointReached += AlTerminarVideo;
+        ReproducirPaso(2, videoBackrooms);
+    }
+
+    private void CargarJuego()
+    {
+        if (videoPlayer != null)
+        {
+            videoPlayer.loopPointReached -= AlTerminarVideo;
+            videoPlayer.Stop();
+        }
+
+        SceneManager.LoadScene(nombreEscenaJuego);
+    }
+
+    private void ActualizarBotonOmitir()
+    {
+        if (botonOmitir != null)
+            botonOmitir.SetActive(reproduciendoVideo && pasoActual == 2 && cargandoJuego);
     }
 }
