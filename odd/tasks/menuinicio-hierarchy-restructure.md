@@ -111,17 +111,17 @@ Confirm the scene is in a known good state before reorganizing.
 
 ### Actions
 
-- [ ] Open `Assets/Scenes/MenuInicio.unity`.
-- [ ] Confirm the scene loads without console errors caused by missing references.
-- [ ] Confirm `git status` is clean or that only intended files are modified.
-- [ ] Confirm the current hierarchy matches the baseline above.
-- [ ] Create a safety commit/checkpoint before restructuring (recommended).
+- [x] Open `Assets/Scenes/MenuInicio.unity`.
+- [x] Confirm the scene loads without console errors caused by missing references.
+- [x] Confirm `git status` is clean or that only intended files are modified.
+- [x] Confirm the current hierarchy matches the baseline above.
+- [x] Create a safety commit/checkpoint before restructuring (recommended).
 
 ### Review Checklist (Must Pass)
 
-- [ ] Scene opens in Unity without structural errors.
-- [ ] No unexpected uncommitted changes.
-- [ ] You know the rollback point (git commit or backup).
+- [x] Scene opens in Unity without structural errors.
+- [x] No unexpected uncommitted changes.
+- [x] You know the rollback point (git commit or backup).
 
 ---
 
@@ -133,9 +133,9 @@ Create the final top-level structure without moving existing objects yet.
 
 ### Actions
 
-- [ ] Create empty root objects: `Sistemas`, `Jugador`, `Entorno`, `UI`.
-- [ ] Keep names exactly consistent.
-- [ ] Do not delete or reparent existing objects yet.
+- [x] Create empty root objects: `Sistemas`, `Jugador`, `Entorno`, `UI`.
+- [x] Keep names exactly consistent.
+- [x] Do not delete or reparent existing objects yet.
 
 ### Expected Result
 
@@ -149,10 +149,10 @@ UI
 
 ### Review Checklist (Must Pass)
 
-- [ ] All 4 containers exist at root level.
-- [ ] Names are consistent.
-- [ ] No existing object was moved or renamed yet.
-- [ ] Scene still saves.
+- [x] All 4 containers exist at root level.
+- [x] Names are consistent.
+- [x] No existing object was moved or renamed yet.
+- [x] Scene still saves.
 
 ---
 
@@ -301,8 +301,8 @@ UI
 
 ## Progress Log
 
-- [ ] Part 0 — Pre-flight
-- [ ] Part 1 — Top-level containers
+- [x] Part 0 — Pre-flight
+- [x] Part 1 — Top-level containers
 - [ ] Part 2 — Systems
 - [ ] Part 3 — Camera and environment
 - [ ] Part 4 — UI
