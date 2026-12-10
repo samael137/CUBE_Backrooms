@@ -224,19 +224,19 @@ Make the Canvas readable by function.
 
 ### Actions
 
-- [ ] Move `Canvas` under `UI` (so it becomes `UI/Canvas`).
-- [ ] Create UI groups under Canvas: `Menu` and `Video`.
-- [ ] Move `PanelMenu` into `Menu`.
-- [ ] Move `PantallaVideo` into `Video`.
-- [ ] Rename inside `PanelMenu`:
+- [x] Move `Canvas` under `UI` (so it becomes `UI/Canvas`).
+- [x] Create UI groups under Canvas: `Menu` and `Video`.
+- [x] Move `PanelMenu` into `Menu`.
+- [x] Move `PantallaVideo` into `Video`.
+- [x] Rename inside `PanelMenu`:
   - `fondo` → `Fondo`
   - `T_Titulo` → `Titulo`
   - `B_Inicio` → `BotonInicio`
   - `B_Salir` → `BotonSalir`
   - `Text (TMP)` inside `BotonInicio` → `TextoInicio`
   - `Text (TMP)` inside `BotonSalir` → `TextoSalir`
-- [ ] Do not break UI object references used by `MenuInicioManager` (`panelMenu`, `pantallaVideo`).
-- [ ] Save the scene.
+- [x] Do not break UI object references used by `MenuInicioManager` (`panelMenu`, `pantallaVideo`).
+- [x] Save the scene.
 
 ### Expected Result
 
@@ -257,11 +257,11 @@ UI
 
 ### Review Checklist (Must Pass)
 
-- [ ] All UI elements still exist (none lost during reparent).
-- [ ] `MenuInicioManager` references (`panelMenu` = `PanelMenu`, `pantallaVideo` = `PantallaVideo`) still assigned.
-- [ ] Buttons still trigger `IniciarJuego` / `SalirDelJuego`.
-- [ ] Canvas renders correctly.
-- [ ] Play Mode: menu shows, both buttons work, video screen still activates.
+- [x] All UI elements still exist (none lost during reparent).
+- [x] `MenuInicioManager` references (`panelMenu` = `PanelMenu`, `pantallaVideo` = `PantallaVideo`) still assigned.
+- [x] Buttons still trigger `IniciarJuego` / `SalirDelJuego`.
+- [x] Canvas renders correctly.
+- [x] Play Mode: menu shows, both buttons work, video screen still activates.
 
 ---
 
@@ -305,5 +305,5 @@ UI
 - [x] Part 1 — Top-level containers
 - [x] Part 2 — Systems
 - [x] Part 3 — Camera and environment
-- [ ] Part 4 — UI
+- [x] Part 4 — UI
 - [ ] Part 5 — Final cleanup and validation
