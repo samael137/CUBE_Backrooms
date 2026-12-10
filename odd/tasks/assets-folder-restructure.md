@@ -222,17 +222,17 @@ Confirm the restructure did not break the project.
 
 ### Actions
 
-- [ ] Save project.
-- [ ] Check Console (no new missing-reference errors).
-- [ ] Open `MenuInicio`, `Escena1`, and `Escena2`.
-- [ ] Quick Play Mode smoke test on main scenes (menu loads, scene transitions/assets present).
+- [x] Save project.
+- [x] Check Console (no new missing-reference errors).
+- [x] Open `MenuInicio`, `Escena1`, and `Escena2`.
+- [x] Quick Play Mode smoke test on main scenes (menu loads, scene transitions/assets present).
 
 ### Final Review Checklist (Must Pass)
 
-- [ ] Assets are organized in a simple, consistent structure.
-- [ ] Special/third-party folders were not broken.
-- [ ] No missing references introduced by the move.
-- [ ] Scenes open and basic smoke tests pass.
+- [x] Assets are organized in a simple, consistent structure.
+- [x] Special/third-party folders were not broken.
+- [x] No missing references introduced by the move.
+- [x] Scenes open and basic smoke tests pass.
 
 ---
 
@@ -243,7 +243,7 @@ Confirm the restructure did not break the project.
 - [x] Part 2 — Organize media assets
 - [x] Part 3 — Organize environment/room assets
 - [x] Part 4 — Clean root (careful)
-- [ ] Part 5 — Final validation
+- [x] Part 5 — Final validation
 
 ## Notes / Issues
 
