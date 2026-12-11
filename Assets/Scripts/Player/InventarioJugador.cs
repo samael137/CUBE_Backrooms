@@ -11,9 +11,50 @@ public class InventarioJugador : MonoBehaviour
     [FormerlySerializedAs("iconoCubo")] public GameObject iconoPieza1;
     [FormerlySerializedAs("iconoEsfera")] public GameObject iconoPieza2;
 
+    private bool llevaPieza;
+    private GameObject iconoPiezaEnMano;
+
     void Start()
     {
         ActualizarUI();
+    }
+
+    public bool TienePiezaEnMano()
+    {
+        return llevaPieza;
+    }
+
+    public bool RecogerPieza(GameObject iconoUI)
+    {
+        if (llevaPieza) return false;
+        if (piezasRecogidas >= piezasNecesarias) return false;
+
+        llevaPieza = true;
+        iconoPiezaEnMano = iconoUI;
+        Debug.Log(">>> Pieza recogida. Llevála al cubo clasificador.");
+        return true;
+    }
+
+    public bool DepositarPiezaEnCubo()
+    {
+        if (!llevaPieza) return false;
+
+        llevaPieza = false;
+        GameObject iconoUI = iconoPiezaEnMano;
+        iconoPiezaEnMano = null;
+
+        if (piezasRecogidas < piezasNecesarias)
+        {
+            piezasRecogidas++;
+            Debug.Log($">>> Pieza depositada en el cubo. Llevás {piezasRecogidas}/{piezasNecesarias}");
+        }
+
+        if (iconoUI != null)
+            iconoUI.SetActive(true);
+        else
+            ActualizarUI();
+
+        return true;
     }
 
     public void AgregarPieza()

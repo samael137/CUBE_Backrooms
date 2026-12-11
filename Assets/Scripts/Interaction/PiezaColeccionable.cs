@@ -11,20 +11,39 @@ public class PiezaColeccionable : MonoBehaviour, IInteractuable
 
     private bool yaRecogida;
 
-    public string TextoInteraccion => $"Recoger {nombrePieza}";
+    public string TextoInteraccion
+    {
+        get
+        {
+            if (esPiezaOficial)
+            {
+                InventarioJugador inventario = UtilidadesJuego.BuscarInventarioJugador();
+                if (inventario != null && inventario.TienePiezaEnMano())
+                    return "Ya llevás una pieza. Depositala en el cubo";
+            }
+
+            return $"Recoger {nombrePieza}";
+        }
+    }
 
     public void Interactuar()
     {
         if (yaRecogida) return;
-        yaRecogida = true;
 
         if (esPiezaOficial)
         {
             InventarioJugador inventario = UtilidadesJuego.BuscarInventarioJugador();
-            if (inventario != null)
-                inventario.RegistrarPieza(iconoUI);
+            if (inventario == null) return;
+
+            if (!inventario.RecogerPieza(iconoUI))
+                return;
+
+            yaRecogida = true;
+            gameObject.SetActive(false);
+            return;
         }
 
+        yaRecogida = true;
         gameObject.SetActive(false);
     }
 }

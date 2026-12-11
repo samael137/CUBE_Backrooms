@@ -6,7 +6,22 @@ using UnityEngine.Video;
 
 public class CuboClasificador1 : MonoBehaviour, IInteractuable
 {
-    public string TextoInteraccion => "Activar Cubo Clasificador";
+    public string TextoInteraccion
+    {
+        get
+        {
+            if (inventarioJugador == null)
+                inventarioJugador = UtilidadesJuego.BuscarInventarioJugador();
+
+            if (inventarioJugador != null && inventarioJugador.TienePiezaEnMano())
+                return "Depositar pieza en el cubo";
+
+            if (inventarioJugador != null && inventarioJugador.TieneTodasLasPiezas())
+                return "Activar Cubo Clasificador";
+
+            return "Cubo Clasificador (necesita piezas)";
+        }
+    }
 
     [Header("Escena destino (si no hay Panel Final)")]
     public string nombreEscenaDestino = "Escenario_2";
@@ -43,7 +58,22 @@ public class CuboClasificador1 : MonoBehaviour, IInteractuable
         if (inventarioJugador == null)
             inventarioJugador = UtilidadesJuego.BuscarInventarioJugador();
 
-        if (inventarioJugador == null || !inventarioJugador.TieneTodasLasPiezas()) return;
+        if (inventarioJugador == null) return;
+
+        if (inventarioJugador.TienePiezaEnMano())
+        {
+            inventarioJugador.DepositarPiezaEnCubo();
+
+            if (inventarioJugador.TieneTodasLasPiezas())
+            {
+                yaActivado = true;
+                ActivarSaltoNoclip();
+            }
+
+            return;
+        }
+
+        if (!inventarioJugador.TieneTodasLasPiezas()) return;
 
         yaActivado = true;
         ActivarSaltoNoclip();
