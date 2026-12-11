@@ -147,10 +147,10 @@ Create the folder structure first, without moving scripts yet.
 
 ### Actions
 
-- [ ] In Unity Project window, inside `Assets/Scripts/`, create folders: `Player`, `Enemy`, `Interaction`, `UI`, `Environment`, `Core`, `Debug`.
-- [ ] Confirm folder names match this task exactly.
-- [ ] Do not move any scripts yet.
-- [ ] Let Unity refresh/compile if needed.
+- [x] In Unity Project window, inside `Assets/Scripts/`, create folders: `Player`, `Enemy`, `Interaction`, `UI`, `Environment`, `Core`, `Debug`. (verified: 7 folders exist)
+- [x] Confirm folder names match this task exactly. (verified by CLI)
+- [x] Do not move any scripts yet. (verified: 19 `.cs` still in `Assets/Scripts/` root, none in subfolders)
+- [x] Let Unity refresh/compile if needed. (user confirmed Console clean / saved)
 
 ### Expected Result
 
@@ -168,9 +168,9 @@ Assets/Scripts/
 
 ### Review Checklist (Must Pass)
 
-- [ ] All 7 folders exist.
-- [ ] No script files moved yet.
-- [ ] Console shows no new errors.
+- [x] All 7 folders exist. (verified by CLI)
+- [x] No script files moved yet. (verified by CLI)
+- [x] Console shows no new errors. (confirmed by user)
 
 ---
 
@@ -301,7 +301,7 @@ Confirm the modularization did not break references or gameplay flow.
 ## Progress Log
 
 - [x] Part 0 — Pre-flight (Safety)
-- [ ] Part 1 — Create target folders
+- [x] Part 1 — Create target folders
 - [ ] Part 2 — Move player and interaction scripts
 - [ ] Part 3 — Move enemy and environment scripts
 - [ ] Part 4 — Move UI, core, and debug scripts
@@ -310,3 +310,4 @@ Confirm the modularization did not break references or gameplay flow.
 ## Notes / Issues Found
 
 - Part 0: `git status` limpio, rama `chore/scripts-folder-modularization` creada desde `main`. Confirmados 19 `.cs` en `Assets/Scripts/`. Usuario confirmó: Unity compila, Console sin errores, y los moves se harán solo desde Project window de Unity. Parte 0 completa.
+- Part 1: verificadas por CLI las 7 carpetas (`Player`, `Enemy`, `Interaction`, `UI`, `Environment`, `Core`, `Debug`) dentro de `Assets/Scripts/`; los 19 `.cs` siguen en la raíz de `Assets/Scripts/` y no hay scripts dentro de subcarpetas. Usuario confirmó Console limpia y proyecto guardado. Parte 1 completa.
