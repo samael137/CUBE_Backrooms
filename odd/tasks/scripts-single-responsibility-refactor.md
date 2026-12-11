@@ -119,20 +119,20 @@ Start from a known-good baseline before refactoring.
 
 ### Actions
 
-- [ ] Confirm git branch/status is understood (work on the intended branch).
-- [ ] Open Unity project and let scripts compile.
-- [ ] Confirm Console has no new errors before starting.
-- [ ] Quick Play Mode smoke test baseline:
-  - [ ] Player moves/looks.
-  - [ ] Pickup/deposit cube flow works.
-  - [ ] Bacteria patrol/chase/capture works.
-  - [ ] Menu/game over flow works.
+- [x] Confirm git branch/status is understood (work on the intended branch).
+- [x] Open Unity project and let scripts compile.
+- [x] Confirm Console has no new errors before starting.
+- [x] Quick Play Mode smoke test baseline:
+  - [x] Player moves/looks.
+  - [x] Pickup/deposit cube flow works.
+  - [x] Bacteria patrol/chase/capture works.
+  - [x] Menu/game over flow works.
 
 ### Review Checklist (Must Pass)
 
-- [ ] Baseline is playable.
-- [ ] No new Console errors before refactor.
-- [ ] You know the rollback point (git commit/branch).
+- [x] Baseline is playable.
+- [x] No new Console errors before refactor.
+- [x] You know the rollback point (git commit/branch).
 
 ---
 
@@ -260,7 +260,7 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 
 ## Progress Log
 
-- [ ] Part 0 — Pre-flight (Safety)
+- [x] Part 0 — Pre-flight (Safety)
 - [ ] Part 1 — Split `SimpleTerrorPlayer`
 - [ ] Part 2 — Split `BacteriaPerseguidor`
 - [ ] Part 3 — Split `CuboClasificador1`
@@ -268,4 +268,4 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 
 ## Notes / Issues Found
 
-- (add notes here during execution)
+- Part 0: marcado como OK por confirmación del usuario (smoke test manual en Unity). Verificado por mí solo el estado git: rama `chore/scripts-single-responsibility-refactor`, working tree limpio.
