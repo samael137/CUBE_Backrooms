@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class InventarioJugador : MonoBehaviour
 {
@@ -7,8 +8,8 @@ public class InventarioJugador : MonoBehaviour
     public int piezasNecesarias = 2;
 
     [Header("UI")]
-    public GameObject iconoCubo;
-    public GameObject iconoEsfera;
+    [FormerlySerializedAs("iconoCubo")] public GameObject iconoPieza1;
+    [FormerlySerializedAs("iconoEsfera")] public GameObject iconoPieza2;
 
     void Start()
     {
@@ -32,7 +33,7 @@ public class InventarioJugador : MonoBehaviour
 
     void ActualizarUI()
     {
-        if (iconoCubo != null) iconoCubo.SetActive(piezasRecogidas >= 1);
-        if (iconoEsfera != null) iconoEsfera.SetActive(piezasRecogidas >= 2);
+        if (iconoPieza1 != null) iconoPieza1.SetActive(piezasRecogidas >= 1);
+        if (iconoPieza2 != null) iconoPieza2.SetActive(piezasRecogidas >= 2);
     }
 }
