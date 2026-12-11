@@ -24,6 +24,9 @@ public class PauseManager : MonoBehaviour
 
     private void Update()
     {
+        if (GameOverManager.GameOverMostrado)
+            return;
+
         if (Input.GetKeyDown(KeyCode.Escape))
             AlternarPausa();
     }
