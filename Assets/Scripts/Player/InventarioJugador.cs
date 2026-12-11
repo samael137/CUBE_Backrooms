@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -11,11 +12,22 @@ public class InventarioJugador : MonoBehaviour
     [FormerlySerializedAs("iconoCubo")] public GameObject iconoPieza1;
     [FormerlySerializedAs("iconoEsfera")] public GameObject iconoPieza2;
 
+    [Header("Mensaje")]
+    public TMPro.TextMeshProUGUI textoMensaje;
+    public float duracionMensaje = 2f;
+
     private bool llevaPieza;
     private GameObject iconoPiezaEnMano;
+    private Coroutine coroutineMensaje;
 
     void Start()
     {
+        if (textoMensaje != null)
+        {
+            textoMensaje.text = "";
+            textoMensaje.gameObject.SetActive(false);
+        }
+
         ActualizarUI();
     }
 
@@ -32,7 +44,25 @@ public class InventarioJugador : MonoBehaviour
         llevaPieza = true;
         iconoPiezaEnMano = iconoUI;
         Debug.Log(">>> Pieza recogida. Llevála al cubo clasificador.");
+        MostrarMensaje("Llevalo al cubo clasificador");
         return true;
+    }
+
+    private void MostrarMensaje(string mensaje)
+    {
+        if (textoMensaje == null) return;
+        if (coroutineMensaje != null) StopCoroutine(coroutineMensaje);
+        coroutineMensaje = StartCoroutine(MostrarMensajeTemporal(mensaje));
+    }
+
+    private IEnumerator MostrarMensajeTemporal(string mensaje)
+    {
+        textoMensaje.gameObject.SetActive(true);
+        textoMensaje.text = mensaje;
+        yield return new WaitForSeconds(duracionMensaje);
+        textoMensaje.text = "";
+        textoMensaje.gameObject.SetActive(false);
+        coroutineMensaje = null;
     }
 
     public bool DepositarPiezaEnCubo()
