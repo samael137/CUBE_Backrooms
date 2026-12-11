@@ -118,11 +118,11 @@ Confirm the project is in a safe state before moving scripts.
 
 ### Actions
 
-- [ ] Confirm you are on the correct branch and understand current `git status`.
-- [ ] Create a safety checkpoint (commit or backup) before moving scripts.
+- [x] Confirm you are on the correct branch and understand current `git status`. (verified: clean working tree, branch `chore/scripts-folder-modularization` created from `main`)
+- [x] Create a safety checkpoint (commit or backup) before moving scripts. (safety checkpoint: clean branch from `main`; rollback = switch back to `main`)
 - [ ] Open the Unity project and let scripts compile.
 - [ ] Confirm Console has no new errors before starting.
-- [ ] Confirm `Assets/Scripts/` currently contains the expected scripts (19 `.cs` files).
+- [x] Confirm `Assets/Scripts/` currently contains the expected scripts (19 `.cs` files). (verified by CLI)
 - [ ] Confirm you will move files using Unity Project window only.
 
 ### Expected Result
@@ -132,7 +132,7 @@ Confirm the project is in a safe state before moving scripts.
 
 ### Review Checklist (Must Pass)
 
-- [ ] Safety checkpoint exists.
+- [x] Safety checkpoint exists.
 - [ ] Unity compiled scripts successfully.
 - [ ] No new Console errors before starting.
 - [ ] Move method is clear (Unity Project window only).
@@ -309,4 +309,4 @@ Confirm the modularization did not break references or gameplay flow.
 
 ## Notes / Issues Found
 
-- (add notes here during execution)
+- Part 0 (CLI side): `git status` limpio en `main` (ahead 1 de origin/main, sin cambios locales), creada y activada rama `chore/scripts-folder-modularization`. Confirmados 19 `.cs` en `Assets/Scripts/`. Falta validación en Unity (abrir proyecto, compilar, Console limpia) y confirmar que los moves se harán desde Project window.
