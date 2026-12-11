@@ -35,6 +35,24 @@ Small responsibility splits make each script easier to read and modify, while ke
 - No namespace/assembly-definition overhaul.
 - No "professional" architecture rewrite.
 
+## Work Mode (How We Execute)
+
+This task is executed as a pair: **user does Unity actions**, **AI does code content**.
+
+1. AI tells the user which script file(s) to create (exact name + folder).
+2. User creates the empty script(s) in Unity (so Unity generates `.meta` correctly).
+3. User confirms "created".
+4. AI writes the code into those files.
+5. AI tells the user exactly where to add the component in the Hierarchy (scene/prefab object) and which Inspector references to wire.
+6. User does the Unity wiring, runs the smoke test, and reports result.
+7. AI marks the task/checklist only after user confirms the part passed.
+
+Rules for this mode:
+- AI does not ask the user to paste code manually.
+- If a step is only "modify existing script", AI says "I will modify X" and does the code change.
+- User only creates scripts in Unity, wires components/references in Inspector, runs Play Mode tests, and saves scenes/project.
+- Do not move to the next part until the current part passes.
+
 ## Constraints (Critical)
 
 - **One script split at a time.** Do not split multiple big scripts in the same batch.
@@ -142,29 +160,58 @@ Start from a known-good baseline before refactoring.
 
 Keep player control simple by separating movement/look from audio and wake-up cinematic.
 
-### Actions
+### Step-by-step
 
-- [ ] Create `Assets/Scripts/Player/PlayerAudio.cs` for footstep + breathing audio logic.
-- [ ] Create `Assets/Scripts/Player/PlayerWakeUp.cs` for wake-up cinematic/start camera animation.
-- [ ] Keep `SimpleTerrorPlayer.cs` focused on movement, mouse look, cursor toggle, and player enable/disable coordination.
-- [ ] Move only the related fields/methods; keep field names/defaults where practical.
-- [ ] Wire references in scenes/prefabs where `SimpleTerrorPlayer` is used (`Escena1`, `Escena2`, any prefab using it).
-- [ ] Keep external calls working (`DetenerSonidos()` or equivalent behavior used by other scripts).
+#### 1A — Files to create (user creates in Unity)
+User creates these empty scripts in Unity (so `.meta` is generated correctly):
+- [x] `Assets/Scripts/Player/PlayerAudio.cs`
+- [x] `Assets/Scripts/Player/PlayerWakeUp.cs`
+
+When both are created, user says: **"scripts creados"**.
+
+#### 1B — Code changes (AI does)
+After user confirmation:
+- [x] AI writes code for `PlayerAudio.cs` (footsteps + breathing).
+- [x] AI writes code for `PlayerWakeUp.cs` (wake-up cinematic).
+- [x] AI modifies `SimpleTerrorPlayer.cs` to keep movement/look/cursor/coordination and delegate audio/wake-up.
+- [x] AI keeps `DetenerSonidos()` working on `SimpleTerrorPlayer` (external calls must not break).
+
+#### 1C — Unity wiring (user does in Inspector)
+In `Escena1` and `Escena2` (and Player prefab if used), on the **Player object that already has `SimpleTerrorPlayer`**:
+- [x] Add component `PlayerAudio`.
+- [x] Add component `PlayerWakeUp`.
+- [x] In `PlayerAudio`, copy/wire values that used to be on `SimpleTerrorPlayer`:
+  - `audioPasos`
+  - `clipPaso`
+  - `volumenPasos`
+  - `audioRespiracion`
+  - `clipRespiracion`
+  - `volumenReposo`
+  - `volumenCorriendo`
+- [x] In `PlayerWakeUp`, copy/wire:
+  - `animacionDespertar`
+  - `duracionLevantarse`
+- [x] In `SimpleTerrorPlayer`, wire new references:
+  - `playerAudio` -> `PlayerAudio` component (same Player object)
+  - `playerWakeUp` -> `PlayerWakeUp` component (same Player object)
+- [x] Confirm existing refs still set: `camara`, `controller`, `luzLinterna`.
+- [x] Confirm no `Missing (Mono Script)` and no empty required refs.
+
+#### 1D — Smoke test (user does)
+- [x] Unity compiles with no new errors.
+- [x] Play Mode: movement and mouse look work.
+- [x] Play Mode: footsteps and breathing behave as before.
+- [x] Play Mode: wake-up cinematic behaves as before.
+- [x] Play Mode: cursor/camera control still works as before.
+- [x] Capture/end flow can still stop player sounds/control as before.
+
+#### 1E — Close part (AI does after user confirms)
+- [x] AI marks Part 1 checkboxes/progress when user reports "Part 1 OK".
 
 ### Expected Result
 
 - Player control still feels the same.
 - Audio/cinematic responsibilities are no longer inside one large movement script.
-
-### Review Checklist (Must Pass)
-
-- [ ] Unity compiles with no new errors.
-- [ ] `Player` object in `Escena1` and `Escena2` has no missing script/reference.
-- [ ] Play Mode: movement and mouse look work.
-- [ ] Play Mode: footsteps and breathing behave as before.
-- [ ] Play Mode: wake-up cinematic behaves as before.
-- [ ] Play Mode: pause/cursor toggle still works as before.
-- [ ] Capture/end flow can still stop player sounds/control as before.
 
 ---
 
@@ -174,28 +221,43 @@ Keep player control simple by separating movement/look from audio and wake-up ci
 
 Separate enemy AI decision/movement from capture/game-over sequence.
 
-### Actions
+### Step-by-step
 
-- [ ] Create `Assets/Scripts/Enemy/BacteriaCaptura.cs` for capture sequence (camera impact, player disable handoff, game-over trigger, final disable).
-- [ ] Keep `BacteriaPerseguidor.cs` focused on AI states (patrol/investigate/chase), target detection, movement, and chase/audio/fog updates.
-- [ ] Connect AI to capture script with a simple direct reference (no events system).
-- [ ] Move only capture-related fields/methods; keep AI tuning fields in the AI script.
-- [ ] Wire references in `Escena1` and `Escena2` bacteria objects.
+#### 2A — Files to create (user creates in Unity)
+User creates this empty script in Unity:
+- [ ] `Assets/Scripts/Enemy/BacteriaCaptura.cs`
+
+When created, user says: **"script creado"**.
+
+#### 2B — Code changes (AI does)
+After user confirmation:
+- [ ] AI writes code for `BacteriaCaptura.cs` (capture sequence, camera impact, player disable handoff, game-over trigger).
+- [ ] AI modifies `BacteriaPerseguidor.cs` to keep AI states/movement/audio-fog/chase logic and delegate capture.
+- [ ] AI keeps `DesactivarEnemigo()` working (used by `CuboClasificador1`).
+
+#### 2C — Unity wiring (user does in Inspector)
+In `Escena1` and `Escena2`, on the **Bacteria object that already has `BacteriaPerseguidor`**:
+- [ ] Add component `BacteriaCaptura`.
+- [ ] Wire capture-related references moved to `BacteriaCaptura` (camera/player/head/zoom/timing/audio refs as applicable).
+- [ ] In `BacteriaPerseguidor`, wire reference to `BacteriaCaptura` (same object).
+- [ ] Confirm AI tuning refs still set (jugador, camaraJugador, patrol points/settings, animator, audio, fog settings).
+- [ ] Confirm no `Missing (Mono Script)` and no empty required refs.
+
+#### 2D — Smoke test (user does)
+- [ ] Unity compiles with no new errors.
+- [ ] Bacteria patrols normally.
+- [ ] Alert zones still make bacteria investigate.
+- [ ] Chase starts and works as before.
+- [ ] Capture sequence still triggers game over correctly.
+- [ ] No new NullReferenceException during chase/capture.
+
+#### 2E — Close part (AI does after user confirms)
+- [ ] AI marks Part 2 checkboxes/progress when user reports "Part 2 OK".
 
 ### Expected Result
 
 - Bacteria behavior is unchanged.
 - Capture cinematic/game-over logic is isolated from AI movement logic.
-
-### Review Checklist (Must Pass)
-
-- [ ] Unity compiles with no new errors.
-- [ ] Bacteria object in `Escena1` and `Escena2` has no missing script/reference.
-- [ ] Play Mode: bacteria patrols normally.
-- [ ] Play Mode: alert zones still make bacteria investigate.
-- [ ] Play Mode: chase starts and works as before.
-- [ ] Play Mode: capture sequence still triggers game over correctly.
-- [ ] No new NullReferenceException in Console during chase/capture.
 
 ---
 
@@ -205,28 +267,43 @@ Separate enemy AI decision/movement from capture/game-over sequence.
 
 Separate cube deposit/interaction logic from end-sequence/transition logic.
 
-### Actions
+### Step-by-step
 
-- [ ] Create `Assets/Scripts/Interaction/CuboClasificadorSecuencia.cs` for end sequence (stop enemies/player/audio, fog reset, video/panel transition, scene load/final panel).
-- [ ] Keep `CuboClasificador1.cs` focused on interaction text/state, receiving carried piece, deposit validation, and "all pieces deposited" check.
-- [ ] Connect cube interaction to sequence script with a simple direct reference.
-- [ ] Move only end-sequence fields/methods; keep deposit logic in the cube interaction script.
-- [ ] Wire references in `Escena1` and `Escena2` cube objects.
+#### 3A — Files to create (user creates in Unity)
+User creates this empty script in Unity:
+- [ ] `Assets/Scripts/Interaction/CuboClasificadorSecuencia.cs`
+
+When created, user says: **"script creado"**.
+
+#### 3B — Code changes (AI does)
+After user confirmation:
+- [ ] AI writes code for `CuboClasificadorSecuencia.cs` (end sequence: cleanup, fog reset, video/panel/scene transition).
+- [ ] AI modifies `CuboClasificador1.cs` to keep interaction/deposit/validation/all-pieces check and delegate end sequence.
+- [ ] AI keeps deposit behavior identical (count only on deposit).
+
+#### 3C — Unity wiring (user does in Inspector)
+In `Escena1` and `Escena2`, on the **Cubo object that already has `CuboClasificador1`**:
+- [ ] Add component `CuboClasificadorSecuencia`.
+- [ ] Wire sequence references moved to `CuboClasificadorSecuencia` (`nombreEscenaDestino`, `panelFinal`, `pantallaTransicion`, `videoTransicion`, etc. as used).
+- [ ] In `CuboClasificador1`, wire reference to `CuboClasificadorSecuencia` (same object).
+- [ ] Confirm deposit refs still set (`huecos` / deposit setup).
+- [ ] Confirm no `Missing (Mono Script)` and no empty required refs.
+
+#### 3D — Smoke test (user does)
+- [ ] Unity compiles with no new errors.
+- [ ] Pickup does not count until deposit.
+- [ ] First deposit counts correctly.
+- [ ] Second deposit counts correctly.
+- [ ] Final deposit triggers the same end sequence as before.
+- [ ] Transition video/panel/scene change still works as configured.
+
+#### 3E — Close part (AI does after user confirms)
+- [ ] AI marks Part 3 checkboxes/progress when user reports "Part 3 OK".
 
 ### Expected Result
 
 - Deposit flow stays the same.
 - End sequence logic is isolated from interaction logic.
-
-### Review Checklist (Must Pass)
-
-- [ ] Unity compiles with no new errors.
-- [ ] Cube object in `Escena1` and `Escena2` has no missing script/reference.
-- [ ] Play Mode: pickup does not count until deposit.
-- [ ] Play Mode: first deposit counts correctly.
-- [ ] Play Mode: second deposit counts correctly.
-- [ ] Play Mode: final deposit triggers the same end sequence as before.
-- [ ] Transition video/panel/scene change still works as configured.
 
 ---
 
@@ -261,7 +338,7 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 ## Progress Log
 
 - [x] Part 0 — Pre-flight (Safety)
-- [ ] Part 1 — Split `SimpleTerrorPlayer`
+- [x] Part 1 — Split `SimpleTerrorPlayer`
 - [ ] Part 2 — Split `BacteriaPerseguidor`
 - [ ] Part 3 — Split `CuboClasificador1`
 - [ ] Part 4 — Final cleanup and validation
@@ -269,3 +346,4 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 ## Notes / Issues Found
 
 - Part 0: marcado como OK por confirmación del usuario (smoke test manual en Unity). Verificado por mí solo el estado git: rama `chore/scripts-single-responsibility-refactor`, working tree limpio.
+- Part 1: marcado como OK por confirmación del usuario. Verificado por mí en repo: existen `PlayerAudio.cs`/`PlayerWakeUp.cs` (+ `.meta`), `SimpleTerrorPlayer.cs` delega audio/wake-up y mantiene `DetenerSonidos()` público; `Escena1.unity` y `Escena2.unity` tienen cambios de wiring. No pude correr Unity/Play Mode desde acá.

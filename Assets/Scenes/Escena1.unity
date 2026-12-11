@@ -1744,6 +1744,8 @@ GameObject:
   - component: {fileID: 307738809}
   - component: {fileID: 307738810}
   - component: {fileID: 307738812}
+  - component: {fileID: 307738813}
+  - component: {fileID: 307738814}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1903,6 +1905,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SimpleTerrorPlayer
   camara: {fileID: 179250775}
   controller: {fileID: 307738804}
+  playerAudio: {fileID: 0}
+  playerWakeUp: {fileID: 0}
   velocidadCaminar: 2.8
   velocidadCorrer: 5
   sensibilidadMouse: 2
@@ -1918,15 +1922,6 @@ MonoBehaviour:
   balanceoLinterna: 2.5
   inerciaGiroLinterna: 2.5
   suavizadoLinterna: 10
-  audioPasos: {fileID: 307738806}
-  clipPaso: {fileID: 8300000, guid: 3eef749adcf76715b9418352df416031, type: 3}
-  volumenPasos: 0.6
-  audioRespiracion: {fileID: 307738810}
-  clipRespiracion: {fileID: 8300000, guid: b4034d7e63833564facf149b45d5306e, type: 3}
-  volumenReposo: 0.15
-  volumenCorriendo: 0.7
-  animacionDespertar: 1
-  duracionLevantarse: 2
 --- !u!114 &307738809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2060,6 +2055,39 @@ MonoBehaviour:
   iconoPieza2: {fileID: 1666436720}
   textoMensaje: {fileID: 2942430}
   duracionMensaje: 3
+--- !u!114 &307738813
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307738802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9b70a69b8d9291e9a896ceadcab8f81, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAudio
+  audioPasos: {fileID: 307738806}
+  clipPaso: {fileID: 8300000, guid: 3eef749adcf76715b9418352df416031, type: 3}
+  volumenPasos: 0.8
+  audioRespiracion: {fileID: 307738810}
+  clipRespiracion: {fileID: 8300000, guid: b4034d7e63833564facf149b45d5306e, type: 3}
+  volumenReposo: 0.2
+  volumenCorriendo: 0.8
+--- !u!114 &307738814
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 307738802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fed9b6dbe07b88a93b731d9901f41e90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerWakeUp
+  animacionDespertar: 1
+  duracionLevantarse: 2
 --- !u!1 &322944045
 GameObject:
   m_ObjectHideFlags: 0

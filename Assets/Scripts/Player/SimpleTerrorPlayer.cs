@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 
 public class SimpleTerrorPlayer : MonoBehaviour
@@ -6,6 +5,8 @@ public class SimpleTerrorPlayer : MonoBehaviour
     [Header("Referencias")]
     public Transform camara;
     public CharacterController controller;
+    public PlayerAudio playerAudio;
+    public PlayerWakeUp playerWakeUp;
 
     [Header("Velocidades")]
     public float velocidadCaminar = 2.8f;
@@ -30,21 +31,6 @@ public class SimpleTerrorPlayer : MonoBehaviour
     public float inerciaGiroLinterna = 2.5f;
     public float suavizadoLinterna = 10f;
 
-    [Header("Audio: Pasos")]
-    public AudioSource audioPasos;
-    public AudioClip clipPaso;
-    [Range(0f, 1f)] public float volumenPasos = 0.8f;
-
-    [Header("Audio: Respiración")]
-    public AudioSource audioRespiracion;
-    public AudioClip clipRespiracion;
-    [Range(0f, 1f)] public float volumenReposo = 0.2f;
-    [Range(0f, 1f)] public float volumenCorriendo = 0.8f;
-
-    [Header("Animación al Despertar")]
-    public bool animacionDespertar = true;
-    public float duracionLevantarse = 2.0f;
-
     private float rotacionX;
     private float velocidadY;
     private Vector3 posCamaraOriginal;
@@ -55,12 +41,17 @@ public class SimpleTerrorPlayer : MonoBehaviour
     private float mouseYSuave;
     private float inclinacionActual;
     private bool pasoDisparado;
-    private bool levantandose;
 
     void Start()
     {
         if (controller == null)
             controller = GetComponent<CharacterController>();
+
+        if (playerAudio == null)
+            playerAudio = GetComponent<PlayerAudio>();
+
+        if (playerWakeUp == null)
+            playerWakeUp = GetComponent<PlayerWakeUp>();
 
         if (camara != null)
             posCamaraOriginal = camara.localPosition;
@@ -68,18 +59,13 @@ public class SimpleTerrorPlayer : MonoBehaviour
         if (luzLinterna != null)
             rotLinternaOriginal = luzLinterna.localRotation;
 
-        if (audioRespiracion != null && clipRespiracion != null)
-        {
-            audioRespiracion.clip = clipRespiracion;
-            audioRespiracion.loop = true;
-            audioRespiracion.volume = volumenReposo;
-            audioRespiracion.Play();
-        }
+        if (playerAudio != null)
+            playerAudio.InicializarRespiracion();
 
         UtilidadesJuego.ConfigurarCursor(true);
 
-        if (animacionDespertar && camara != null)
-            StartCoroutine(AnimacionLevantarseDelSuelo());
+        if (playerWakeUp != null)
+            playerWakeUp.Iniciar(camara);
     }
 
     private void OnDisable()
@@ -89,13 +75,13 @@ public class SimpleTerrorPlayer : MonoBehaviour
 
     public void DetenerSonidos()
     {
-        UtilidadesJuego.DetenerAudio(audioRespiracion);
-        UtilidadesJuego.DetenerAudio(audioPasos);
+        if (playerAudio != null)
+            playerAudio.DetenerSonidos();
     }
 
     void Update()
     {
-        if (levantandose) return;
+        if (playerWakeUp != null && playerWakeUp.EstaLevantandose) return;
 
         RotarCamara();
 
@@ -104,7 +90,9 @@ public class SimpleTerrorPlayer : MonoBehaviour
 
         ActualizarBalanceoYPasos(corriendo, velocidad);
         ActualizarLinternaNatural(velocidad);
-        ActualizarRespiracion(corriendo, velocidad);
+
+        if (playerAudio != null)
+            playerAudio.ActualizarRespiracion(corriendo, velocidad);
     }
 
     private void RotarCamara()
@@ -183,8 +171,8 @@ public class SimpleTerrorPlayer : MonoBehaviour
 
         if (seno < -0.85f && !pasoDisparado)
         {
-            if (audioPasos != null && clipPaso != null)
-                audioPasos.PlayOneShot(clipPaso, volumenPasos);
+            if (playerAudio != null)
+                playerAudio.ReproducirPaso();
             pasoDisparado = true;
         }
         else if (seno > 0f)
@@ -211,35 +199,5 @@ public class SimpleTerrorPlayer : MonoBehaviour
 
         Quaternion objetivo = rotLinternaOriginal * Quaternion.Euler(pulsoX + vaivenX + inerciaX, pulsoY + vaivenY + inerciaY, 0f);
         luzLinterna.localRotation = Quaternion.Slerp(luzLinterna.localRotation, objetivo, Time.deltaTime * suavizadoLinterna);
-    }
-
-    private void ActualizarRespiracion(bool corriendo, float velocidad)
-    {
-        if (audioRespiracion == null) return;
-        float deseado = (corriendo && velocidad > 0.2f) ? volumenCorriendo : volumenReposo;
-        audioRespiracion.volume = Mathf.Lerp(audioRespiracion.volume, deseado, Time.deltaTime * 2f);
-    }
-
-    private IEnumerator AnimacionLevantarseDelSuelo()
-    {
-        levantandose = true;
-        Vector3 posFinal = camara.localPosition;
-        Vector3 posInicio = new Vector3(posFinal.x, posFinal.y - 1.0f, posFinal.z);
-        Quaternion rotInicio = Quaternion.Euler(25f, 0f, 35f);
-
-        float tiempo = 0f;
-        while (tiempo < duracionLevantarse)
-        {
-            tiempo += Time.deltaTime;
-            float t = Mathf.SmoothStep(0f, 1f, tiempo / duracionLevantarse);
-            camara.localPosition = Vector3.Lerp(posInicio, posFinal, t);
-            camara.localRotation = Quaternion.Slerp(rotInicio, Quaternion.identity, t);
-            yield return null;
-        }
-
-        camara.localPosition = posFinal;
-        camara.localRotation = Quaternion.identity;
-        rotacionX = 0f;
-        levantandose = false;
     }
 }
