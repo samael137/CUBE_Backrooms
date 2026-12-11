@@ -245,12 +245,12 @@ Move remaining UI and utility/debug scripts.
 
 ### Actions
 
-- [ ] Move `MenuInicioManager.cs` to `Assets/Scripts/UI/`.
-- [ ] Move `GameOverManager.cs` to `Assets/Scripts/UI/`.
-- [ ] Move `BotonHoverBorde.cs` to `Assets/Scripts/UI/`.
-- [ ] Move `UtilidadesJuego.cs` to `Assets/Scripts/Core/`.
-- [ ] Move `CambioRapidoEscena.cs` to `Assets/Scripts/Debug/`.
-- [ ] After the batch, wait for compile and check Console.
+- [x] Move `MenuInicioManager.cs` to `Assets/Scripts/UI/`. (verified)
+- [x] Move `GameOverManager.cs` to `Assets/Scripts/UI/`. (verified)
+- [x] Move `BotonHoverBorde.cs` to `Assets/Scripts/UI/`. (verified)
+- [x] Move `UtilidadesJuego.cs` to `Assets/Scripts/Core/`. (verified)
+- [x] Move `CambioRapidoEscena.cs` to `Assets/Scripts/Debug/`. (verified)
+- [x] After the batch, wait for compile and check Console. (confirmed by user)
 
 ### Expected Result
 
@@ -260,10 +260,10 @@ Move remaining UI and utility/debug scripts.
 
 ### Review Checklist (Must Pass)
 
-- [ ] Unity compiles after the move.
-- [ ] `MenuInicio.unity` still has `MenuInicioManager` and `BotonHoverBorde` attached.
-- [ ] `Escena1` / `Escena2` still have `GameOverManager` attached.
-- [ ] Console shows no new errors.
+- [x] Unity compiles after the move. (confirmed by user)
+- [x] `MenuInicio.unity` still has `MenuInicioManager` and `BotonHoverBorde` attached. (confirmed by user)
+- [x] `Escena1` / `Escena2` still have `GameOverManager` attached. (confirmed by user)
+- [x] Console shows no new errors. (confirmed by user)
 
 ---
 
@@ -304,7 +304,7 @@ Confirm the modularization did not break references or gameplay flow.
 - [x] Part 1 — Create target folders
 - [x] Part 2 — Move player and interaction scripts
 - [x] Part 3 — Move enemy and environment scripts
-- [ ] Part 4 — Move UI, core, and debug scripts
+- [x] Part 4 — Move UI, core, and debug scripts
 - [ ] Part 5 — Final validation
 
 ## Notes / Issues Found
@@ -313,3 +313,4 @@ Confirm the modularization did not break references or gameplay flow.
 - Part 1: verificadas por CLI las 7 carpetas (`Player`, `Enemy`, `Interaction`, `UI`, `Environment`, `Core`, `Debug`) dentro de `Assets/Scripts/`; los 19 `.cs` siguen en la raíz de `Assets/Scripts/` y no hay scripts dentro de subcarpetas. Usuario confirmó Console limpia y proyecto guardado. Parte 1 completa.
 - Part 2: verificado por filesystem que `SimpleTerrorPlayer`, `PlayerInteraction`, `InventarioJugador` están en `Assets/Scripts/Player/` y `IInteractuable`, `PiezaColeccionable`, `VitrinaInteractuable`, `CuboClasificador1` están en `Assets/Scripts/Interaction/`. Los otros 12 scripts siguen en la raíz. Usuario confirmó revisión en jerarquía/escenas y Console limpia. Parte 2 completa.
 - Part 3: verificado por filesystem que `BacteriaPerseguidor` y `ZonaAlertaBacteria` están en `Assets/Scripts/Enemy/`, y `ControladorFog`, `JumpscareTrigger`, `HorrorFlickerLight`, `LuzParpadeoBackrooms`, `SonidoAleatorio3D1` están en `Assets/Scripts/Environment/`. Quedan 5 scripts en la raíz (los de Parte 4). Usuario confirmó revisión y Console limpia. Parte 3 completa.
+- Part 4: verificado por filesystem que `MenuInicioManager`, `GameOverManager`, `BotonHoverBorde` están en `Assets/Scripts/UI/`, `UtilidadesJuego` en `Assets/Scripts/Core/` y `CambioRapidoEscena` en `Assets/Scripts/Debug/`. No quedan `.cs` sueltos en la raíz de `Assets/Scripts/`. Usuario confirmó prueba y Console limpia. Parte 4 completa.
