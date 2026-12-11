@@ -1551,8 +1551,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InventarioJugador
   piezasRecogidas: 0
   piezasNecesarias: 2
-  iconoCubo: {fileID: 590444118}
-  iconoEsfera: {fileID: 1666436720}
+  iconoPieza1: {fileID: 590444118}
+  iconoPieza2: {fileID: 1666436720}
 --- !u!1 &322944045
 GameObject:
   m_ObjectHideFlags: 0
@@ -8269,6 +8269,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PiezaColeccionable
   nombrePieza: Pieza_Esfera
   esPiezaOficial: 1
+  iconoUI: {fileID: 1666436720}
 --- !u!54 &5682200974968145848
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -8813,6 +8814,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PiezaColeccionable
   nombrePieza: Pieza_Cubo
   esPiezaOficial: 1
+  iconoUI: {fileID: 590444118}
 --- !u!65 &8960382335128695922
 BoxCollider:
   m_ObjectHideFlags: 0

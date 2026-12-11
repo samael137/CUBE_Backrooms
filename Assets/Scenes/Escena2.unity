@@ -12430,6 +12430,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PiezaColeccionable
   nombrePieza: Triangulo
   esPiezaOficial: 1
+  iconoUI: {fileID: 856989293}
 --- !u!1 &1871490636
 GameObject:
   m_ObjectHideFlags: 0
@@ -14015,6 +14016,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PiezaColeccionable
   nombrePieza: Estrella
   esPiezaOficial: 1
+  iconoUI: {fileID: 100693311}
 --- !u!65 &6639478078976963386
 BoxCollider:
   m_ObjectHideFlags: 0

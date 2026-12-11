@@ -7,7 +7,7 @@ public class InventarioJugador : MonoBehaviour
     public int piezasRecogidas = 0;
     public int piezasNecesarias = 2;
 
-    [Header("UI")]
+    [Header("UI (compatibilidad por orden)")]
     [FormerlySerializedAs("iconoCubo")] public GameObject iconoPieza1;
     [FormerlySerializedAs("iconoEsfera")] public GameObject iconoPieza2;
 
@@ -24,6 +24,20 @@ public class InventarioJugador : MonoBehaviour
             Debug.Log($">>> Pieza oficial recogida. Llevás {piezasRecogidas}/{piezasNecesarias}");
             ActualizarUI();
         }
+    }
+
+    public void RegistrarPieza(GameObject iconoUI)
+    {
+        if (piezasRecogidas < piezasNecesarias)
+        {
+            piezasRecogidas++;
+            Debug.Log($">>> Pieza oficial recogida. Llevás {piezasRecogidas}/{piezasNecesarias}");
+        }
+
+        if (iconoUI != null)
+            iconoUI.SetActive(true);
+        else
+            ActualizarUI();
     }
 
     public bool TieneTodasLasPiezas()

@@ -6,6 +6,9 @@ public class PiezaColeccionable : MonoBehaviour, IInteractuable
     public string nombrePieza = "Pieza";
     public bool esPiezaOficial = false;
 
+    [Header("UI")]
+    public GameObject iconoUI;
+
     private bool yaRecogida;
 
     public string TextoInteraccion => $"Recoger {nombrePieza}";
@@ -19,7 +22,7 @@ public class PiezaColeccionable : MonoBehaviour, IInteractuable
         {
             InventarioJugador inventario = UtilidadesJuego.BuscarInventarioJugador();
             if (inventario != null)
-                inventario.AgregarPieza();
+                inventario.RegistrarPieza(iconoUI);
         }
 
         gameObject.SetActive(false);
