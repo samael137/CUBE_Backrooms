@@ -182,14 +182,14 @@ Move the core player/interaction scripts first (most used across scenes).
 
 ### Actions
 
-- [ ] Move `SimpleTerrorPlayer.cs` to `Assets/Scripts/Player/`.
-- [ ] Move `PlayerInteraction.cs` to `Assets/Scripts/Player/`.
-- [ ] Move `InventarioJugador.cs` to `Assets/Scripts/Player/`.
-- [ ] Move `IInteractuable.cs` to `Assets/Scripts/Interaction/`.
-- [ ] Move `PiezaColeccionable.cs` to `Assets/Scripts/Interaction/`.
-- [ ] Move `VitrinaInteractuable.cs` to `Assets/Scripts/Interaction/`.
-- [ ] Move `CuboClasificador1.cs` to `Assets/Scripts/Interaction/`.
-- [ ] After the batch, wait for compile and check Console.
+- [x] Move `SimpleTerrorPlayer.cs` to `Assets/Scripts/Player/`. (verified)
+- [x] Move `PlayerInteraction.cs` to `Assets/Scripts/Player/`. (verified)
+- [x] Move `InventarioJugador.cs` to `Assets/Scripts/Player/`. (verified)
+- [x] Move `IInteractuable.cs` to `Assets/Scripts/Interaction/`. (verified)
+- [x] Move `PiezaColeccionable.cs` to `Assets/Scripts/Interaction/`. (verified)
+- [x] Move `VitrinaInteractuable.cs` to `Assets/Scripts/Interaction/`. (verified)
+- [x] Move `CuboClasificador1.cs` to `Assets/Scripts/Interaction/`. (verified)
+- [x] After the batch, wait for compile and check Console. (confirmed by user)
 
 ### Expected Result
 
@@ -198,10 +198,10 @@ Move the core player/interaction scripts first (most used across scenes).
 
 ### Review Checklist (Must Pass)
 
-- [ ] Unity compiles after the move (no missing script/compile errors).
-- [ ] `IInteractuable` still resolves (no broken references in interactable scripts).
-- [ ] Open `Escena1` and `Escena2`: Player, interaction, inventory, collectible, vitrina, and cube objects still have their scripts attached.
-- [ ] Console shows no new errors.
+- [x] Unity compiles after the move (no missing script/compile errors). (confirmed by user)
+- [x] `IInteractuable` still resolves (no broken references in interactable scripts). (confirmed by user)
+- [x] Open `Escena1` and `Escena2`: Player, interaction, inventory, collectible, vitrina, and cube objects still have their scripts attached. (confirmed by user)
+- [x] Console shows no new errors. (confirmed by user)
 
 ---
 
@@ -302,7 +302,7 @@ Confirm the modularization did not break references or gameplay flow.
 
 - [x] Part 0 — Pre-flight (Safety)
 - [x] Part 1 — Create target folders
-- [ ] Part 2 — Move player and interaction scripts
+- [x] Part 2 — Move player and interaction scripts
 - [ ] Part 3 — Move enemy and environment scripts
 - [ ] Part 4 — Move UI, core, and debug scripts
 - [ ] Part 5 — Final validation
@@ -311,3 +311,4 @@ Confirm the modularization did not break references or gameplay flow.
 
 - Part 0: `git status` limpio, rama `chore/scripts-folder-modularization` creada desde `main`. Confirmados 19 `.cs` en `Assets/Scripts/`. Usuario confirmó: Unity compila, Console sin errores, y los moves se harán solo desde Project window de Unity. Parte 0 completa.
 - Part 1: verificadas por CLI las 7 carpetas (`Player`, `Enemy`, `Interaction`, `UI`, `Environment`, `Core`, `Debug`) dentro de `Assets/Scripts/`; los 19 `.cs` siguen en la raíz de `Assets/Scripts/` y no hay scripts dentro de subcarpetas. Usuario confirmó Console limpia y proyecto guardado. Parte 1 completa.
+- Part 2: verificado por filesystem que `SimpleTerrorPlayer`, `PlayerInteraction`, `InventarioJugador` están en `Assets/Scripts/Player/` y `IInteractuable`, `PiezaColeccionable`, `VitrinaInteractuable`, `CuboClasificador1` están en `Assets/Scripts/Interaction/`. Los otros 12 scripts siguen en la raíz. Usuario confirmó revisión en jerarquía/escenas y Console limpia. Parte 2 completa.
