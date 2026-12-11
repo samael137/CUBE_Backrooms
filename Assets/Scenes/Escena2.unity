@@ -1009,7 +1009,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 0.31
+  far clip plane: 4
   field of view: 60
   orthographic: 0
   orthographic size: 5
@@ -3838,7 +3838,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 9.686493, y: -2.0995698, z: 28.572876}
-  m_LocalScale: {x: 2.1402, y: 2.1402, z: 2.1402}
+  m_LocalScale: {x: 3.0671206, y: 3.0671206, z: 3.0671206}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 20260380}
