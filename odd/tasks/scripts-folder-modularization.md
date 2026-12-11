@@ -213,14 +213,14 @@ Move enemy/threat and atmosphere scripts.
 
 ### Actions
 
-- [ ] Move `BacteriaPerseguidor.cs` to `Assets/Scripts/Enemy/`.
-- [ ] Move `ZonaAlertaBacteria.cs` to `Assets/Scripts/Enemy/`.
-- [ ] Move `ControladorFog.cs` to `Assets/Scripts/Environment/`.
-- [ ] Move `JumpscareTrigger.cs` to `Assets/Scripts/Environment/`.
-- [ ] Move `HorrorFlickerLight.cs` to `Assets/Scripts/Environment/`.
-- [ ] Move `LuzParpadeoBackrooms.cs` to `Assets/Scripts/Environment/`.
-- [ ] Move `SonidoAleatorio3D1.cs` to `Assets/Scripts/Environment/` (do **not** rename file/class).
-- [ ] After the batch, wait for compile and check Console.
+- [x] Move `BacteriaPerseguidor.cs` to `Assets/Scripts/Enemy/`. (verified)
+- [x] Move `ZonaAlertaBacteria.cs` to `Assets/Scripts/Enemy/`. (verified)
+- [x] Move `ControladorFog.cs` to `Assets/Scripts/Environment/`. (verified)
+- [x] Move `JumpscareTrigger.cs` to `Assets/Scripts/Environment/`. (verified)
+- [x] Move `HorrorFlickerLight.cs` to `Assets/Scripts/Environment/`. (verified)
+- [x] Move `LuzParpadeoBackrooms.cs` to `Assets/Scripts/Environment/`. (verified)
+- [x] Move `SonidoAleatorio3D1.cs` to `Assets/Scripts/Environment/` (do **not** rename file/class). (verified)
+- [x] After the batch, wait for compile and check Console. (confirmed by user)
 
 ### Expected Result
 
@@ -229,11 +229,11 @@ Move enemy/threat and atmosphere scripts.
 
 ### Review Checklist (Must Pass)
 
-- [ ] Unity compiles after the move.
-- [ ] `Escena1` / `Escena2`: bacteria and alert zones still have scripts attached.
-- [ ] Prefab `Assets/Art/Musica/prebaf_jumpscare/jumpscare.prefab` still has `JumpscareTrigger` attached.
-- [ ] Prefab `Assets/Art/Musica/prefabs_areaSonido/punto_sonido.prefab` still has `SonidoAleatorio3D1` attached.
-- [ ] Console shows no new errors.
+- [x] Unity compiles after the move. (confirmed by user)
+- [x] `Escena1` / `Escena2`: bacteria and alert zones still have scripts attached. (confirmed by user)
+- [x] Prefab `Assets/Art/Musica/prebaf_jumpscare/jumpscare.prefab` still has `JumpscareTrigger` attached. (confirmed by user)
+- [x] Prefab `Assets/Art/Musica/prefabs_areaSonido/punto_sonido.prefab` still has `SonidoAleatorio3D1` attached. (confirmed by user)
+- [x] Console shows no new errors. (confirmed by user)
 
 ---
 
@@ -303,7 +303,7 @@ Confirm the modularization did not break references or gameplay flow.
 - [x] Part 0 — Pre-flight (Safety)
 - [x] Part 1 — Create target folders
 - [x] Part 2 — Move player and interaction scripts
-- [ ] Part 3 — Move enemy and environment scripts
+- [x] Part 3 — Move enemy and environment scripts
 - [ ] Part 4 — Move UI, core, and debug scripts
 - [ ] Part 5 — Final validation
 
@@ -312,3 +312,4 @@ Confirm the modularization did not break references or gameplay flow.
 - Part 0: `git status` limpio, rama `chore/scripts-folder-modularization` creada desde `main`. Confirmados 19 `.cs` en `Assets/Scripts/`. Usuario confirmó: Unity compila, Console sin errores, y los moves se harán solo desde Project window de Unity. Parte 0 completa.
 - Part 1: verificadas por CLI las 7 carpetas (`Player`, `Enemy`, `Interaction`, `UI`, `Environment`, `Core`, `Debug`) dentro de `Assets/Scripts/`; los 19 `.cs` siguen en la raíz de `Assets/Scripts/` y no hay scripts dentro de subcarpetas. Usuario confirmó Console limpia y proyecto guardado. Parte 1 completa.
 - Part 2: verificado por filesystem que `SimpleTerrorPlayer`, `PlayerInteraction`, `InventarioJugador` están en `Assets/Scripts/Player/` y `IInteractuable`, `PiezaColeccionable`, `VitrinaInteractuable`, `CuboClasificador1` están en `Assets/Scripts/Interaction/`. Los otros 12 scripts siguen en la raíz. Usuario confirmó revisión en jerarquía/escenas y Console limpia. Parte 2 completa.
+- Part 3: verificado por filesystem que `BacteriaPerseguidor` y `ZonaAlertaBacteria` están en `Assets/Scripts/Enemy/`, y `ControladorFog`, `JumpscareTrigger`, `HorrorFlickerLight`, `LuzParpadeoBackrooms`, `SonidoAleatorio3D1` están en `Assets/Scripts/Environment/`. Quedan 5 scripts en la raíz (los de Parte 4). Usuario confirmó revisión y Console limpia. Parte 3 completa.
