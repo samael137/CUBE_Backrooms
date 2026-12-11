@@ -95,12 +95,6 @@ public class SimpleTerrorPlayer : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape))
-        {
-            bool bloqueado = Cursor.lockState == CursorLockMode.Locked && !Cursor.visible;
-            UtilidadesJuego.ConfigurarCursor(!bloqueado);
-        }
-
         if (levantandose) return;
 
         RotarCamara();
