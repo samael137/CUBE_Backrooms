@@ -1797,6 +1797,8 @@ MonoBehaviour:
   piezasNecesarias: 2
   iconoPieza1: {fileID: 100693311}
   iconoPieza2: {fileID: 856989293}
+  textoMensaje: {fileID: 0}
+  duracionMensaje: 2
 --- !u!114 &307738813
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5075,7 +5077,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
