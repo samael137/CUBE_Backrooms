@@ -315,23 +315,23 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 
 ### Actions
 
-- [ ] Remove only dead code left behind by the split (if clearly unused).
-- [ ] Confirm no duplicated logic remains between old/new split scripts.
-- [ ] Confirm each new script has one clear responsibility and a clear name.
-- [ ] Save project and scenes.
-- [ ] Run full smoke test in `MenuInicio`, `Escena1`, and `Escena2`.
+- [x] Remove only dead code left behind by the split (if clearly unused).
+- [x] Confirm no duplicated logic remains between old/new split scripts.
+- [x] Confirm each new script has one clear responsibility and a clear name.
+- [x] Save project and scenes.
+- [x] Run full smoke test in `MenuInicio`, `Escena1`, and `Escena2`.
 
 ### Final Review Checklist (Must Pass)
 
-- [ ] Unity compiles with no new errors.
-- [ ] No missing script references in changed scenes/prefabs.
-- [ ] Player movement/look/audio/wake-up work.
-- [ ] Pickup → carry → deposit cube flow works.
-- [ ] Correct piece icon shows for the deposited piece.
-- [ ] Bacteria patrol/chase/capture works.
-- [ ] Jumpscare/audio/fog behavior still works.
-- [ ] Game over / restart works.
-- [ ] Cube end transition works.
+- [x] Unity compiles with no new errors.
+- [x] No missing script references in changed scenes/prefabs.
+- [x] Player movement/look/audio/wake-up work.
+- [x] Pickup → carry → deposit cube flow works.
+- [x] Correct piece icon shows for the deposited piece.
+- [x] Bacteria patrol/chase/capture works.
+- [x] Jumpscare/audio/fog behavior still works.
+- [x] Game over / restart works.
+- [x] Cube end transition works.
 
 ---
 
@@ -341,7 +341,7 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 - [x] Part 1 — Split `SimpleTerrorPlayer`
 - [x] Part 2 — Split `BacteriaPerseguidor`
 - [x] Part 3 — Split `CuboClasificador1`
-- [ ] Part 4 — Final cleanup and validation
+- [x] Part 4 — Final cleanup and validation
 
 ## Notes / Issues Found
 
@@ -349,3 +349,4 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 - Part 1: marcado como OK por confirmación del usuario. Verificado por mí en repo: existen `PlayerAudio.cs`/`PlayerWakeUp.cs` (+ `.meta`), `SimpleTerrorPlayer.cs` delega audio/wake-up y mantiene `DetenerSonidos()` público; `Escena1.unity` y `Escena2.unity` tienen cambios de wiring. No pude correr Unity/Play Mode desde acá.
 - Part 2: marcado como OK por confirmación del usuario. Verificado por mí en repo: `BacteriaCaptura.cs` existe (+ `.meta`), `BacteriaPerseguidor.cs` mantiene `DesactivarEnemigo()` e `InvestigarLugar()` públicos y delega captura; `Escena1.unity` y `Escena2.unity` tienen referencia a `BacteriaCaptura`. No pude correr Unity/Play Mode desde acá.
 - Part 3: marcado como OK por confirmación del usuario. Verificado por mí en repo: `CuboClasificadorSecuencia.cs` existe (+ `.meta`), `CuboClasificador1.cs` delega a `ActivarSecuencia()` y mantiene la lógica de depósito; `Escena1.unity` y `Escena2.unity` tienen referencia a `CuboClasificadorSecuencia`. Incidencia reportada (contador no visible) no fue por el split: Console mostró “Pieza depositada…”; el usuario la corrigió del lado UI/escena. No pude correr Unity/Play Mode desde acá.
+- Part 4: marcado como OK por confirmación del usuario. Revisión de código (7 scripts) sin duplicación ni dead code evidente; contratos externos intactos. No pude correr Unity/Play Mode desde acá.
