@@ -5351,6 +5351,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 63d5731a55c3078638baf774265d3992, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1591508499}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 63d5731a55c3078638baf774265d3992, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1591508501}
   m_SourcePrefab: {fileID: 100100000, guid: 63d5731a55c3078638baf774265d3992, type: 3}
 --- !u!1 &1235203558
 GameObject:
@@ -6908,7 +6911,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BacteriaPerseguidor
   jugador: {fileID: 307738805}
-  camaraJugador: {fileID: 179250774}
   distanciaDeteccion: 10
   distanciaAtaque: 2
   velocidadPatrullaje: 2
@@ -6921,7 +6923,6 @@ MonoBehaviour:
   animator: {fileID: 1591508496}
   audioEnemigo: {fileID: 1591508492}
   clipPersecucion: {fileID: 8300000, guid: 1e0a40251a9b4d15c85b3bae97aaeb58, type: 3}
-  audioGritoMuerte: {fileID: 1591508497}
   duracionFadePersecucion: 2.5
   audioCorazon: {fileID: 1591508499}
   distanciaCorazon: 14
@@ -6931,10 +6932,7 @@ MonoBehaviour:
   distanciaFogPersecucion: 0
   duracionAparicionFog: 0.8
   duracionDesaparicionFog: 2.5
-  puntoCabeza: {fileID: 1692780128}
-  fuerzaTemblorCamara: 0.08
-  duracionSusto: 3
-  fovZoomFinal: 28
+  bacteriaCaptura: {fileID: 0}
 --- !u!195 &1591508494
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -7178,6 +7176,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 63d5731a55c3078638baf774265d3992, type: 3}
   m_PrefabInstance: {fileID: 1228254764}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1591508501
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1591508491}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 864f97dd1073749988eeb50abc22c5fb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BacteriaCaptura
+  jugador: {fileID: 307738805}
+  camaraJugador: {fileID: 179250774}
+  puntoCabeza: {fileID: 1692780128}
+  fuerzaTemblorCamara: 0.08
+  duracionSusto: 3
+  fovZoomFinal: 28
+  audioGritoMuerte: {fileID: 1591508497}
 --- !u!4 &1603013060 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1965610894108877005, guid: 1f89987181b70288db329d00099ecb99, type: 3}

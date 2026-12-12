@@ -225,34 +225,34 @@ Separate enemy AI decision/movement from capture/game-over sequence.
 
 #### 2A — Files to create (user creates in Unity)
 User creates this empty script in Unity:
-- [ ] `Assets/Scripts/Enemy/BacteriaCaptura.cs`
+- [x] `Assets/Scripts/Enemy/BacteriaCaptura.cs`
 
 When created, user says: **"script creado"**.
 
 #### 2B — Code changes (AI does)
 After user confirmation:
-- [ ] AI writes code for `BacteriaCaptura.cs` (capture sequence, camera impact, player disable handoff, game-over trigger).
-- [ ] AI modifies `BacteriaPerseguidor.cs` to keep AI states/movement/audio-fog/chase logic and delegate capture.
-- [ ] AI keeps `DesactivarEnemigo()` working (used by `CuboClasificador1`).
+- [x] AI writes code for `BacteriaCaptura.cs` (capture sequence, camera impact, player disable handoff, game-over trigger).
+- [x] AI modifies `BacteriaPerseguidor.cs` to keep AI states/movement/audio-fog/chase logic and delegate capture.
+- [x] AI keeps `DesactivarEnemigo()` working (used by `CuboClasificador1`).
 
 #### 2C — Unity wiring (user does in Inspector)
 In `Escena1` and `Escena2`, on the **Bacteria object that already has `BacteriaPerseguidor`**:
-- [ ] Add component `BacteriaCaptura`.
-- [ ] Wire capture-related references moved to `BacteriaCaptura` (camera/player/head/zoom/timing/audio refs as applicable).
-- [ ] In `BacteriaPerseguidor`, wire reference to `BacteriaCaptura` (same object).
-- [ ] Confirm AI tuning refs still set (jugador, camaraJugador, patrol points/settings, animator, audio, fog settings).
-- [ ] Confirm no `Missing (Mono Script)` and no empty required refs.
+- [x] Add component `BacteriaCaptura`.
+- [x] Wire capture-related references moved to `BacteriaCaptura` (camera/player/head/zoom/timing/audio refs as applicable).
+- [x] In `BacteriaPerseguidor`, wire reference to `BacteriaCaptura` (same object).
+- [x] Confirm AI tuning refs still set (jugador, camaraJugador, patrol points/settings, animator, audio, fog settings).
+- [x] Confirm no `Missing (Mono Script)` and no empty required refs.
 
 #### 2D — Smoke test (user does)
-- [ ] Unity compiles with no new errors.
-- [ ] Bacteria patrols normally.
-- [ ] Alert zones still make bacteria investigate.
-- [ ] Chase starts and works as before.
-- [ ] Capture sequence still triggers game over correctly.
-- [ ] No new NullReferenceException during chase/capture.
+- [x] Unity compiles with no new errors.
+- [x] Bacteria patrols normally.
+- [x] Alert zones still make bacteria investigate.
+- [x] Chase starts and works as before.
+- [x] Capture sequence still triggers game over correctly.
+- [x] No new NullReferenceException during chase/capture.
 
 #### 2E — Close part (AI does after user confirms)
-- [ ] AI marks Part 2 checkboxes/progress when user reports "Part 2 OK".
+- [x] AI marks Part 2 checkboxes/progress when user reports "Part 2 OK".
 
 ### Expected Result
 
@@ -339,7 +339,7 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 
 - [x] Part 0 — Pre-flight (Safety)
 - [x] Part 1 — Split `SimpleTerrorPlayer`
-- [ ] Part 2 — Split `BacteriaPerseguidor`
+- [x] Part 2 — Split `BacteriaPerseguidor`
 - [ ] Part 3 — Split `CuboClasificador1`
 - [ ] Part 4 — Final cleanup and validation
 
@@ -347,3 +347,4 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 
 - Part 0: marcado como OK por confirmación del usuario (smoke test manual en Unity). Verificado por mí solo el estado git: rama `chore/scripts-single-responsibility-refactor`, working tree limpio.
 - Part 1: marcado como OK por confirmación del usuario. Verificado por mí en repo: existen `PlayerAudio.cs`/`PlayerWakeUp.cs` (+ `.meta`), `SimpleTerrorPlayer.cs` delega audio/wake-up y mantiene `DetenerSonidos()` público; `Escena1.unity` y `Escena2.unity` tienen cambios de wiring. No pude correr Unity/Play Mode desde acá.
+- Part 2: marcado como OK por confirmación del usuario. Verificado por mí en repo: `BacteriaCaptura.cs` existe (+ `.meta`), `BacteriaPerseguidor.cs` mantiene `DesactivarEnemigo()` e `InvestigarLugar()` públicos y delega captura; `Escena1.unity` y `Escena2.unity` tienen referencia a `BacteriaCaptura`. No pude correr Unity/Play Mode desde acá.
