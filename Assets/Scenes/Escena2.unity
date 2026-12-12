@@ -2836,7 +2836,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &609632462
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14328,7 +14328,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2098116781
 Transform:
   m_ObjectHideFlags: 0
@@ -15388,8 +15388,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba000a7804b46f6c1bf93e7f2ce2bf3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CuboClasificadorSecuencia
-  nombreEscenaDestino: Escenario_2
-  panelFinal: {fileID: 0}
+  nombreEscenaDestino: 
+  panelFinal: {fileID: 2062793057}
   pantallaTransicion: {fileID: 1986413703}
   videoTransicion: {fileID: 9075508270456076949}
 --- !u!1660057539 &9223372036854775807

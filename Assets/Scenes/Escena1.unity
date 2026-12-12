@@ -509,7 +509,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Recolect\xE1 las piezas y ponelas en el cubo clasificador para escapar."
+  m_text: "Recoge las piezas y col\xF3calas en el cubo clasificador para escapar."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -8952,7 +8952,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 54}
+  m_AnchoredPosition: {x: 0, y: 89.1}
   m_SizeDelta: {x: 180, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1965627010
@@ -10312,7 +10312,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba000a7804b46f6c1bf93e7f2ce2bf3c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CuboClasificadorSecuencia
-  nombreEscenaDestino: Escenario_2
+  nombreEscenaDestino: Escena2
   panelFinal: {fileID: 0}
   pantallaTransicion: {fileID: 1986413703}
   videoTransicion: {fileID: 8742913822071073685}
