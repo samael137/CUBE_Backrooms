@@ -271,34 +271,34 @@ Separate cube deposit/interaction logic from end-sequence/transition logic.
 
 #### 3A — Files to create (user creates in Unity)
 User creates this empty script in Unity:
-- [ ] `Assets/Scripts/Interaction/CuboClasificadorSecuencia.cs`
+- [x] `Assets/Scripts/Interaction/CuboClasificadorSecuencia.cs`
 
 When created, user says: **"script creado"**.
 
 #### 3B — Code changes (AI does)
 After user confirmation:
-- [ ] AI writes code for `CuboClasificadorSecuencia.cs` (end sequence: cleanup, fog reset, video/panel/scene transition).
-- [ ] AI modifies `CuboClasificador1.cs` to keep interaction/deposit/validation/all-pieces check and delegate end sequence.
-- [ ] AI keeps deposit behavior identical (count only on deposit).
+- [x] AI writes code for `CuboClasificadorSecuencia.cs` (end sequence: cleanup, fog reset, video/panel/scene transition).
+- [x] AI modifies `CuboClasificador1.cs` to keep interaction/deposit/validation/all-pieces check and delegate end sequence.
+- [x] AI keeps deposit behavior identical (count only on deposit).
 
 #### 3C — Unity wiring (user does in Inspector)
 In `Escena1` and `Escena2`, on the **Cubo object that already has `CuboClasificador1`**:
-- [ ] Add component `CuboClasificadorSecuencia`.
-- [ ] Wire sequence references moved to `CuboClasificadorSecuencia` (`nombreEscenaDestino`, `panelFinal`, `pantallaTransicion`, `videoTransicion`, etc. as used).
-- [ ] In `CuboClasificador1`, wire reference to `CuboClasificadorSecuencia` (same object).
-- [ ] Confirm deposit refs still set (`huecos` / deposit setup).
-- [ ] Confirm no `Missing (Mono Script)` and no empty required refs.
+- [x] Add component `CuboClasificadorSecuencia`.
+- [x] Wire sequence references moved to `CuboClasificadorSecuencia` (`nombreEscenaDestino`, `panelFinal`, `pantallaTransicion`, `videoTransicion`, etc. as used).
+- [x] In `CuboClasificador1`, wire reference to `CuboClasificadorSecuencia` (same object).
+- [x] Confirm deposit refs still set (`huecos` / deposit setup).
+- [x] Confirm no `Missing (Mono Script)` and no empty required refs.
 
 #### 3D — Smoke test (user does)
-- [ ] Unity compiles with no new errors.
-- [ ] Pickup does not count until deposit.
-- [ ] First deposit counts correctly.
-- [ ] Second deposit counts correctly.
-- [ ] Final deposit triggers the same end sequence as before.
-- [ ] Transition video/panel/scene change still works as configured.
+- [x] Unity compiles with no new errors.
+- [x] Pickup does not count until deposit.
+- [x] First deposit counts correctly.
+- [x] Second deposit counts correctly.
+- [x] Final deposit triggers the same end sequence as before.
+- [x] Transition video/panel/scene change still works as configured.
 
 #### 3E — Close part (AI does after user confirms)
-- [ ] AI marks Part 3 checkboxes/progress when user reports "Part 3 OK".
+- [x] AI marks Part 3 checkboxes/progress when user reports "Part 3 OK".
 
 ### Expected Result
 
@@ -340,7 +340,7 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 - [x] Part 0 — Pre-flight (Safety)
 - [x] Part 1 — Split `SimpleTerrorPlayer`
 - [x] Part 2 — Split `BacteriaPerseguidor`
-- [ ] Part 3 — Split `CuboClasificador1`
+- [x] Part 3 — Split `CuboClasificador1`
 - [ ] Part 4 — Final cleanup and validation
 
 ## Notes / Issues Found
@@ -348,3 +348,4 @@ Confirm the refactor is simple, consistent, and did not break gameplay.
 - Part 0: marcado como OK por confirmación del usuario (smoke test manual en Unity). Verificado por mí solo el estado git: rama `chore/scripts-single-responsibility-refactor`, working tree limpio.
 - Part 1: marcado como OK por confirmación del usuario. Verificado por mí en repo: existen `PlayerAudio.cs`/`PlayerWakeUp.cs` (+ `.meta`), `SimpleTerrorPlayer.cs` delega audio/wake-up y mantiene `DetenerSonidos()` público; `Escena1.unity` y `Escena2.unity` tienen cambios de wiring. No pude correr Unity/Play Mode desde acá.
 - Part 2: marcado como OK por confirmación del usuario. Verificado por mí en repo: `BacteriaCaptura.cs` existe (+ `.meta`), `BacteriaPerseguidor.cs` mantiene `DesactivarEnemigo()` e `InvestigarLugar()` públicos y delega captura; `Escena1.unity` y `Escena2.unity` tienen referencia a `BacteriaCaptura`. No pude correr Unity/Play Mode desde acá.
+- Part 3: marcado como OK por confirmación del usuario. Verificado por mí en repo: `CuboClasificadorSecuencia.cs` existe (+ `.meta`), `CuboClasificador1.cs` delega a `ActivarSecuencia()` y mantiene la lógica de depósito; `Escena1.unity` y `Escena2.unity` tienen referencia a `CuboClasificadorSecuencia`. Incidencia reportada (contador no visible) no fue por el split: Console mostró “Pieza depositada…”; el usuario la corrigió del lado UI/escena. No pude correr Unity/Play Mode desde acá.

@@ -136,7 +136,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2942429
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3266,14 +3266,14 @@ RectTransform:
   m_GameObject: {fileID: 590444118}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1470134725}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: -18.2, y: -37.3}
+  m_AnchoredPosition: {x: -50.8, y: -29.2}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &590444120
@@ -7577,14 +7577,14 @@ RectTransform:
   m_GameObject: {fileID: 1666436720}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.5, y: 0.5, z: 0}
+  m_LocalScale: {x: 0.3, y: 0.3, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1470134725}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 21.3, y: 8.6}
+  m_AnchoredPosition: {x: -31.1, y: 21}
   m_SizeDelta: {x: 150, y: 150}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1666436722
@@ -7640,7 +7640,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1679365208
 Transform:
   m_ObjectHideFlags: 0
@@ -9696,6 +9696,7 @@ GameObject:
   - component: {fileID: 8742913822071073684}
   - component: {fileID: 8742913822071073683}
   - component: {fileID: 8742913822071073685}
+  - component: {fileID: 8742913822071073686}
   m_Layer: 6
   m_Name: Caja_Cubo_Esfera
   m_TagString: Untagged
@@ -10174,10 +10175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f727fa9a721883eecbc699d1d6dab50c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CuboClasificador1
-  nombreEscenaDestino: Escena2
-  panelFinal: {fileID: 0}
-  pantallaTransicion: {fileID: 1986413703}
-  videoTransicion: {fileID: 8742913822071073685}
+  secuencia: {fileID: 8742913822071073686}
 --- !u!65 &8742913822071073684
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -10235,6 +10233,22 @@ VideoPlayer:
   m_WaitForFirstFrame: 1
   m_FrameReadyEventEnabled: 0
   m_VideoShaders: []
+--- !u!114 &8742913822071073686
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3865049996836874982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba000a7804b46f6c1bf93e7f2ce2bf3c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CuboClasificadorSecuencia
+  nombreEscenaDestino: Escenario_2
+  panelFinal: {fileID: 0}
+  pantallaTransicion: {fileID: 1986413703}
+  videoTransicion: {fileID: 8742913822071073685}
 --- !u!23 &8960382335128695920
 MeshRenderer:
   m_ObjectHideFlags: 0
