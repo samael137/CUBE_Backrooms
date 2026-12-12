@@ -60,12 +60,7 @@ public class MenuInicioManager : MonoBehaviour
 
     private void Update()
     {
-        if (!reproduciendoVideo || cargandoJuego) return;
-        if (!Input.GetKeyDown(KeyCode.Space) && !Input.GetKeyDown(KeyCode.Escape)) return;
-
-        // Durante la intro se puede saltar al menu de espera.
-        if (pasoActual == 0)
-            MostrarMenuEnEspera();
+        // La intro de carga se reproduce completa; no se permite saltarla con teclado.
     }
 
     public void IniciarJuego()
