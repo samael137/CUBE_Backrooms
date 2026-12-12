@@ -27,11 +27,6 @@ public class CuboClasificadorSecuencia : MonoBehaviour
         if (panelFinal != null) panelFinal.SetActive(false);
     }
 
-    private void OnDisable()
-    {
-        EnTransicion = false;
-    }
-
     private void Update()
     {
         if (reproduciendoTransicion && Input.GetKeyDown(KeyCode.Space))
@@ -99,6 +94,7 @@ public class CuboClasificadorSecuencia : MonoBehaviour
             return;
         }
 
+        EnTransicion = false;
         SceneManager.LoadScene(nombreEscenaDestino);
     }
 
