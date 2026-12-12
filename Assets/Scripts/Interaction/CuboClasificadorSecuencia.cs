@@ -6,6 +6,8 @@ using UnityEngine.Video;
 
 public class CuboClasificadorSecuencia : MonoBehaviour
 {
+    public static bool EnTransicion { get; private set; }
+
     [Header("Escena destino (si no hay Panel Final)")]
     public string nombreEscenaDestino = "Escenario_2";
 
@@ -20,8 +22,14 @@ public class CuboClasificadorSecuencia : MonoBehaviour
 
     private void Start()
     {
+        EnTransicion = false;
         if (pantallaTransicion != null) pantallaTransicion.SetActive(false);
         if (panelFinal != null) panelFinal.SetActive(false);
+    }
+
+    private void OnDisable()
+    {
+        EnTransicion = false;
     }
 
     private void Update()
@@ -32,6 +40,8 @@ public class CuboClasificadorSecuencia : MonoBehaviour
 
     public void ActivarSecuencia(InventarioJugador inventarioJugador)
     {
+        EnTransicion = true;
+
         foreach (BacteriaPerseguidor bacteria in FindObjectsByType<BacteriaPerseguidor>(FindObjectsSortMode.None))
             bacteria.DesactivarEnemigo();
 

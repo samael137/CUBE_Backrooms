@@ -24,7 +24,7 @@ public class PauseManager : MonoBehaviour
 
     private void Update()
     {
-        if (GameOverManager.GameOverMostrado)
+        if (GameOverManager.GameOverMostrado || CuboClasificadorSecuencia.EnTransicion)
             return;
 
         if (Input.GetKeyDown(KeyCode.Escape))
